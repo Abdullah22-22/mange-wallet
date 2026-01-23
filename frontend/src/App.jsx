@@ -1,9 +1,12 @@
+import SpendingComparison from "./dasbord/spendingComparison/spendingComparison";
+import spendingComparisonMock from "./dasbord/spendingComparison/spendingComparison.mock.json";
 
 function App() {
   return (
     <div>
-      <h1>mange-wallet</h1>
+      <SpendingComparison data={spendingComparisonMock} />
     </div>
-  )
+  );
 }
-export default App
+
+export default App;
