@@ -43,5 +43,19 @@
     "thisMonthTotal": 5506,
     "deltaAmount": 1419,
     "deltaPercent": 34.7
-  }
+  },
+   "monthlyTotals": [
+    { "month": "Jan", "total": 120 },
+    { "month": "Feb", "total": 90 },
+    { "month": "Mar", "total": 430 },
+    { "month": "Apr", "total": 260 },
+    { "month": "May", "total": 510 },
+    { "month": "Jun", "total": 450 },
+    { "month": "Jul", "total": 380 },
+    { "month": "Aug", "total": 420 },
+    { "month": "Sep", "total": 390 },
+    { "month": "Oct", "total": 260 },
+    { "month": "Nov", "total": 180 },
+    { "month": "Dec", "total": 160 }
+  ]
 }
