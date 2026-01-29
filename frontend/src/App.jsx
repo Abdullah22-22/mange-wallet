@@ -1,12 +1,14 @@
 import SpendingComparison from "./dasbord/spendingComparison/SpendingComparison";
 import SpendingLevel from "./dasbord/spendinglevel/spendingLevel";
-import spending from "../public/data/spending.json";
+import SpendingInsights from "./dasbord/SpendingInsights/SpendingInsights"
+import spending from "./data/spending.json";
 
 function App() {
   return (
     <div>
       <SpendingComparison data={spending} />
       <SpendingLevel data={spending} />
+      < SpendingInsights data= {spending} />
     </div>
   );
 }
