@@ -1,0 +1,10 @@
+{
+  "currentMonth": {
+	"month": "Janurary",
+	"savings": 1234
+  },
+  "lastMonth": {
+	"month": "December",
+	"savings": 666
+  }
+}
