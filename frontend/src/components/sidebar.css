@@ -6,7 +6,7 @@
   transition: width 0.3s ease;
   overflow: hidden;
   padding-top: 8px;
-  box-sizing: border-box; /* ✨ مهم */
+  box-sizing: border-box;
 }
 
 .sidebar:hover {
