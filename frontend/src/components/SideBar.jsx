@@ -4,7 +4,9 @@ import "./sidebar.css";
 function Sidebar() {
   return (
     <div className="sidebar">
-      <div className="logo">MW</div>
+      <div className="logo">
+        <img src="/assets/wallet-1.png" alt="logo" width="60"/>
+      </div>
 
       <div className="menu-item">
         <FaHome className="icon" />

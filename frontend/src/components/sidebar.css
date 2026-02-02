@@ -1,15 +1,16 @@
 .sidebar {
-  width: 80px;
+  width: 50px;
   background: #111827;
   color: white;
   height: 100vh;
   transition: width 0.3s ease;
   overflow: hidden;
-  padding-top: 20px;
+  padding-top: 8px;
+  box-sizing: border-box; /* ✨ مهم */
 }
 
 .sidebar:hover {
-  width: 220px;
+  width: 150px;
 }
 
 .logo {
