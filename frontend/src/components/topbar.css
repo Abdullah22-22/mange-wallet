@@ -1,0 +1,26 @@
+.topbar {
+  height: 60px;
+  background: #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+
+.search {
+  width: 300px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+}
+.top-icons {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: white;
+}
+.avatar {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+}

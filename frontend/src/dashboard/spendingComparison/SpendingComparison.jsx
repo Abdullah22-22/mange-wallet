@@ -1,5 +1,5 @@
 import { useState } from "react";
-import Chart from "./chart/Chart";
+import Chart from "./Chart/Chart";
 import "./SpendingComparison.css";
 import ReportsModal from "./Reports/ReportsModal";
 
