@@ -10,7 +10,7 @@ function Topbar() {
         <FaBell />
         <FaCog />
         <img
-          src="https://i.pravatar.cc/40"
+          src="/assets/profile.png"
           alt="profile"
           className="avatar"
         />

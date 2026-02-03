@@ -5,7 +5,7 @@ import ReactECharts from "echarts-for-react";
    ========================= */
 const chartStyle = {
   width: "100%",
-  height: "125px"
+  height: "125%",
 };
 
 function Chart({ points = [], yMax = 2500 }) {

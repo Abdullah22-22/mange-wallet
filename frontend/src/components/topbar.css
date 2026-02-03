@@ -13,14 +13,12 @@
   border-radius: 6px;
   border: none;
 }
-
 .top-icons {
   display: flex;
   align-items: center;
   gap: 15px;
   color: white;
 }
-
 .avatar {
   width: 35px;
   height: 35px;
