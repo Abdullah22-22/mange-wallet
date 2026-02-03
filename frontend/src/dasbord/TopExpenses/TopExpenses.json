@@ -1,0 +1,14 @@
+{
+  "currency": "EUR",
+  "range": {
+    "type": "month",
+    "from": "2026-02-01",
+    "to": "2026-03-01"
+  },
+  "topCategories": [
+    { "rank": 1, "name": "Food & Groceries", "key": "food", "total": 460.0, "percent": 46 },
+    { "rank": 2, "name": "Transportation", "key": "transport", "total": 170.0, "percent": 17 },
+    { "rank": 3, "name": "Entertainment", "key": "entertainment", "total": 190.0, "percent": 19 },
+    { "rank": 4, "name": "Subscriptions", "key": "subscriptions", "total": 290.0, "percent": 29 }
+  ]
+}

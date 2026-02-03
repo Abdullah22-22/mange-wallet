@@ -1,0 +1,52 @@
+.top-expenses-container {
+  background-color: #2d2f39;
+  color: #ffffff;
+  padding: 2rem;
+  border-radius: 12px;
+  width: 100%;
+}
+
+.expense-header {
+  display: grid;
+  grid-template-columns: 40px 1fr 2fr 80px;
+  color: #9ca3af;
+  font-size: 0.875rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #3f414d;
+  margin-bottom: 1rem;
+}
+
+.expense-row {
+  display: grid;
+  grid-template-columns: 40px 1fr 2fr 80px;
+  align-items: center;
+  padding: 0.75rem 0;
+}
+
+.rank { color: #9ca3af; font-weight: bold; }
+.category-name { font-weight: 600; }
+
+.progress-bar-bg {
+  background-color: #3f414d;
+  height: 6px;
+  border-radius: 10px;
+  margin-right: 2rem;
+  overflow: hidden;
+}
+
+.progress-fill { height: 100%; border-radius: 10px; }
+
+.fill-food { background-color: #eab308; }
+.fill-transport { background-color: #2dd4bf; }
+.fill-entertainment { background-color: #3b82f6; }
+.fill-subscriptions { background-color: #a855f7; }
+
+.percent-badge {
+  background-color: rgba(63, 65, 77, 0.5);
+  border: 1px solid #3f414d;
+  padding: 4px 12px;
+  border-radius: 20px;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
