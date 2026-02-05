@@ -1,6 +1,7 @@
 import "./login-register.css";
 import { useNavigate, Link  } from "react-router-dom";
 import { FaHome } from "react-icons/fa";
+import logo from "@/assets/wallet-1.png";
 
 function Login() {
   const navigate = useNavigate();
@@ -18,7 +19,7 @@ function Login() {
         <div className="logo-box">
           <h1>Manage Wallet</h1>
           <Link to="/">
-            <img src="/assets/wallet-1.png" alt="logo" width="250" style={{ cursor: "pointer" }} />
+            <img src={logo} alt="logo" width="250" style={{ cursor: "pointer" }} />
           </Link>
         </div>
       </div>
