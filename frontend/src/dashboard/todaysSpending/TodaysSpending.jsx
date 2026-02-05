@@ -1,0 +1,71 @@
+import "./TodaysSpending.css";
+import spendingData from "../../data/TodaysSpending.json";
+import im_today from "@/assets/today.png";
+import im_transactions from "@/assets/transactions.png";
+import im_expenses from "@/assets/expenses.png";
+import im_savingGoals from "@/assets/savingGoals.png";
+
+/*
+    ============================
+       Today's Spendings Card
+    ============================
+*/
+
+function TodaysSpending(){
+	
+	if(!spendingData) return null;
+
+	const {today, compareToYesterday} = spendingData;
+
+	// I extracter the title to a variable
+	// because i was having issues with the ' symbol
+	const title = "Today's Spending";
+	// Check if texts need to say '-x%' or '+x%'
+	const spent_sign = compareToYesterday.totalSpentDeltaPercent > 0 ? '+' : '-';
+	const transactions_sign = compareToYesterday.transactionsDeltaPercent > 0 ? '+' : '-';
+	const categories_sign = compareToYesterday.categoriesDeltaPercent > 0 ? '+' : '-';
+
+	const classes_green  = "box-small-text green";
+	const classes_yellow = "box-small-text yellow";
+	const classes_purple = "box-small-text purple";
+	return (
+	<div className='card'>
+		<div className='card-header'>
+		    <h2 className='card-title'>{title}</h2>
+		    <p className='card-subtitle'>Daily Financial Summary</p>
+		</div>
+
+	<div className='card-container'>
+		<div className='stat-card'>
+			<img src={im_today}></img>
+			<div className='box-large-text'>${today.totalSpent}</div>
+			<div className='box-normal-text'>Total spent today</div>
+			<div className={classes_yellow}>{spent_sign}{compareToYesterday.totalSpentDeltaPercent}% from yesterday</div>
+		</div>
+
+		<div className='stat-card'>
+			<img src={im_transactions}></img>
+			<div className='box-large-text'>{today.transactionsCount}</div>
+			<div className='box-normal-text'>Total spent today</div>
+			<div className={classes_green}>{transactions_sign}{compareToYesterday.transactionsDeltaPercent}% from yesterday</div>
+		</div>
+
+		<div className='stat-card'>
+			<img src={im_expenses}></img>
+			<div className='box-large-text'>{today.expenseCategoriesCount}</div>
+			<div className='box-normal-text'>Expense Categories</div>
+			<div className={classes_purple}>{categories_sign}{compareToYesterday.totalSpentDeltaPercent}% from yesterday</div>
+		</div>
+
+		<div className='stat-card'>
+			<img src={im_savingGoals}></img>
+			<div className='box-large-text'>2</div>
+			<div className='box-normal-text'>New Saving Goals</div>
+			<div className={classes_green}>{compareToYesterday.totalSpentDeltaPercent}% from yesterday</div>
+		</div>
+	</div>
+	</div>	
+	);
+}
+
+export default TodaysSpending;
