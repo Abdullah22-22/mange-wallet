@@ -1,0 +1,3 @@
+# Hey, I removed the db key from db.js since it shouldn’t be hardcoded or public. But if you need the key, please check the previous pushes. Yeah :3
+
+By Hassan
