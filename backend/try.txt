@@ -1,0 +1,49 @@
+==================== TRUE LAYER AUTH ====================
+
+GET  http://localhost:4001/api/tl/start
+- Start bank login (TrueLayer)
+- Returns bank login URL
+
+GET  http://localhost:4001/api/tl/auth/callback    
+- Bank redirects here after login
+- Saves access token for the user
+-  Still in Progress
+
+==================== TRUE LAYER DATA =====================
+
+GET  http://localhost:4001/api/tl/accounts?userId=demo-user
+- Get all bank accounts for the user
+
+GET  http://localhost:4001/api/tl/accounts/56c7b029e0f8ec5a2334fb0ffc2fface/transactions?userId=demo-user
+- Get transactions for one bank account
+
+==================== MOCK TRANSACTIONS ===================
+
+POST http://localhost:4001/api/mock-card/purchase?userId=demo-user
+- Create mock (fake) transaction for testing
+-{
+  "accountId": "mock-account-1",
+  "amount": 25.5,
+  "currency": "GBP",
+  "merchantName": "McDonalds",
+  "description": "Lunch",
+  "category": "food",
+  "necessity": "optional",
+  "direction": "OUT"
+}
+
+
+==================== REPORTS ==============================
+
+GET  http://localhost:4001/api/reports/spending?userId=demo-user&range=today
+- Daily spending report
+
+GET  http://localhost:4001/api/reports/spending?userId=demo-user&range=week
+- Weekly spending report
+
+GET  http://localhost:4001/api/reports/spending?userId=demo-user&range=month
+- Monthly spending report
+
+GET  http://localhost:4001/api/reports/spending?userId=demo-user&range=year
+- Yearly spending report
+
