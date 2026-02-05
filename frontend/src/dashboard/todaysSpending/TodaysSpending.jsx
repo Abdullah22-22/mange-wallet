@@ -1,9 +1,9 @@
 import "./TodaysSpending.css";
 import spendingData from "../../data/TodaysSpending.json";
-import im_today from "./assets/today.png";
-import im_transactions from "./assets/transactions.png";
-import im_expenses from "./assets/expenses.png";
-import im_savingGoals from "./assets/savingGoals.png";
+import im_today from "../../../public/assets/today.png";
+import im_transactions from "../../../public/assets/transactions.png";
+import im_expenses from "../../../public/assets/expenses.png";
+import im_savingGoals from "../../../public/assets/savingGoals.png";
 
 /*
     ============================
