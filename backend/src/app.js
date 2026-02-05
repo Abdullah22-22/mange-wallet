@@ -8,6 +8,8 @@ import truelayerRoutes from "./routes/Transactions/Transactions.js";
 import MockPurchase from "./routes/Transactions/MockCard.js";
 import trueLayerAuthRoutes from "./routes/Auth/TrueLayerAuth.js"
 import spendingRoutes from "./routes/Reports/Spending.js";
+import sessionRoutes from "./routes/Auth/Session.js";
+
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -22,5 +24,6 @@ app.use("/api/tl", truelayerRoutes);
 app.use("/api/mock-card", MockPurchase);
 app.use("/api/tl", trueLayerAuthRoutes);
 app.use("/api/reports", spendingRoutes);
+app.use("/api/session", sessionRoutes);
 
 startServer(app);

@@ -28,7 +28,9 @@ export const start = async (req, res) => {
     const CLIENT_ID = process.env.TL_CLIENT_ID?.trim();
 
     // Default scopes if not provided
-    const SCOPES = (process.env.TL_SCOPES || "info accounts balance transactions").trim();
+    // const SCOPES = (process.env.TL_SCOPES || "info accounts balance transactions").trim();
+    const SCOPES = (process.env.TL_SCOPES || "info accounts balance transactions offline_access").trim();
+
 
     /*
        ========================
@@ -171,6 +173,11 @@ export const callback = async (req, res) => {
     // Debugging proof
     console.log("[TL] Token saved for:", userId);
     console.log("[TL] Stored token:", getToken(userId));
+    console.log("scope from TL:", resp.data.scope);
+    console.log("refresh token exists:", Boolean(resp.data.refresh_token));
+    console.log("[TL] redirectUri used:", redirectUri);
+
+
 
     return res.json({ ok: true, userId });
   } catch (err) {

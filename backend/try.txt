@@ -7,7 +7,16 @@ GET  http://localhost:4001/api/tl/start
 GET  http://localhost:4001/api/tl/auth/callback    
 - Bank redirects here after login
 - Saves access token for the user
--  Still in Progress
+
+
+POSt http://localhost:4001/api/session/select-account
+- selectAccount
+
+{
+  "userId": "demo-user",
+  "accountId": "acc_xxx" "56c7b029e0f8ec5a2334fb0ffc2fface"
+}
+
 
 ==================== TRUE LAYER DATA =====================
 
