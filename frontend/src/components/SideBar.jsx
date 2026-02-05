@@ -1,11 +1,13 @@
 import { FaHome, FaWallet, FaChartBar, FaCog } from "react-icons/fa";
+import logo from "@/assets/wallet-1.png";
+
 import "./sidebar.css";
 
 function Sidebar() {
   return (
     <div className="sidebar">
       <div className="logo">
-        <img src="/assets/wallet-1.png" alt="logo" width="60"/>
+        <img src={logo} alt="logo" width="60"/>
       </div>
 
       <div className="menu-item">

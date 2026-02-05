@@ -5,6 +5,7 @@ import im_transactions from "@/assets/transactions.png";
 import im_expenses from "@/assets/expenses.png";
 import im_savingGoals from "@/assets/savingGoals.png";
 
+
 /*
     ============================
        Today's Spendings Card
