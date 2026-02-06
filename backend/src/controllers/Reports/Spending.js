@@ -3,7 +3,7 @@ import {
     buildSpendingReport,
     buildTodaysSpending,
     buildTopExpenseCategories,
-} from "../../modules/Transactions/spendingReport.js";
+} from "../../modules/Reports/spendingReport.js";
 
 import { mapMockTxToUnified } from "../../modules/Transactions/Transactions.logic.js";
 

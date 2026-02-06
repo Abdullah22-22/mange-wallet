@@ -5,10 +5,9 @@ import express from "express";
 
 import { startServer } from "./config/startServer.js";
 import truelayerRoutes from "./routes/Transactions/Transactions.js";
-import MockPurchase from "./routes/Transactions/MockCard.js";
-import trueLayerAuthRoutes from "./routes/Auth/TrueLayerAuth.js"
+import trueLayerAuthRoutes from "./routes/Transactions/TrueLayerAuth.js"
 import spendingRoutes from "./routes/Reports/Spending.js";
-import sessionRoutes from "./routes/Auth/Session.js";
+import sessionRoutes from "./routes/Transactions/Session.js";
 
 
 const __filename = fileURLToPath(import.meta.url);
@@ -21,7 +20,6 @@ const app = express();
 app.use(express.json());
 
 app.use("/api/tl", truelayerRoutes);
-app.use("/api/mock-card", MockPurchase);
 app.use("/api/tl", trueLayerAuthRoutes);
 app.use("/api/reports", spendingRoutes);
 app.use("/api/session", sessionRoutes);

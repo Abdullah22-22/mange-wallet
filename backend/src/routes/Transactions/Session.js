@@ -1,5 +1,5 @@
 import express from "express";
-import { selectAccount } from "../../controllers/Auth/Session.js";
+import { selectAccount } from "../../controllers/Transactions/Session.js";
 
 
 const router = express.Router();

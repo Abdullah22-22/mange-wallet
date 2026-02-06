@@ -29,8 +29,10 @@ const MockTransactionSchema = new mongoose.Schema(
         },
         category: {
             type: String,
-            default: "other"
+            enum: ["food", "transport", "entertainment", "subscriptions"],
+            default: "food",
         },
+
         necessity: {
             type: String,
             default: "unknown"
