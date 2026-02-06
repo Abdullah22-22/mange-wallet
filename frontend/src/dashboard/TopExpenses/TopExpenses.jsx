@@ -1,6 +1,5 @@
-import React from 'react';
 import './TopExpenses.css';
-import data from './TopExpenses.json';
+import data from '../../data/TopExpenses.json';
 
 const TopExpenses = () => {
   return (

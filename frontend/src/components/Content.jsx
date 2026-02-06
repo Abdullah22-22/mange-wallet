@@ -5,6 +5,7 @@ import SpendingInsights from "../dashboard/SpendingInsights/SpendingInsights"
 import spending from "../data/spending.json";
 import Savings from "../dashboard/monthlysavings/Savings"
 import TodaysSpending from "../dashboard/todaysSpending/TodaysSpending";
+import TopExpenses from "../dashboard/TopExpenses/TopExpenses";
 
 function Content() {
   return (
@@ -12,7 +13,7 @@ function Content() {
       <div className="box large-1"> <TodaysSpending /> </div>
       <div className="box medium-1"><SpendingLevel data={spending} /></div>
 
-      <div className="box large-2"></div>
+      <div className="box large-2"> <TopExpenses /></div>
       <div className="box medium-2"><SpendingComparison data={spending} /></div>
 
       <div className="box col-1"><Savings data= {spending}/></div>
