@@ -2,7 +2,7 @@ import ReactECharts from "echarts-for-react";
 
 const chartStyle = {
     width: "100%",
-    height: "220px"
+    height: "135px"
 };
 
 function Chart({ points = [], markerIndex = 5 }) {
