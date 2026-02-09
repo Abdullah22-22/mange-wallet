@@ -2,14 +2,14 @@ import { Router } from "express";
 import {
     CreatBankStatment,
     getBankStatments,
-    getTransactionById,
+    createMockStatement
 } from "../../controllers/Transactions/userBankAccount.js";
 
 const router = Router();
-
+router.post("/mock/statement", createMockStatement);
 router.post("/transactions", CreatBankStatment);
 router.get("/transactions", getBankStatments);
-router.get("/transactions/:id", getTransactionById);
+
 
 
 export default router;

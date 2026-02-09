@@ -1,23 +1,64 @@
+import MockTransaction from "../../modules/Transactions/MockTransaction.js";
+import { mapMockTxToUnified } from "../../modules/Transactions/Transactions.logic.js";
+import { seedMockTransactions } from "../../modules/Reports/bankStatement.js";
+
+
 /*
    ========================
      Bank Account Transactions (MVP)
    ========================
    - Uses default userId + default accountId
-   - POST: add purchase
+   - POST: add purchase for year or Mauali
    - GET : list purchases
 */
 
-import MockTransaction from "../../modules/Transactions/MockTransaction.js";
-import { mapMockTxToUnified } from "../../modules/Transactions/Transactions.logic.js";
+/*
+   ==================================
+     POST Bank statments for year
+   ==================================
+*/
 
-// const DEFAULT_USER_ID = "demo-user";
-// const DEFAULT_ACCOUNT_ID = "default-account";
+export async function createMockStatement(req, res) {
+    try {
 
+        const userId = req.user?.id || "demo-user";
+
+        const accountId = req.body?.accountId || "default-account";
+        const days = Number(req.body?.days || 90);
+
+        const result = await seedMockTransactions({
+            userId,
+            accountId,
+            days,
+        });
+
+        if (!result.allowed) {
+            return res.status(409).json({
+                ok: false,
+                message: "Mock bank statement already created",
+            });
+        }
+
+        return res.status(201).json({
+            ok: true,
+            userId,
+            accountId,
+            inserted: result.inserted,
+        });
+
+    } catch (err) {
+        console.error("Create mock statement error:", err);
+        return res.status(500).json({
+            ok: false,
+            message: err?.message || "Failed to create mock bank statement",
+        });
+    }
+}
 
 /*
-   ========================
-     POST Bank statments
-   ========================
+   ================================
+     POST Bank statments Mauali 
+   ================================
 */
 
 export async function CreatBankStatment(req, res) {
@@ -117,41 +158,4 @@ export async function getBankStatments(req, res) {
     }
 }
 
-/*
-   ========================
-     GET Transaction By ID
-   ========================
-*/
 
-export async function getTransactionById(req,res){
-
-    try{
-        const userId = "demo-user";
-        const accountId = "default-account";
-        const {id} = req.params;
-
-        const doc = await MockTransaction.findOne({
-            _id:id,
-            userId,
-            accountId,
-        }).lean();
-        if(!doc){
-            return res.status(404).json({
-                ok:false,
-                message:  "Transaction not found",
-            }); 
-        }
-        return res.json({
-            ok : true,
-            transaction: doc 
-        });
-
-    }catch(err){
-        return res.status(500).json({
-            ok: false,
-            message: "getTransactionById failed",
-            error: err?.message,
-        });
-    }
-
-}
