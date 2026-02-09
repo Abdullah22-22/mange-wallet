@@ -8,7 +8,6 @@ import spendingRoutes from "./routes/Reports/Spending.js";
 import sessionRoutes from "./routes/Transactions/Session.js";
 import bankAccountRoutes from "./routes/Transactions/userBankAccount.js"
 
-
 dotenv.config(); 
 const PORT = process.env.PORT || 3000;
 const app = express();

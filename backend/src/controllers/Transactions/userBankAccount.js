@@ -1,23 +1,186 @@
+import MockTransaction from "../../modules/Transactions/MockTransaction.js";
+import MockCard from "../../modules/Transactions/MockCard.js";
+import { mapMockTxToUnified } from "../../modules/Transactions/Transactions.logic.js";
+import { seedMockTransactions } from "../../modules/Reports/bankStatement.js";
+
+
+
 /*
-   ========================
+   ==================================
+     POST Bank account
+   ==================================
+*/
+
+function isVaildCardNumber(num) {
+    return /^\d{16}$/.test(num);
+}
+
+export async function createMockCard(req, res) {
+    try {
+
+        const userId = req.user?.id || "demo-user";
+        const { accountId, cardNumber, fullName } = req.body;
+
+        if (req.body?.account && req.body?.ok === true) {
+            return res.status(400).json({
+                ok: false,
+                message: "You sent a response-shaped body. Send {accountId, cardNumber, fullName}.",
+            });
+        }
+
+
+        if (!isVaildCardNumber(cardNumber)) {
+            return res.status.json({
+                ok: false,
+                message: "Invalid card number format",
+            });
+        }
+
+        const exists = await MockCard.findOne({ accountId });
+        if (exists) {
+            return res.status(400).json({
+                ok: false,
+                message: "Account already exists",
+            });
+        }
+
+        const last4 = cardNumber.slice(-4);
+
+        const expiryMonth = 12;
+        const expiryYear = new Date().getFullYear() + 3;
+
+        const card = await MockCard.create({
+            userId,
+            accountId,
+            cardId: `card_${Date.now()}`,
+            fullName,
+            last4,
+            expiryMonth,
+            expiryYear,
+            status: "active",
+        });
+
+        return res.status(201).json({
+            ok: true,
+            card: {
+                accountId: card.accountId,
+                cardId: card.cardId,
+                fullName: card.fullName,
+                cardNumberMasked: `**** **** **** ${last4}`,
+                expiryMonth,
+                expiryYear,
+            },
+        })
+
+
+    } catch (err) {
+        return res.status(500).json({
+            ok: false,
+            message: "Failed to create mock card",
+        });
+    }
+}
+
+/*
+   ==================================
+     GET Bank account
+   ==================================
+*/
+export async function getBankAccoun(req, res) {
+    try {
+
+        const userId = req.user?.id || "demo-user";
+        const account = await MockCard.findOne({ userId });
+
+        if (!account) {
+            return res.status(404).json({
+                ok: false,
+                message: "Bank account not found",
+            });
+        }
+        return res.json({
+            ok: true,
+            account: {
+                accountId: account.accountId,
+                cardId: account.cardId,
+                fullName: account.fullName,
+                cardNumberMasked: `**** **** **** ${account.last4}`,
+                expiryMonth: account.expiryMonth,
+                expiryYear: account.expiryYear,
+                status: account.status,
+            },
+        })
+
+    } catch (err) {
+        return res.status(500).json({
+            ok: false,
+            message: "Failed to get bank account",
+            error: err?.message,
+        });
+    }
+}
+
+
+
+/*<
+   ========================>
      Bank Account Transactions (MVP)
    ========================
    - Uses default userId + default accountId
-   - POST: add purchase
+   - POST: add purchase for year or Mauali
    - GET : list purchases
 */
 
-import MockTransaction from "../../modules/Transactions/MockTransaction.js";
-import { mapMockTxToUnified } from "../../modules/Transactions/Transactions.logic.js";
 
-// const DEFAULT_USER_ID = "demo-user";
-// const DEFAULT_ACCOUNT_ID = "default-account";
 
 
 /*
-   ========================
-     POST Bank statments
-   ========================
+   ==================================
+     POST Bank statments for year
+   ==================================
+*/
+
+export async function createMockStatement(req, res) {
+    try {
+
+        const userId = req.user?.id || "demo-user";
+
+        const accountId = req.body?.accountId || "default-account";
+        const days = Number(req.body?.days || 90);
+
+        const result = await seedMockTransactions({
+            userId,
+            accountId,
+            days,
+        });
+
+        if (!result.allowed) {
+            return res.status(409).json({
+                ok: false,
+                message: "Mock bank statement already created",
+            });
+        }
+
+        return res.status(201).json({
+            ok: true,
+            userId,
+            accountId,
+            inserted: result.inserted,
+        });
+
+    } catch (err) {
+        console.error("Create mock statement error:", err);
+        return res.status(500).json({
+            ok: false,
+            message: err?.message || "Failed to create mock bank statement",
+        });
+    }
+}
+
+/*
+   ================================
+     POST Bank statments Mauali 
+   ================================
 */
 
 export async function CreatBankStatment(req, res) {
@@ -117,41 +280,4 @@ export async function getBankStatments(req, res) {
     }
 }
 
-/*
-   ========================
-     GET Transaction By ID
-   ========================
-*/
 
-export async function getTransactionById(req,res){
-
-    try{
-        const userId = "demo-user";
-        const accountId = "default-account";
-        const {id} = req.params;
-
-        const doc = await MockTransaction.findOne({
-            _id:id,
-            userId,
-            accountId,
-        }).lean();
-        if(!doc){
-            return res.status(404).json({
-                ok:false,
-                message:  "Transaction not found",
-            }); 
-        }
-        return res.json({
-            ok : true,
-            transaction: doc 
-        });
-
-    }catch(err){
-        return res.status(500).json({
-            ok: false,
-            message: "getTransactionById failed",
-            error: err?.message,
-        });
-    }
-
-}
