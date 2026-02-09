@@ -1,4 +1,5 @@
 import { FaBell, FaCog } from "react-icons/fa";
+import logo from "@/assets/wallet-1.png";
 import "./topbar.css";
 
 function Topbar() {
@@ -10,7 +11,7 @@ function Topbar() {
         <FaBell />
         <FaCog />
         <img
-          src="/assets/profile.png"
+          src={logo}
           alt="profile"
           className="avatar"
         />
