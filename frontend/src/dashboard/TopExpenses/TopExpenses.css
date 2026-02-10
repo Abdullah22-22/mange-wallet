@@ -1,45 +1,72 @@
 .top-expenses-container {
   background-color: #2d2f39;
   color: #ffffff;
-  padding: 2rem;
+  padding: 14px;
   border-radius: 12px;
-  width: 100%;
+  width: 98%;
 }
 
-.expense-header {
+.top-expenses-container h2 {
+  margin-bottom: 10px !important;
+  font-size: 16px !important;
+}
+
+.expense-header,
+.expense-row {
   display: grid;
-  grid-template-columns: 40px 1fr 2fr 80px;
+  grid-template-columns: 28px 1fr 2fr 56px;
+  align-items: center;
+  gap: 10px;
+}
+
+.expense-header{
   color: #9ca3af;
-  font-size: 0.875rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid #3f414d;
-  margin-bottom: 1rem;
+  font-size: 12px;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .expense-row {
-  display: grid;
-  grid-template-columns: 40px 1fr 2fr 80px;
-  align-items: center;
-  padding: 0.75rem 0;
+ padding: 8px 0;
+ font-size: 13px;
 }
 
-.rank { color: #9ca3af; font-weight: bold; }
-.category-name { font-weight: 600; }
+.rank {
+  color: #9ca3af;
+  font-weight: bold;
+}
+
+.category-name {
+  font-weight: 600;
+}
 
 .progress-bar-bg {
   background-color: #3f414d;
-  height: 6px;
+  height: 5px;
   border-radius: 10px;
-  margin-right: 2rem;
-  overflow: hidden;
+  margin-right: 0;
 }
 
-.progress-fill { height: 100%; border-radius: 10px; }
+.progress-fill {
+  height: 100%;
+  border-radius: 10px;
+}
 
-.fill-food { background-color: #eab308; }
-.fill-transport { background-color: #2dd4bf; }
-.fill-entertainment { background-color: #3b82f6; }
-.fill-subscriptions { background-color: #a855f7; }
+.fill-food {
+  background-color: #eab308;
+}
+
+.fill-transport {
+  background-color: #2dd4bf;
+}
+
+.fill-entertainment {
+  background-color: #3b82f6;
+}
+
+.fill-subscriptions {
+  background-color: #a855f7;
+}
 
 .percent-badge {
   background-color: rgba(63, 65, 77, 0.5);

@@ -1,11 +1,11 @@
 import "./content.css";
-import SpendingComparison from "../dashboard/spendingComparison/SpendingComparison";
-import SpendingLevel from "../dashboard/spendinglevel/spendingLevel";
-import SpendingInsights from "../dashboard/SpendingInsights/SpendingInsights"
-import spending from "../data/spending.json";
-import Savings from "../dashboard/monthlysavings/Savings"
-import TodaysSpending from "../dashboard/todaysSpending/TodaysSpending";
-import TopExpenses from "../dashboard/TopExpenses/TopExpenses";
+import SpendingComparison from "../../dashboard/spendingComparison/SpendingComparison";
+import SpendingLevel from "../../dashboard/spendinglevel/spendingLevel";
+import SpendingInsights from "../../dashboard/SpendingInsights/SpendingInsights"
+import spending from "../../data/spending.json";
+import Savings from "../../dashboard/monthlysavings/Savings"
+import TodaysSpending from "../../dashboard/todaysSpending/TodaysSpending";
+import TopExpenses from "../../dashboard/TopExpenses/TopExpenses";
 
 function Content() {
   return (

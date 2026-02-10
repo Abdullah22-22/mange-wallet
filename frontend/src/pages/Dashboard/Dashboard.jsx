@@ -1,6 +1,6 @@
-import Sidebar from "../components/SideBar";
-import Topbar from "../components/TopBar";
-import Content from "../components/Content";
+import Sidebar from "../../components/SideBar/SideBar";
+import Topbar from "../../components/TopBar/TopBar";
+import Content from "../../components/Content/Content";
 import "./dashboard.css";
 
 function Dashboard() {

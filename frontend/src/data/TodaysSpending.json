@@ -8,7 +8,7 @@
   },
   "compareToYesterday": {
     "totalSpentDeltaPercent": 10.0,
-    "transactionsDeltaPercent": 8.0,
+    "transactionsDeltaPercent": 2.0,
     "categoriesDeltaPercent": 3.0
   }
 }

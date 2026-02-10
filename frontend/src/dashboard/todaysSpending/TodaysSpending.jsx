@@ -32,7 +32,7 @@ function TodaysSpending(){
 	return (
 	<div className='card'>
 		<div className='card-header'>
-		    <h2 className='card-title'>{title}</h2>
+		    <h1 className='card-title'>{title}</h1>
 		    <p className='card-subtitle'>Daily Financial Summary</p>
 		</div>
 
