@@ -42,7 +42,8 @@ function MonthlySavings() {
 		  (${Math.abs(diff_amount).toLocaleString()})
 		  compared to last month
 		</p>
-		// TODO add a functional meter
+	
+	
 	    </div>
 	);
 }

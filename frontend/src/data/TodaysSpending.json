@@ -1,0 +1,14 @@
+{
+  "currency": "EUR",
+  "date": "2026-02-01",
+  "today": {
+    "totalSpent": 1250.0,
+    "transactionsCount": 24,
+    "expenseCategoriesCount": 6
+  },
+  "compareToYesterday": {
+    "totalSpentDeltaPercent": 10.0,
+    "transactionsDeltaPercent": 2.0,
+    "categoriesDeltaPercent": 3.0
+  }
+}
