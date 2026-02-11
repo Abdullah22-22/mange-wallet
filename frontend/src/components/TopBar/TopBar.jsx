@@ -1,5 +1,5 @@
 import { FaBell, FaCog } from "react-icons/fa";
-import logo from "@/assets/wallet-1.png";
+import logo from "../../assets/profile.png";
 import "./topbar.css";
 
 function Topbar() {

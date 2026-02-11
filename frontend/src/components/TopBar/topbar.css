@@ -1,10 +1,12 @@
 .topbar {
-  height: 60px;
+  height: 50px;
+  min-height: 50px;
   background: #0f172a;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 20px;
+  border-bottom: 1px solid #16dbcb17;
 }
 
 /* .search {
@@ -22,7 +24,14 @@
   margin-left: auto; 
 }
 .avatar {
-  width: 35px;
-  height: 35px;
+  width: 25px;
+  height: 25px;
   border-radius: 50%;
+}
+.topbar .avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
 }

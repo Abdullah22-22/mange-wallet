@@ -1,5 +1,6 @@
-import { FaHome, FaWallet, FaChartBar, FaCog } from "react-icons/fa";
-import logo from "@/assets/wallet-1.png";
+import { FaHome, FaListAlt , FaCog } from "react-icons/fa";
+import { NavLink } from "react-router-dom";
+import logo from "../../assets/wallet-1.png";
 
 import "./sidebar.css";
 
@@ -10,20 +11,20 @@ function Sidebar() {
         <img src={logo} alt="logo" width="60"/>
       </div>
 
-      <div className="menu-item">
+      <NavLink to="/dashboard" end className="menu-item">
         <FaHome className="icon" />
         <span className="text">Dashboard</span>
-      </div>
+      </NavLink>
 
-      <div className="menu-item">
-        <FaChartBar className="icon" />
+      <NavLink to="./transactions" className="menu-item">
+        <FaListAlt  className="icon" />
         <span className="text">Transaction</span>
-      </div>
+      </NavLink>
 
-      <div className="menu-item">
+      <NavLink to="./settings" className="menu-item">
         <FaCog className="icon" />
         <span className="text">Settings</span>
-      </div>
+      </NavLink>
     </div>
   );
 }
