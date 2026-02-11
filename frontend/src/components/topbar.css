@@ -7,17 +7,19 @@
   padding: 0 20px;
 }
 
-.search {
+/* .search {
   width: 300px;
   padding: 8px 12px;
   border-radius: 6px;
   border: none;
-}
+} */
+ 
 .top-icons {
   display: flex;
   align-items: center;
   gap: 15px;
   color: white;
+  margin-left: auto; 
 }
 .avatar {
   width: 35px;

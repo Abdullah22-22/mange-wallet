@@ -14,13 +14,8 @@ function Sidebar() {
       </div>
 
       <div className="menu-item">
-        <FaWallet className="icon" />
-        <span className="text">Wallet</span>
-      </div>
-
-      <div className="menu-item">
         <FaChartBar className="icon" />
-        <span className="text">Analytics</span>
+        <span className="text">Transaction</span>
       </div>
 
       <div className="menu-item">
