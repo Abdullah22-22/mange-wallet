@@ -21,7 +21,7 @@ function InvestingBasics() {
           </div>
         </div>
 
-        {/* statrt second card*/}
+        {/* statrt second card */}
         <div className="investing-card">
           <div className="card-image-placeholder wallet-bg">
             <FaWallet className="placeholder-icon" />
