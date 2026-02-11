@@ -1,4 +1,8 @@
 .save-bills-wrapper {
+  background:
+		radial-gradient(520px 240px at 25% 0%, rgba(174, 236, 239, 0.16), transparent 60%),
+		radial-gradient(520px 240px at 75% 0%, rgba(201, 163, 255, 0.14), transparent 62%),
+		linear-gradient(180deg, rgba(22, 24, 34, 0.96), rgba(14, 16, 24, 0.96));
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
@@ -62,7 +66,6 @@
   align-items: center;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
 }
-
 .glow-icon {
   color: #ffdaa3;
   font-size: 20px;

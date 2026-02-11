@@ -1,5 +1,8 @@
 .top-expenses-container {
-  background-color: #2d2f39;
+  background:
+		radial-gradient(520px 240px at 25% 0%, rgba(174, 236, 239, 0.16), transparent 60%),
+		radial-gradient(520px 240px at 75% 0%, rgba(201, 163, 255, 0.14), transparent 62%),
+		linear-gradient(180deg, rgba(22, 24, 34, 0.96), rgba(14, 16, 24, 0.96));
   color: #ffffff;
   padding: 14px;
   border-radius: 12px;
