@@ -65,7 +65,8 @@ export async function getLocalSpending(req, res) {
     const report = buildSpendingReport(unified, range, currency);
     const today = buildTodaysSpending(unified, currency);
 
-    const topRange = range === "week" ? "week" : "month";
+    const topRange = range === "today" ? "today" : range === "week" ? "week" : "month";
+
     const top = buildTopExpenseCategories(unified, {
       range: topRange,
       currency,

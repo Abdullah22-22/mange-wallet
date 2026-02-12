@@ -87,6 +87,7 @@ function breakdownByCategory(txs) {
         .sort((a, b) => (b?.total ?? 0) - (a?.total ?? 0))
 }
 
+
 /*
    ========================
      Weekday Analysis
@@ -95,27 +96,27 @@ function breakdownByCategory(txs) {
 */
 
 function weekdayStats(txs) {
-  const map = WEEKDAYS.map((day) => ({
-    day,
-    total: 0,
-    count: 0,
-  }));
+    const map = WEEKDAYS.map((day) => ({
+        day,
+        total: 0,
+        count: 0,
+    }));
 
-  for (const t of txs) {
-    const d = new Date(t.occurredAt);
-    const idx = d.getUTCDay(); 
-    map[idx].total += Number(t.amount) || 0;
-    map[idx].count += 1;
-  }
+    for (const t of txs) {
+        const d = new Date(t.occurredAt);
+        const idx = d.getUTCDay();
+        map[idx].total += Number(t.amount) || 0;
+        map[idx].count += 1;
+    }
 
-  return map
-    .map((x) => ({
-      day: x.day,
-      total: Number(x.total.toFixed(2)),
-      count: x.count,
-      avg: x.count ? Number((x.total / x.count).toFixed(2)) : 0, 
-    }))
-    .sort((a, b) => (b?.total ?? 0) - (a?.total ?? 0));
+    return map
+        .map((x) => ({
+            day: x.day,
+            total: Number(x.total.toFixed(2)),
+            count: x.count,
+            avg: x.count ? Number((x.total / x.count).toFixed(2)) : 0,
+        }))
+        .sort((a, b) => (b?.total ?? 0) - (a?.total ?? 0));
 }
 
 
@@ -252,6 +253,27 @@ export function buildSpendingReport(unifiedTxs, range = "month", currency = "GBP
     }
 
     /*
+   ========================
+     Today's Spending
+   ========================
+   - Total spent today + count + number of categories
+*/if (range === "today") {
+        const from = startOfDayUTC(new Date());
+        const to = addDaysUTC(from, 1);
+
+        const todayTxs = txs.filter((t) => inRange(t, from, to));
+
+        return {
+            currency,
+            range: "today",
+            total: Number(sum(todayTxs).toFixed(2)),
+            categories: breakdownByCategory(todayTxs),
+            weekdayAnalysis: weekdayStats(todayTxs),
+        };
+    }
+
+
+    /*
        ========================
          Weekly Report (Default)
        ========================
@@ -269,15 +291,11 @@ export function buildSpendingReport(unifiedTxs, range = "month", currency = "GBP
         total: Number(sum(weekTxs).toFixed(2)),
         categories: breakdownByCategory(weekTxs),
         weekdayAnalysis: weekdayStats(weekTxs),
+
     };
+
 }
 
-/*
-   ========================
-     Today's Spending
-   ========================
-   - Total spent today + count + number of categories
-*/
 
 export function buildTodaysSpending(unifiedTxs, currency = "GBP") {
     const txs = onlySpending(unifiedTxs).filter((t) => t.currency === currency);

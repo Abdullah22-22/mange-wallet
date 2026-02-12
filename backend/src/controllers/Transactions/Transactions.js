@@ -84,37 +84,37 @@ export async function listAccounts(req, res) {
   }
 }
 
-/*
-   ========================
-     Get Transactions
-   ========================
-   - Fetches transactions for a single account
-*/
-export async function getTransactions(req, res) {
-  try {
-    const { userId } = req.query;
-    const { accountId } = req.params;
+// /*
+//    ========================
+//      Get Transactions
+//    ========================
+//    - Fetches transactions for a single account
+// */
+// export async function getTransactions(req, res) {
+//   try {
+//     const { userId } = req.query;
+//     const { accountId } = req.params;
 
-    /*
-       ========================
-         Validate Params
-       ========================
-    */
-    if (!userId || !accountId) {
-      return res.status(400).json({ message: "Missing userId or accountId" });
-    }
+//     /*
+//        ========================
+//          Validate Params
+//        ========================
+//     */
+//     if (!userId || !accountId) {
+//       return res.status(400).json({ message: "Missing userId or accountId" });
+//     }
 
-    const accessToken = await getValidAccessToken(userId);
-    const { data } = await tlGet(
-      `/accounts/${accountId}/transactions`,
-      accessToken
-    );
+//     const accessToken = await getValidAccessToken(userId);
+//     const { data } = await tlGet(
+//       `/accounts/${accountId}/transactions`,
+//       accessToken
+//     );
 
-    return res.json({ ok: true, transactions: data?.results || [] });
-  } catch (err) {
-    return res.status(err.status || 500).json({
-      ok: false,
-      message: err.message,
-    });
-  }
-}
+//     return res.json({ ok: true, transactions: data?.results || [] });
+//   } catch (err) {
+//     return res.status(err.status || 500).json({
+//       ok: false,
+//       message: err.message,
+//     });
+//   }
+// }

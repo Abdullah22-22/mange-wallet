@@ -1,6 +1,6 @@
 import express  from "express";
 import { start, callback } from "../../controllers/Transactions/TrueLayerAuth.js";
-import {listAccounts} from "../../controllers/Transactions/test.js"
+import {listAccounts} from "../../controllers/Transactions/Transactions.js"
 const router = express.Router();
 
 

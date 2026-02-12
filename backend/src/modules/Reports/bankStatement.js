@@ -68,7 +68,8 @@ export async function seedMockTransactions({ userId, accountId, days = 90 }) {
                 merchantName: item.merchant,
                 description: item.desc,
                 occurredAt,
-                tags: ["demo", item.tag],
+                category: item.tag,
+                tags: ["demo"],
                 source: "mock",
             });
         }
