@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { FaPen } from 'react-icons/fa';
-import './settings.css';
-import logo from "../assets/profile.png";
+import './Profile.css';
+import logo from "@/assets/profile.png";
 
-const Setting = () => {
+const Profile = () => {
   const [activeTab, setActiveTab] = useState('profile');
 
   return (
@@ -100,4 +100,4 @@ const Setting = () => {
   );
 };
 
-export default Setting;
+export default Profile;
