@@ -1,9 +1,11 @@
 import "./TodaysSpending.css";
 import spendingData from "../../data/TodaysSpending.json";
-import im_today from "@/assets/today.png";
+/* import im_today from "@/assets/today.png";
 import im_transactions from "@/assets/transactions.png";
 import im_expenses from "@/assets/expenses.png";
-import im_savingGoals from "@/assets/savingGoals.png";
+import im_savingGoals from "@/assets/savingGoals.png"; */
+import { FaDollarSign, FaExchangeAlt, FaTags, FaPiggyBank } from "react-icons/fa";
+
 
 
 /*
@@ -32,34 +34,34 @@ function TodaysSpending(){
 	return (
 	<div className='card'>
 		<div className='card-header'>
-		    <h2 className='card-title'>{title}</h2>
+		    <h1 className='card-title'>{title}</h1>
 		    <p className='card-subtitle'>Daily Financial Summary</p>
 		</div>
 
 	<div className='card-container'>
 		<div className='stat-card'>
-			<img src={im_today}></img>
+			<FaDollarSign className="stat-icon yellow"/>
 			<div className='box-large-text'>${today.totalSpent}</div>
 			<div className='box-normal-text'>Total spent today</div>
 			<div className={classes_yellow}>{spent_sign}{compareToYesterday.totalSpentDeltaPercent}% from yesterday</div>
 		</div>
 
 		<div className='stat-card'>
-			<img src={im_transactions}></img>
+			<FaExchangeAlt className="stat-icon green"/>
 			<div className='box-large-text'>{today.transactionsCount}</div>
 			<div className='box-normal-text'>Total spent today</div>
 			<div className={classes_green}>{transactions_sign}{compareToYesterday.transactionsDeltaPercent}% from yesterday</div>
 		</div>
 
 		<div className='stat-card'>
-			<img src={im_expenses}></img>
+			<FaTags className="stat-icon purple"/>
 			<div className='box-large-text'>{today.expenseCategoriesCount}</div>
 			<div className='box-normal-text'>Expense Categories</div>
 			<div className={classes_purple}>{categories_sign}{compareToYesterday.totalSpentDeltaPercent}% from yesterday</div>
 		</div>
 
 		<div className='stat-card'>
-			<img src={im_savingGoals}></img>
+			<FaPiggyBank className="stat-icon green"/>
 			<div className='box-large-text'>2</div>
 			<div className='box-normal-text'>New Saving Goals</div>
 			<div className={classes_green}>{compareToYesterday.totalSpentDeltaPercent}% from yesterday</div>

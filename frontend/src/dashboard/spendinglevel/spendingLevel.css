@@ -1,4 +1,6 @@
 .sl-card {
+  height: 100%;
+  width: 100%;
   border-radius: 14px;
   padding: 14px 14px 12px;
   background:
@@ -7,6 +9,8 @@
     linear-gradient(180deg, rgba(22, 24, 34, 0.96), rgba(14, 16, 24, 0.96));
   border: 1px solid rgba(255, 255, 255, 0.06);
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
 }
 
 /* ===== Header ===== */
@@ -21,6 +25,8 @@
   color: rgba(255, 255, 255, 0.92);
   font-size: 18px;
   font-weight: 800;
+  flex: 1; 
+  display: flex;
 }
 
 /* ===== Legend ===== */
