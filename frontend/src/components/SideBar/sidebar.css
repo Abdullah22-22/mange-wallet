@@ -1,12 +1,13 @@
 .sidebar {
-  width: 50px;
+  width: 70px;
   background: #111827;
   color: white;
   height: 100vh;
   transition: width 0.3s ease;
-  overflow: hidden;
   padding-top: 8px;
   box-sizing: border-box;
+  text-decoration: none;
+  border-right: 1px solid #16dbcb17;
 }
 
 .sidebar:hover {
@@ -42,4 +43,12 @@
 
 .sidebar:hover .text {
   opacity: 1;
+}
+.menu-item .icon {
+  color: white;
+}
+.menu-item .text {
+  color: white;
+  opacity: 0;
+  transition: opacity 0.2s ease;
 }

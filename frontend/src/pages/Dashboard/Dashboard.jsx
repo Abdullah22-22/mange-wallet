@@ -1,6 +1,7 @@
 import Sidebar from "../../components/SideBar/SideBar";
 import Topbar from "../../components/TopBar/TopBar";
-import Content from "../../components/Content/Content";
+import { Outlet } from "react-router-dom";
+
 import "./dashboard.css";
 
 function Dashboard() {
@@ -9,7 +10,9 @@ function Dashboard() {
       <Sidebar />
       <div className="main">
         <Topbar />
-        <Content />
+        <div className="content-wrapper">
+        <Outlet />
+        </div>
       </div>
     </div>
   );

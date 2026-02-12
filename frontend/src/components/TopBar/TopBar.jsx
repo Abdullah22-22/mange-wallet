@@ -1,15 +1,15 @@
 import { FaBell, FaCog } from "react-icons/fa";
-import logo from "@/assets/wallet-1.png";
+import logo from "../../assets/profile.png";
 import "./topbar.css";
 
 function Topbar() {
   return (
     <div className="topbar">
-      <input className="search" placeholder="Search..." />
+      {/* <input className="search" placeholder="Search..." /> */}
 
       <div className="top-icons">
-        <FaBell />
-        <FaCog />
+{/*         /<FaBell />
+        <FaCog /> */}
         <img
           src={logo}
           alt="profile"
