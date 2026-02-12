@@ -21,6 +21,9 @@ function Register() {
           <FaHome size={32} />
         </Link>
         <div className="auth-form">
+          <div className="mobile-logo">
+            <img src={logo} alt="logo" width="120" />
+          </div>
           <h2>Sign Up</h2>
 
           <input type="text" placeholder="First Name" />
