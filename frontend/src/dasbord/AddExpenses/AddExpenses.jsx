@@ -1,3 +1,4 @@
+import AddExpenses from AddExpenses.jsx
 import React, { useState } from "react";
 import "./AddExpenses.css";
 
@@ -18,7 +19,7 @@ function AddExpenses() {
   function deleteExpense(index) {
     setAmounts((prev) => prev.filter((_, i) => i !== index));
   }
-
+//button
   return (
     <div className="addExpense">
       <h1>Add Expenses</h1>
