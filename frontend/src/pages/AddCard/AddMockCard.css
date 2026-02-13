@@ -1,5 +1,6 @@
 .addCardContainer {
   max-width: 560px;
+  width: 100%;
   margin: 0 auto;
   background: #fff;
   border-radius: 14px;
@@ -14,7 +15,8 @@
 }
 
 .card3d {
-  width: 360px;
+  width: 100%;
+  max-width: 360px;
   height: 220px;
   position: relative;
   transform-style: preserve-3d;
@@ -141,14 +143,16 @@
 
 .field input {
   width: 100%;
-  padding: 10px 12px;
-  border: 1px solid #ddd;
+  padding: 10px;
   border-radius: 10px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  box-sizing: border-box;
 }
 
 .row3 {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
   gap: 10px;
 }
 
@@ -171,4 +175,25 @@
   padding: 12px;
   border: 1px solid #a2f2b1;
   border-radius: 10px;
+}
+
+@media (max-width: 768px) {
+  .addCardContainer {
+    padding: 12px;
+  }
+
+  .field input {
+    font-size: 13px;
+    padding: 8px;
+  }
+
+  .row3 {
+    grid-template-columns: 1fr; 
+    gap: 8px;
+  }
+
+  .submitBtn {
+    padding: 10px;
+    font-size: 13px;
+  }
 }
