@@ -1,14 +1,14 @@
-import express from "express";
 import dotenv from "dotenv";
+import express from "express";
 import rateLimit from "express-rate-limit";
 import connectDB from "./db/connectDB.js";
-
 import trueLayerAuthRoutes from "./routes/Transactions/TrueLayerAuth.js"
 import spendingRoutes from "./routes/Reports/Spending.js";
 import sessionRoutes from "./routes/Transactions/Session.js";
 import bankAccountRoutes from "./routes/Transactions/userBankAccount.js"
-
-dotenv.config(); 
+import userRouter from "./routes/userRouter.js";
+import cookieParser from "cookie-parser";
+dotenv.config();
 const PORT = process.env.PORT || 3000;
 const app = express();
 
@@ -20,6 +20,8 @@ const limiter = rateLimit({
 });
 
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
 app.use(limiter);
 
 
@@ -27,8 +29,7 @@ app.use("/api/tl", trueLayerAuthRoutes);
 app.use("/api/reports", spendingRoutes);
 app.use("/api/session", sessionRoutes);
 app.use("/api/bank", bankAccountRoutes);
-
-
+app.use("/api/users",userRouter);
 
 
 

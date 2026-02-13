@@ -1,4 +1,4 @@
-const { body } = require("express-validator");
+import { body } from "express-validator";
 
 const UserReg = [
   body("name")
@@ -48,7 +48,4 @@ const UserLogin = [
     ),
 ];
 
-module.exports = {
-  UserReg,
-  UserLogin,
-};
+export { UserReg, UserLogin };
