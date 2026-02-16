@@ -58,6 +58,15 @@ function sum(txs) {
     return txs.reduce((a, t) => a + t.amount, 0);
 }
 
+function addYearsUTC(d, n) {
+    return new Date(Date.UTC(d.getUTCFullYear() + n, d.getUTCMonth(), d.getUTCDate()));
+}
+
+function startOfMinuteUTC(d = new Date()) {
+    return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), d.getUTCHours(), d.getUTCMinutes()));
+
+}
+
 /*
    ========================
      Category Breakdown
@@ -237,19 +246,39 @@ export function buildSpendingReport(unifiedTxs, range = "month", currency = "GBP
        - Filters only current year
        - Total spend + categories + monthly totals
     */
-    if (range === "year") {
-        const year = now.getUTCFullYear();
+    // if (range === "year") {
+    //     const year = now.getUTCFullYear();
 
-        // IMPORTANT: only include txs from this year
-        const yearTxs = txs.filter((t) => new Date(t.occurredAt).getUTCFullYear() === year);
+    //     // IMPORTANT: only include txs from this year
+    //     const yearTxs = txs.filter((t) => new Date(t.occurredAt).getUTCFullYear() === year);
+
+    //     return {
+    //         currency,
+    //         range: "yearly",
+    //         total: Number(sum(yearTxs).toFixed(2)),
+    //         categories: breakdownByCategory(yearTxs),
+    //         monthlyTotals: monthlyTotals(yearTxs, year),
+    //     };
+    // }
+
+    if (range === "year") {
+        const to = addDaysUTC(startOfDayUTC(now), 1);
+        const from = addYearsUTC(to, -1);
+        const yearTxs = txs.filter((t) => inRange(t, from, to));
 
         return {
             currency,
             range: "yearly",
+            window: {
+                from: from.toISOString().slice(0, 10),
+                to: to.toISOString().slice(0, 10),
+            },
             total: Number(sum(yearTxs).toFixed(2)),
             categories: breakdownByCategory(yearTxs),
-            monthlyTotals: monthlyTotals(yearTxs, year),
+
+            monthlyTotals: monthlyTotalsInRange(yearTxs, from, to),
         };
+
     }
 
     /*
@@ -384,4 +413,56 @@ export function buildTopExpenseCategories(unifiedTxs, opts = {}) {
         },
         topCategories: top,
     };
+}
+
+
+
+
+
+
+
+function monthlyTotalsInRange(txs, from, to) {
+  const labels = [];
+  const totals = [];
+
+  let cursor = startOfMonthUTC(from);
+  const end = startOfMonthUTC(to);
+
+  while (cursor.getTime() < end.getTime()) {
+    labels.push(`${MONTHS[cursor.getUTCMonth()]} ${cursor.getUTCFullYear()}`);
+    totals.push(0);
+    cursor = addMonthsUTC(cursor, 1);
+  }
+
+
+  for (const t of txs) {
+    const d = new Date(t.occurredAt);
+    const m = startOfMonthUTC(d).getTime();
+
+
+    const idx = Math.floor(
+      (Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1) - Date.UTC(from.getUTCFullYear(), from.getUTCMonth(), 1)) /
+      (1000 * 60 * 60 * 24 * 30) 
+    );
+  }
+
+  const indexMap = {};
+  let c = startOfMonthUTC(from);
+  for (let i = 0; i < labels.length; i++) {
+    const key = `${c.getUTCFullYear()}-${c.getUTCMonth()}`;
+    indexMap[key] = i;
+    c = addMonthsUTC(c, 1);
+  }
+
+  for (const t of txs) {
+    const d = new Date(t.occurredAt);
+    const key = `${d.getUTCFullYear()}-${d.getUTCMonth()}`;
+    const idx = indexMap[key];
+    if (idx !== undefined) totals[idx] += t.amount;
+  }
+
+  return totals.map((v, i) => ({
+    month: labels[i],
+    total: Number(v.toFixed(2)),
+  }));
 }

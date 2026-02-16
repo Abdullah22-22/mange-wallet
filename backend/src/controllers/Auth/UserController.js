@@ -1,9 +1,9 @@
 // this is the controller for user related operations like registration, login, etc.
-import User from "../src/modules/Auth/userModel.js";
+import User from "../../modules/Auth/userModel.js";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
-import { AccessToken, RefreshToken } from "../src/utils/cookies.js";
-import { CreateJsonWebToken } from "../src/utils/Jsonwebtoken.js";
+import { AccessToken, RefreshToken } from "../../utils/cookies.js";
+import { CreateJsonWebToken } from "../../utils/Jsonwebtoken.js";
 
 // login user
 const login = async (req, res, next) => {
