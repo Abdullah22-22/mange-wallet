@@ -6,7 +6,7 @@ import trueLayerAuthRoutes from "./routes/Transactions/TrueLayerAuth.js"
 import spendingRoutes from "./routes/Reports/Spending.js";
 import sessionRoutes from "./routes/Transactions/Session.js";
 import bankAccountRoutes from "./routes/Transactions/userBankAccount.js"
-import userRouter from "./routes/userRouter.js";
+import userRouter from "./routes/Auth/userRouter.js";
 import cookieParser from "cookie-parser";
 dotenv.config();
 const PORT = process.env.PORT || 3000;
