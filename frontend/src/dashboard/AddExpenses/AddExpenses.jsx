@@ -1,4 +1,4 @@
-import AddExpenses from AddExpenses.jsx
+
 import React, { useState } from "react";
 import "./AddExpenses.css";
 

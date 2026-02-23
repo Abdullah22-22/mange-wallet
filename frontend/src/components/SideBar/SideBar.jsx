@@ -30,10 +30,11 @@ function Sidebar() {
         <FaMoneyCheckAlt className="icon" />
         <span className="text">Add Card</span>
       </NavLink>
-        <NavLink to="./ConnectBank" className="menu-item">
+      <NavLink to="./ConnectBank" className="menu-item">
         <FaMoneyCheckAlt className="icon" />
         <span className="text">Connect Bank</span>
       </NavLink>
+
     </div>
   );
 }
