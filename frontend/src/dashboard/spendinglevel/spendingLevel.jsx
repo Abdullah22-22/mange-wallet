@@ -16,7 +16,7 @@ function SpendingLevel({ raw, data }) {
      ========================= */
   const view = useMemo(() => {
     if (!source) return { currency: "EUR", points: [] };
-    return Week(source, "avg");
+    return Week(source, "sum");
   }, [source]);
 
   if (!source) return null;

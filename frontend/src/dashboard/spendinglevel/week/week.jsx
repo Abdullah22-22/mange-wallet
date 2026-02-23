@@ -12,33 +12,69 @@ const DOW = [
 ];
 
 /* =========================
-   DAY INDEX HELPER
-   ========================= */
+   API → INTERNAL KEY MAP
+   =========================
+   - API weekdayAnalysis uses: "Sun".."Sat"
+   - Chart order uses DOW (Mon..Sun)
+*/
+const API_DAY_TO_KEY = {
+  Sun: "sun",
+  Mon: "mon",
+  Tue: "tue",
+  Wed: "wed",
+  Thu: "thu",
+  Fri: "fri",
+  Sat: "sat",
+};
+
+/* =========================
+   LEGACY DAY INDEX HELPER
+   =========================
+   - Used only for monthly series fallback
+*/
 function dayIndexFromDayNumber(dayNumber) {
   return (dayNumber - 1) % 7;
 }
+
 /* =========================
-   WEEK AGGREGATION LOGIC
-   ========================= */
-function Week(raw, mode = "avg") {
-  /* =========================
-       RAW SERIES DATA
-       ========================= */
+   WEEKDAY AGGREGATION (NEW)
+   =========================
+   - Uses raw.weekdayAnalysis if present
+   - Each bucket represents ALL same weekdays in previous month
+*/
+function pointsFromWeekdayAnalysis(weekdayAnalysis = [], mode = "avg") {
+  const map = {};
+
+  for (const item of weekdayAnalysis) {
+    const key = API_DAY_TO_KEY[item?.day];
+    if (!key) continue;
+
+    map[key] = {
+      total: Number(item?.total) || 0,
+      count: Number(item?.count) || 0,
+      avg: Number(item?.avg) || 0,
+    };
+  }
+
+  return DOW.map((d) => {
+    const v = map[d.key] || { total: 0, count: 0, avg: 0 };
+    const y = mode === "sum" ? v.total : mode === "avg" ? v.avg : v.count ? v.total / v.count : 0;
+
+    return { x: d.label, y: Math.round(y) };
+  });
+}
+
+/* =========================
+   MONTH SERIES FALLBACK (OLD)
+   =========================
+   - Builds a "week view" from this_month daily series
+*/
+function pointsFromMonthlySeries(raw, mode = "avg") {
   const series = raw?.series || [];
+  const current = series.find((s) => s.id === "this_month")?.data || [];
 
-  const current = series.find(
-    (s) => s.id === "this_month")?.data || [];
+  const buckets = Array.from({ length: 7 }, () => ({ sum: 0, count: 0 }));
 
-
-  /* =========================
-     INIT WEEK BUCKETS
-     ========================= */
-  const buckets = Array.from({ length: 7 },
-    () => ({ sum: 0, count: 0 }))
-
-  /* =========================
-     DISTRIBUTE DATA INTO DAYS
-     ========================= */
   for (const p of current) {
     const dayNumber = Number(p.x);
     const idx = dayIndexFromDayNumber(dayNumber);
@@ -47,27 +83,33 @@ function Week(raw, mode = "avg") {
     buckets[idx].sum += value;
     buckets[idx].count += 1;
   }
-  /* =========================
-   BUILD FINAL POINTS
-   ========================= */
-  const points = DOW.map((d, idx) => {
+
+  return DOW.map((d, idx) => {
     const { sum, count } = buckets[idx];
     const y = mode === "sum" ? sum : count ? sum / count : 0;
 
-    /* =========================
-       RETURN RESULT
-       ========================= */
-    return {
-      x: d.label,
-      y: Math.round(y),
-    }
-  })
+    return { x: d.label, y: Math.round(y) };
+  });
+}
 
+/* =========================
+   WEEK VIEW BUILDER
+   =========================
+   - Prefers weekdayAnalysis (weekly report)
+   - Falls back to monthly series behavior
+*/
+function Week(raw, mode = "avg") {
+  if (Array.isArray(raw?.weekdayAnalysis) && raw.weekdayAnalysis.length) {
+    return {
+      currency: raw?.currency || "EUR",
+      points: pointsFromWeekdayAnalysis(raw.weekdayAnalysis, mode),
+    };
+  }
 
   return {
     currency: raw?.currency || "EUR",
-    points,
+    points: pointsFromMonthlySeries(raw, mode),
   };
 }
 
-export default Week
+export default Week;

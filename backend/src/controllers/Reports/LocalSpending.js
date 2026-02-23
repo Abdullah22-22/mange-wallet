@@ -1,5 +1,5 @@
-
-import MockTransaction from "../../modules/Transactions/MockTransaction.js";
+import MockTransaction from "../../modules/Transactions/Local/MockTransaction.js";
+import MockCard from "../../modules/Transactions/Local/MockCard.js";
 import {
   buildSpendingReport,
   buildTodaysSpending,
@@ -8,94 +8,135 @@ import {
 import { mapMockTxToUnified } from "../../modules/Transactions/Transactions.logic.js";
 
 /*
-   ========================
-     Constants
-   ========================
+  ======================================
+  Helper Function
+  ======================================
 */
-const DEFAULT_USER_ID = "demo-user";
-const DEFAULT_ACCOUNT_ID = "default-account";
+
+/**
+ * Get the accountId linked to the user.
+ * If no card exists, return null.
+ */
+async function resolveAccountId(userId) {
+  const card = await MockCard.findOne({ userId }).lean();
+  return card?.accountId || null;
+}
 
 /*
-   ========================
-     Get Local Spending
-   ========================
-   - Reads mock transactions from local DB
-   - Maps transactions to unified model
-   - Builds spending reports (week / month / year)
-   - Builds today’s spending summary
-   - Builds top expense categories
-   - Used as offline / fallback data source
+  ======================================
+  Get Spending Dashboard (Local DB)
+  ======================================
 */
-export async function getLocalSpending(req, res) {
+
+/**
+ * Return a full spending dashboard for the user.
+ * Includes:
+ * - Today summary
+ * - Weekly report
+ * - Monthly report
+ * - Yearly report
+ * - Top expense categories
+ */
+export async function getSpendingDashboard(req, res) {
   try {
-    /*
-       ========================
-         Resolve Context
-       ========================
-    */
-    const userId = DEFAULT_USER_ID;
-    const accountId = DEFAULT_ACCOUNT_ID;
+    // Extract user ID from JWT payload
+    // const userId = (req.user?._id || req.user?.id)?.toString();
+    const userId = req.userId;
 
-    const range = (req.query?.range || "month").toString().toLowerCase();
-    const currency = (req.query?.currency || "EUR").toString().toUpperCase();
+    // If no authenticated user, return 401
+    if (!userId) {
+      return res.status(401).json({ ok: false, message: "Unauthorized" });
+    }
 
-    /*
-       ========================
-         Fetch Mock Transactions
-       ========================
-    */
+    // Get requested currency (default = EUR)
+    const currency = (req.query?.currency || "EUR")
+      .toString()
+      .toUpperCase();
+
+    // Resolve accountId linked to user
+    const accountId = await resolveAccountId(userId);
+
+    // If user has no bank card yet → return empty dashboard
+    if (!accountId) {
+      return res.json({
+        ok: true,
+        source: "local-db",
+        userId,
+        accountId: null,
+        currency,
+        report: {
+          today: buildSpendingReport([], "today", currency),
+          weekly: buildSpendingReport([], "week", currency),
+          monthly: buildSpendingReport([], "month", currency),
+          yearly: buildSpendingReport([], "year", currency),
+        },
+        today: buildTodaysSpending([], currency),
+        top: buildTopExpenseCategories([], {
+          range: "month",
+          currency,
+          limit: 4,
+        }),
+        message: "No bank card yet. Returning empty dashboard.",
+      });
+    }
+
+    // 1) Fetch all transactions once (sorted by newest first)
     const docs = await MockTransaction.find({ userId, accountId })
       .sort({ occurredAt: -1 })
       .lean();
 
-    /*
-       ========================
-         Map to Unified Model
-       ========================
-    */
+    // 2) Convert transactions to unified format
     const unified = docs
       .map((tx) => mapMockTxToUnified(tx, { userId }))
       .filter(Boolean);
 
-    /*
-       ========================
-         Build Reports
-       ========================
-    */
-    const report = buildSpendingReport(unified, range, currency);
-    const today = buildTodaysSpending(unified, currency);
+    // 3) Build dashboard data
 
-    const topRange = range === "today" ? "today" : range === "week" ? "week" : "month";
+    // Today summary (total spending today)
+    const todaySummary = buildTodaysSpending(unified, currency);
+
+    // Reports for different time ranges
+    const yearly = buildSpendingReport(unified, "year", currency);
+    const monthly = buildSpendingReport(unified, "month", currency);
+    const weekly = buildSpendingReport(unified, "week", currency);
+    const todayReport = buildSpendingReport(unified, "today", currency);
+
+    // Determine range for top categories (default = month)
+    const topForRange =
+      (req.query?.topRange || "month").toString().toLowerCase();
 
     const top = buildTopExpenseCategories(unified, {
-      range: topRange,
+      range:
+        topForRange === "today"
+          ? "today"
+          : topForRange === "week"
+          ? "week"
+          : "month",
       currency,
       limit: 4,
     });
 
-    /*
-       ========================
-         Response
-       ========================
-    */
+    // Return full dashboard response
     return res.json({
       ok: true,
       source: "local-db",
       userId,
       accountId,
-      report,
-      today,
+      currency,
+      report: {
+        today: todayReport,
+        weekly,
+        monthly,
+        yearly,
+      },
+      today: todaySummary,
       top,
     });
   } catch (err) {
-    /*
-       ========================
-         Error Handling
-       ========================
-    */
+    // Handle unexpected server errors
     return res.status(500).json({
       ok: false,
-      message: "getLocalSpending failed",
+      message: "getSpendingDashboard failed",
       error: err?.message,
     });
   }

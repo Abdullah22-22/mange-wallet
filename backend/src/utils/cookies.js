@@ -2,7 +2,7 @@
 
 const RefreshToken =(res,token) => {
     res.cookie('RefreshToken', token, {
-        httpOnly: false,
+        httpOnly: true,
         maxAge: 1 * 24 * 60 * 60 * 1000, 
         sameSite:'lax'
 });
@@ -10,7 +10,7 @@ const RefreshToken =(res,token) => {
 const AccessToken = (res, token) => {
     
     res.cookie('AccessToken', token, {
-        httpOnly: false,
+        httpOnly: true,
         maxAge: 15 * 60 * 1000,  
         sameSite: 'lax'
     });

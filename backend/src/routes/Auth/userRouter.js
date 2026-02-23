@@ -3,12 +3,13 @@
 import { Router } from 'express';
 import { UserLogin, UserReg } from '../../utils/valid.js';
 import { login, register, renew } from '../../controllers/Auth/UserController.js';
+import { validate } from "../../Middleware/validate.js";
 
 const userRouter = Router();
 
 
-userRouter.post('/login', UserLogin, login);
-userRouter.post('/register', UserReg, register);
+userRouter.post('/login', UserLogin,validate, login);
+userRouter.post('/register', UserReg, validate, register);
 userRouter.get('/renew', renew);
 
 export default userRouter;

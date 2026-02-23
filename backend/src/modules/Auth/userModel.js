@@ -28,6 +28,7 @@ const userSchema = new Schema(
       type: String,
       required: [true, "User password is required"],
       minlength: [6, "Password must be at least 6 characters"],
+      select: false,
       set: (v) => bcrypt.hashSync(v, bcrypt.genSaltSync(10)),
     },
     phone: {

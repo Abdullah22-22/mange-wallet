@@ -1,8 +1,9 @@
 import { Router } from "express";
-import { getLocalSpending } from "../../controllers/Reports/LocalSpending.js";
+import { getSpendingDashboard } from "../../controllers/Reports/LocalSpending.js";
+import { protect } from "../../Middleware/authe.js";
 const router = Router();
 
-router.get("/spending", getLocalSpending);
+router.get("/spending", protect, getSpendingDashboard);
 
 export default router;
 

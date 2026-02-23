@@ -9,7 +9,7 @@ import { CreateJsonWebToken } from "../../utils/Jsonwebtoken.js";
 const login = async (req, res, next) => {
   try {
     const { email, password } = req.body; // if we can change from email and password to username and password and to do that just replace the email to username
-    const user = await User.findOne({ email });
+    const user = await User.findOne({ email }).select("+password");
     if (!user) {
       return res.status(400).json({ message: "Invalid email or password" });
     }
@@ -18,15 +18,25 @@ const login = async (req, res, next) => {
     if (!isMatch) {
       return res.status(400).json({ message: "Invalid email or password" });
     }
-    
-    const token = CreateJsonWebToken({ user }, process.env.jwt, "15m");
+
+    const token = CreateJsonWebToken(
+      { sub: user._id.toString(), authType: "local" },
+      process.env.jwt,
+      "15m"
+    );
     AccessToken(res, token);
 
     // creating refresh token for user verification
-    const refreshToken =  CreateJsonWebToken({ user },process.env.jwt, "1d" );
+    const refreshToken = CreateJsonWebToken(
+      { sub: user._id.toString(), authType: "local" },
+      process.env.jwt,
+      "1d"
+    );
     RefreshToken(res, refreshToken);
 
-    res.status(200).json({ message: "Login successful", user });
+    const userObj = user.toObject();
+    delete userObj.password;
+    res.status(200).json({ message: "Login successful", user: userObj,token,refreshToken });
   } catch (error) {
     console.error("Error", error);
     res.status(500).json({ message: "Server error" });
@@ -43,7 +53,11 @@ const register = async (req, res, next) => {
       return res.status(400).json({ message: "User already exists" });
     }
     const user = await User.create({ name, email, password });
-    res.status(201).json({ message: "User registered successfully", user });
+
+    const userObj = user.toObject();
+    delete userObj.password;
+
+    res.status(201).json({ message: "User registered successfully", user: userObj });
   } catch (error) {
     console.error("Error", error);
     res.status(500).json({ message: "Server error" });
@@ -61,8 +75,14 @@ const renew = async (req, res, next) => {
     if (!decoded) {
       return res.status(401).json({ message: "Invalid refresh token" });
     }
-    const token = CreateJsonWebToken(decoded.user, process.env.jwt, "15m");
+    const token = CreateJsonWebToken(
+      { sub: decoded.sub, authType: decoded.authType },
+      process.env.jwt,
+      "15m"
+    );
+
     AccessToken(res, token);
+    
     res.status(200).json({ message: "Access token renewed successfully" });
   } catch (error) {
     console.error("Error", error);

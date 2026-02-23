@@ -1,14 +1,16 @@
 import { useMemo, useState } from "react";
 import { onlyDigits, validate } from "./Digits";
+import useMockCard from "../../hooks/useMockCard";
 import "./AddMockCard.css";
 
-function AddMockCard({ initialData, onSubmit }) {
+function AddMockCard({ initialData }) {
     const [fullName, setFullName] = useState(initialData?.fullName || "");
     const [cardNumber, setCardNumber] = useState(initialData?.cardNumber || "");
     const [cvc, setCvc] = useState(initialData?.cvc || "");
     const [expiryMonth, setExpiryMonth] = useState(initialData?.expiryMonth || 12);
     const [expiryYear, setExpiryYear] = useState(initialData?.expiryYear || 2030);
 
+    const { createCard } = useMockCard();
 
     /* =========================
        UI STATE
@@ -46,7 +48,7 @@ function AddMockCard({ initialData, onSubmit }) {
 
         const payload = {
             fullName: fullName.trim(),
-            cardNumber,
+            cardNumber: onlyDigits(cardNumber).slice(0, 16),
             cvc,
             expiryMonth: Number(expiryMonth),
             expiryYear: Number(expiryYear),
@@ -60,15 +62,14 @@ function AddMockCard({ initialData, onSubmit }) {
 
         try {
             setLoading(true);
-            const res = await onSubmit(payload);
+            const res = await createCard(payload);
             if (!res?.ok) {
                 setError(res?.message || "Something went wrong");
                 return;
             }
             setCreated(res.card);
         } catch (err) {
-            console.error(err);
-            setError("Something went wrong");
+            setError(err?.response?.data?.message || err?.message || "Something went wrong");
         } finally {
             setLoading(false);
         }
@@ -179,7 +180,7 @@ function AddMockCard({ initialData, onSubmit }) {
                     <div className="success">
                         <b>Done</b>
                         <div>Card ID: {created.cardId}</div>
-                        <div>Masked: {created.maskedNumber}</div>
+                        <div>Masked: {created.cardNumberMasked}</div>
                         <div>
                             Expiry: {created.expiryMonth}/{created.expiryYear}
                         </div>

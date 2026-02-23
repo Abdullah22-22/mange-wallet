@@ -1,101 +1,44 @@
-/*
-   ========================
-     TrueLayer API Utilities
-   ========================
-   - Auth helpers (OAuth)
-   - Token exchange & refresh
-   - Authorized data requests
-*/
-
 import axios from "axios";
+import { getToken, saveToken, clearToken } from "../modules/Transactions/truelayer/tokenStore.js";
 
 /*
-   ========================
-     Environment Loader
-   ========================
-   - Centralized access to env vars
+  ========================
+    Env Helper (minimal)
+  ========================
 */
 function getEnv() {
   return {
-    AUTH_BASE: process.env.TL_AUTH_BASE,
-    DATA_BASE: process.env.TL_DATA_BASE,
-    CLIENT_ID: process.env.TL_CLIENT_ID,
-    CLIENT_SECRET: process.env.TL_CLIENT_SECRET,
-    REDIRECT_URI: process.env.TL_REDIRECT_URI,
-    SCOPES: process.env.TL_SCOPES,
+    AUTH_BASE: process.env.TL_AUTH_BASE?.trim(),
+    DATA_BASE: process.env.TL_DATA_BASE?.trim(),
+    CLIENT_ID: process.env.TL_CLIENT_ID?.trim(),
+    CLIENT_SECRET: process.env.TL_CLIENT_SECRET?.trim(),
   };
 }
 
 /*
-   ========================
-     Axios Error Normalizer
-   ========================
-   - Converts axios errors to a standard payload
+  ========================
+    Axios Error Normalizer
+  ========================
 */
 function axiosErrorToPayload(err) {
-  const status = err?.response?.status;
-  const data = err?.response?.data;
-
   return {
     message: err?.message || "Request failed",
-    status: status ?? 500,
-    data,
+    status: err?.response?.status ?? 500,
+    data: err?.response?.data,
   };
 }
 
 /*
-   ========================
-     Build Auth URL
-   ========================
-   - Creates the OAuth authorization URL
+  ========================
+    Token Expiry Calculator
+  ========================
 */
-export function buildAuthUrl(state) {
-  const { AUTH_BASE, CLIENT_ID, REDIRECT_URI, SCOPES } = getEnv();
-
-  const qs = new URLSearchParams({
-    response_type: "code",
-    client_id: CLIENT_ID,
-    redirect_uri: REDIRECT_URI,
-    scope: SCOPES,
-    state,
-  });
-
-  return `${AUTH_BASE}/?${qs.toString()}`;
-}
+const calcExpiresAt = (expiresIn) => new Date(Date.now() + Number(expiresIn || 0) * 1000);
 
 /*
-   ========================
-     Exchange Code for Token
-   ========================
-   - Uses authorization_code grant
-*/
-export async function exchangeCodeForToken(code) {
-  const { AUTH_BASE, CLIENT_ID, CLIENT_SECRET, REDIRECT_URI } = getEnv();
-
-  const body = new URLSearchParams({
-    grant_type: "authorization_code",
-    client_id: CLIENT_ID,
-    client_secret: CLIENT_SECRET,
-    redirect_uri: REDIRECT_URI,
-    code,
-  });
-
-  try {
-    const { data } = await axios.post(`${AUTH_BASE}/connect/token`, body, {
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    });
-    return data;
-  } catch (err) {
-    const payload = axiosErrorToPayload(err);
-    throw Object.assign(new Error("exchangeCodeForToken failed"), payload);
-  }
-}
-
-/*
-   ========================
-     Refresh Access Token
-   ========================
-   - Uses refresh_token grant
+  ========================
+    Refresh Access Token
+  ========================
 */
 export async function refreshAccessToken(refreshToken) {
   const { AUTH_BASE, CLIENT_ID, CLIENT_SECRET } = getEnv();
@@ -119,10 +62,52 @@ export async function refreshAccessToken(refreshToken) {
 }
 
 /*
-   ========================
-     Authorized GET Request
-   ========================
-   - Calls TrueLayer Data API with Bearer token
+  ========================
+    Get Valid Access Token
+  ========================
+  - Reads token from Mongo
+  - Refreshes if expires in <= 30 seconds
+  - invalid_grant => clears token => 401 (re-connect required)
+*/
+export async function getValidAccessToken(userId) {
+  const token = await getToken(userId);
+
+  if (!token) {
+    const err = new Error("Bank not connected");
+    err.status = 401;
+    throw err;
+  }
+
+  const stillValid = new Date(token.expiresAt) > new Date(Date.now() + 30_000);
+  if (stillValid) return token.accessToken;
+
+  try {
+    const fresh = await refreshAccessToken(token.refreshToken);
+
+    const updated = {
+      accessToken: fresh.access_token,
+      refreshToken: fresh.refresh_token || token.refreshToken,
+      expiresAt: calcExpiresAt(fresh.expires_in),
+      scope: fresh.scope,
+    };
+
+    await saveToken(userId, updated);
+    return updated.accessToken;
+  } catch (err) {
+    if (err?.data?.error === "invalid_grant") {
+      await clearToken(userId);
+      const e = new Error("Re-connect required");
+      e.status = 401;
+      throw e;
+    }
+    throw err;
+  }
+}
+
+/*
+  ========================
+    Authorized GET Request
+  ========================
 */
 export async function tlGet(path, accessToken, params = {}) {
   const { DATA_BASE } = getEnv();

@@ -9,7 +9,7 @@ const chartStyle = {
    CHART COMPONENT
    ========================= */
 
-function Chart({ series = [], yMax = 2500 }) {
+function Chart({ series = [] }) {
 
   /* =========================
       DATA
@@ -17,15 +17,18 @@ function Chart({ series = [], yMax = 2500 }) {
   const thisSeries = series.find((s) => s.id === "this_month")?.data || [];
   const lastSeries = series.find((s) => s.id === "last_month")?.data || [];
 
+
   /* =========================
      PREPARE AXIS & VALUES
      ========================= */
-  const xAxisData =
-    (thisSeries.length ? thisSeries : lastSeries)
-      .map((p) => p.x);
+  const xAxisData = (thisSeries.length ? thisSeries : lastSeries).map((p) => p.x);
 
-  const thisMonth = thisSeries.map((p) => p.y);
-  const lastMonth = lastSeries.map((p) => p.y);
+  const thisMonth = thisSeries.map((p) => Number(p.y) || 0);
+  const lastMonth = lastSeries.map((p) => Number(p.y) || 0);
+
+
+  const maxValue = Math.max(0, ...thisMonth, ...lastMonth);
+  const yMax = maxValue === 0 ? 10 : Math.ceil(maxValue * 1.25);
 
   /* =========================
     ECHARTS CONFIG
