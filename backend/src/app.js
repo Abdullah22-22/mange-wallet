@@ -29,7 +29,7 @@ app.use(cookieParser());
 app.use(limiter);
 
 
-// app.use("/api/tl", trueLayerAuthRoutes);
+app.use("/api/tl", trueLayerAuthRoutes);
 app.use("/api/reports", spendingRoutes);
 app.use("/api/bank", bankAccountRoutes);
 app.use("/api/users", userRouter);
