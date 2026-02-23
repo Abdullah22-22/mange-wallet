@@ -1,0 +1,48 @@
+.accounts-wrapper {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.account-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 14px;
+  color: #111;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 2px solid transparent;
+}
+
+.account-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.account-card.active {
+  border: 2px solid #111;
+}
+
+.account-name {
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.account-iban {
+  font-weight: 500;
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.account-currency {
+  margin-top: 4px;
+  font-size: 13px;
+  opacity: 0.6;
+}
+
+.account-selected {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}

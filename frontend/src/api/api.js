@@ -1,0 +1,78 @@
+// src/api/api.js
+import axios from "axios";
+
+/*
+  ======================================
+  Axios API Instance
+  ======================================
+*/
+const api = axios.create({
+  baseURL: "/api",
+  withCredentials: true,
+});
+
+
+
+/* ======================================
+ AUTH
+====================================== */
+export async function registerUser(payload) {
+  const res = await api.post("/users/register", payload);
+  return res.data;
+}
+
+export async function loginUser(payload) {
+  const res = await api.post("/users/login", payload);
+  return res.data;
+}
+
+export async function renewToken() {
+  const res = await api.get("/users/renew");
+  return res.data;
+}
+
+/* ======================================
+  REPORTS
+====================================== */
+export async function getSpendingDashboard(currency = "EUR") {
+  const res = await api.get("/reports/spending", { params: { currency } });
+  return res.data;
+}
+
+export async function createMockAccount(payload) {
+  const res = await api.post("/bank/account", payload);
+  return res.data;
+}
+
+export async function getBankAccount() {
+  const res = await api.get("/bank/account");
+  return res.data;
+}
+
+export async function seedMockStatement(payload) {
+  const res = await api.post("/bank/mock/statement", payload);
+  return res.data;
+}
+
+export async function getBankTransactions(params) {
+  const res = await api.get("/bank/transactions", { params });
+  return res.data;
+}
+
+/* ======================================
+  TRUE LAYER
+====================================== */
+export async function tlStart() {
+  const res = await api.get("/tl/start");
+  return res.data;
+}
+
+export async function tlGetAccounts() {
+  const res = await api.get("/tl/accounts");
+  return res.data;
+}
+
+export async function tlSelectAccount(accountId) {
+  const res = await api.post("/tl/select-account", { accountId });
+  return res.data;
+}

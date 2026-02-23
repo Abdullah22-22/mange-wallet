@@ -1,0 +1,199 @@
+.addCardContainer {
+  max-width: 560px;
+  width: 100%;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+
+.cardWrap {
+  display: flex;
+  justify-content: center;
+  margin: 10px 0 16px;
+}
+
+.card3d {
+  width: 100%;
+  max-width: 360px;
+  height: 220px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform .6s;
+}
+
+.card3d.flip {
+  transform: rotateY(180deg);
+}
+
+.cardFace {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  padding: 16px;
+  backface-visibility: hidden;
+  color: #fff;
+}
+
+.cardFront {
+  background: linear-gradient(135deg, #111, #444);
+}
+
+.cardBack {
+  background: linear-gradient(135deg, #333, #111);
+  transform: rotateY(180deg);
+}
+
+.chipRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chip {
+  width: 52px;
+  height: 38px;
+  border-radius: 8px;
+  background: rgba(255,255,255,.35);
+}
+
+.brand {
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.cardNumber {
+  margin-top: 30px;
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+
+.bottomRow {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.label {
+  font-size: 11px;
+  opacity: .85;
+}
+
+.value {
+  font-size: 14px;
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+.magStripe {
+  margin-top: 16px;
+  height: 44px;
+  background: rgba(0,0,0,.6);
+  border-radius: 6px;
+}
+
+.cvcRow {
+  margin-top: 18px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+}
+
+.cvcLabel {
+  font-size: 12px;
+  opacity: .9;
+}
+
+.cvcBox {
+  width: 90px;
+  height: 32px;
+  border-radius: 6px;
+  background: rgba(255,255,255,.85);
+  color: #111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.backInfo {
+  margin-top: 18px;
+  font-size: 12px;
+  opacity: .85;
+}
+
+
+.form {
+  display: grid;
+  gap: 12px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.field input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.row3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 10px;
+}
+
+
+.error {
+  padding: 10px;
+  border: 1px solid #f2a2a2;
+  border-radius: 10px;
+}
+
+.submitBtn {
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.success {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid #a2f2b1;
+  border-radius: 10px;
+}
+
+@media (max-width: 768px) {
+  .addCardContainer {
+    padding: 12px;
+  }
+
+  .field input {
+    font-size: 13px;
+    padding: 8px;
+  }
+
+  .row3 {
+    grid-template-columns: 1fr; 
+    gap: 8px;
+  }
+
+  .submitBtn {
+    padding: 10px;
+    font-size: 13px;
+  }
+}

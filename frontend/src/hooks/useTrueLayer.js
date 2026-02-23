@@ -1,0 +1,69 @@
+import { useState } from "react";
+import { tlStart, tlGetAccounts, tlSelectAccount } from "../api/api.js";
+
+export default function useTrueLayer() {
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+
+  async function startAuth() {
+    try {
+      setLoading(true);
+      setError(null);
+
+      const data = await tlStart();
+
+      if (!data?.ok || !data?.authUrl) {
+        throw new Error(data?.message || "Failed to start TrueLayer");
+      }
+
+      return data;
+    } catch (e) {
+      setError(e);
+      throw e;
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function fetchAccounts() {
+    try {
+      setLoading(true);
+      setError(null);
+
+      const data = await tlGetAccounts();
+      if (!data?.ok) throw new Error(data?.message || "Failed to get accounts");
+
+      const results = data?.data?.results || data?.data || [];
+      return results;
+    } catch (e) {
+      setError(e);
+      throw e;
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function selectAccount(accountId) {
+    try {
+      setLoading(true);
+      setError(null);
+
+      const data = await tlSelectAccount(accountId);
+      if (!data?.ok) throw new Error(data?.message || "Failed to select account");
+      return data;
+    } catch (e) {
+      setError(e);
+      throw e;
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return {
+    startAuth,
+    fetchAccounts,
+    selectAccount,
+    loading,
+    error
+  };
+}
