@@ -37,7 +37,7 @@ async function resolveAccountId(userId) {
  * - Yearly report
  * - Top expense categories
  */
-export async function getSpendingDashboard(req, res) {
+export async function getSpendingDashboard(req, res, next) {
   try {
     // Extract user ID from JWT payload
     // const userId = (req.user?._id || req.user?.id)?.toString();
@@ -110,8 +110,8 @@ export async function getSpendingDashboard(req, res) {
         topForRange === "today"
           ? "today"
           : topForRange === "week"
-          ? "week"
-          : "month",
+            ? "week"
+            : "month",
       currency,
       limit: 4,
     });
@@ -133,11 +133,6 @@ export async function getSpendingDashboard(req, res) {
       top,
     });
   } catch (err) {
-    // Handle unexpected server errors
-    return res.status(500).json({
-      ok: false,
-      message: "getSpendingDashboard failed",
-      error: err?.message,
-    });
+    next(err);
   }
 }

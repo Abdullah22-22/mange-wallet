@@ -10,7 +10,7 @@
  * Unified Transaction Types
  * @typedef {"truelayer"|"mock"} TxSource
  * @typedef {"OUT"|"IN"} TxDirection
- * @typedef {"food"|"transport"|"entertainment"|"subscriptions"|"other"} TxCategory
+ * @typedef {"food"|"transport"|"entertainment"|"subscriptions"} TxCategory
  * @typedef {"mandatory"|"optional"|"unnecessary"|"unknown"} TxNecessity
  */
 
@@ -109,51 +109,86 @@ function absAmount(rawAmount) {
 function categorize({ merchantName = "", description = "" }) {
   const t = `${merchantName} ${description}`.toLowerCase();
 
+  // ===== Subscriptions / Bills =====
   if (
+    t.includes("prime") ||
     t.includes("netflix") ||
     t.includes("spotify") ||
+    t.includes("mobile") ||
+    t.includes("talktalk") ||
+    t.includes("ee") ||
+    t.includes("t-mobile") ||
     t.includes("subscription") ||
-    t.includes("bill") ||
+    t.includes("insurance") ||
+    t.includes("axa") ||
+    t.includes("energy") ||
     t.includes("electric") ||
     t.includes("water") ||
-    t.includes("internet") ||
-    t.includes("utility")
-  )
+    t.includes("ovo") ||
+    t.includes("e.on") ||
+    t.includes("edf") ||
+    t.includes("tax") ||
+    t.includes("dvla") ||
+    t.includes("licence") ||
+    t.includes("membership")
+  ) {
     return "subscriptions";
+  }
 
+  // ===== Transport =====
   if (
     t.includes("uber") ||
     t.includes("bolt") ||
     t.includes("taxi") ||
+    t.includes("metro") ||
     t.includes("bus") ||
-    t.includes("metro")
-  )
+    t.includes("petrol") ||
+    t.includes("circle k") ||
+    t.includes("shell")
+  ) {
     return "transport";
+  }
 
+  // ===== Food / Supermarket =====
   if (
+    t.includes("tesco") ||
+    t.includes("asda") ||
+    t.includes("lidl") ||
+    t.includes("spar") ||
+    t.includes("morrisons") ||
+    t.includes("sainsbury") ||
+    t.includes("dunnes") ||
+    t.includes("supervalue") ||
     t.includes("mcdonald") ||
     t.includes("restaurant") ||
-    t.includes("pizza") ||
     t.includes("cafe") ||
-    t.includes("market") ||
-    t.includes("grocery")
-  )
+    t.includes("grocery") ||
+    t.includes("market")
+  ) {
     return "food";
+  }
 
+  // ===== Entertainment / Shopping =====
   if (
+    t.includes("amazon") ||
+    t.includes("paypal") ||
+    t.includes("ebay") ||
+    t.includes("gaming") ||
+    t.includes("bet") ||
+    t.includes("bingo") ||
+    t.includes("games") ||
     t.includes("cinema") ||
     t.includes("movie") ||
-    t.includes("game") ||
-    t.includes("steam") ||
-    t.includes("playstation") ||
-    t.includes("bar") ||
-    t.includes("club")
-  )
+    t.includes("club") ||
+    t.includes("butlins") ||
+    t.includes("holiday")
+  ) {
     return "entertainment";
+  }
 
-  return "other";
+
+  return "food";
 }
-
 /*
    ========================
      Necessity Mapping
@@ -163,7 +198,6 @@ function categorize({ merchantName = "", description = "" }) {
 function necessityFromCategory(cat) {
   if (cat === "food" || cat === "transport") return "optional";
   if (cat === "subscriptions") return "unnecessary";
-  return "unnecessary";
 }
 
 /*

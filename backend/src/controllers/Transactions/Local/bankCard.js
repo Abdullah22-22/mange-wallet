@@ -6,8 +6,7 @@ import { isValidCardNumber } from "../../../modules/Transactions/helpers.js";
      POST /bank/account
    ==================================
 */
-export async function createMockCard(req, res) {
-  // const userId = (req.user?._id || req.user?.id)?.toString();
+export async function createMockCard(req, res, next) {
   const userId = req.userId || req.user?._id || req.user?.id;
 
   if (!userId) return res.status(401).json({ ok: false, message: "Unauthorized" });
@@ -50,12 +49,8 @@ export async function createMockCard(req, res) {
       },
     });
   } catch (err) {
-    return res.status(500).json({
-      ok: false,
-      message: "Failed to create mock card",
-      error: err?.message,
-      code: err?.code,
-    });
+    next(err);
+
   }
 }
 
@@ -64,7 +59,7 @@ export async function createMockCard(req, res) {
      GET /bank/account
    ==================================
 */
-export async function getBankAccoun(req, res) {
+export async function getBankAccoun(req, res, next) {
   const userId = req.userId || req.user?._id || req.user?.id;
   if (!userId) return res.status(401).json({ ok: false, message: "Unauthorized" });
 
@@ -88,10 +83,7 @@ export async function getBankAccoun(req, res) {
       },
     });
   } catch (err) {
-    return res.status(500).json({
-      ok: false,
-      message: "Failed to get bank account",
-      error: err?.message,
-    });
+    next(err);
+
   }
 }

@@ -1,4 +1,5 @@
 import "./content.css";
+import { useOutletContext } from "react-router-dom";
 import SpendingComparison from "../../dashboard/spendingComparison/SpendingComparison";
 import SpendingLevel from "../../dashboard/spendinglevel/spendingLevel";
 import SpendingInsights from "../../dashboard/SpendingInsights/SpendingInsights";
@@ -9,23 +10,32 @@ import SaveOnBill from "../../dashboard/SaveonBills/SaveonBills";
 import InvestingBasics from "../../dashboard/InvestingBasics/InvestingBasics";
 
 import useSpendingDashboard from "../../hooks/useSpendingDashboard";
+import useTrueLayerSpendingDashboard from "../../hooks/useTrueLayerSpendingDashboard";
 
 function Content() {
-  const { data, loading, error } = useSpendingDashboard("EUR");
+  const outletCtx = useOutletContext?.() || {};
+  const source = outletCtx.source || "local";
+
+  const local = useSpendingDashboard("EUR");
+  const truelayer = useTrueLayerSpendingDashboard("GBP");
+
+  const { data, loading, error } =
+    source === "local" ? local : truelayer;
 
   if (loading) return <div className="content">Loading...</div>;
   if (error) return <div className="content">Error loading data</div>;
+  if (!data) return null;
 
   const today = data.today;
-  const weekly = data.report?.weekly; 
+  const weekly = data.report?.weekly;
   const monthly = data.report?.monthly;
   const yearly = data.report?.yearly;
-const topCategories = data.top?.topCategories ?? [];
+  const topCategories = data.top?.topCategories ?? [];
 
   return (
     <div className="content">
       <div className="box large-1">
-        <TodaysSpending data={today}/>
+        <TodaysSpending data={today} />
       </div>
 
       <div className="box medium-1">
@@ -56,8 +66,6 @@ const topCategories = data.top?.topCategories ?? [];
         <InvestingBasics data={yearly} />
       </div>
 
-      <div className="box col-5"></div>
-      <div className="box col-6"></div>
     </div>
   );
 }
