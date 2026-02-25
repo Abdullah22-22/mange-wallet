@@ -36,10 +36,9 @@ const login = async (req, res, next) => {
 
     const userObj = user.toObject();
     delete userObj.password;
-    res.status(200).json({ message: "Login successful", user: userObj,token,refreshToken });
+    res.status(200).json({ message: "Login successful", user: userObj });
   } catch (error) {
-    console.error("Error", error);
-    res.status(500).json({ message: "Server error" });
+    next(error);
   }
 };
 
@@ -59,8 +58,7 @@ const register = async (req, res, next) => {
 
     res.status(201).json({ message: "User registered successfully", user: userObj });
   } catch (error) {
-    console.error("Error", error);
-    res.status(500).json({ message: "Server error" });
+    next(error);
   }
 };
 
@@ -82,11 +80,10 @@ const renew = async (req, res, next) => {
     );
 
     AccessToken(res, token);
-    
+
     res.status(200).json({ message: "Access token renewed successfully" });
   } catch (error) {
-    console.error("Error", error);
-    res.status(500).json({ message: "Server error" });
+    next(error);
   }
 };
 const forgotPassword = async (req, res, next) => {

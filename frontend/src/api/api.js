@@ -73,6 +73,23 @@ export async function tlGetAccounts() {
 }
 
 export async function tlSelectAccount(accountId) {
-  const res = await api.post("/tl/select-account", { accountId });
+  const res = await api.post("/tl/accounts/select", { accountId });
+  return res.data;
+}
+
+export async function tlGetSelectedAccount() {
+  const res = await api.get("/tl/accounts/selected");
+  return res.data;
+}
+export async function tlGetTransactions(params) {
+  const res = await api.get("/tl/accounts/selected/transactions", {
+    params,
+  });
+  return res.data;
+}
+export async function getTrueLayerSpendingDashboard(currency = "GBP") {
+  const res = await api.get(
+    `/reports/truelayer/spending?currency=${currency}`
+  );
   return res.data;
 }

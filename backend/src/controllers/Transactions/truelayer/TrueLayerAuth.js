@@ -2,14 +2,13 @@ import crypto from "crypto";
 import TLState from "../../../modules/Transactions/truelayer/TLState.js";
 import { saveToken } from "../../../modules/Transactions/truelayer/tokenStore.js";
 import { exchangeCodeForToken } from "../../../modules/Transactions/helpers.js";
-import { getValidAccessToken, tlGet } from "../../../modules/Transactions/helpers.js";
 
 /*
   ==========================
     START (Protected)
   ==========================
 */
-export const start = async (req, res) => {
+export const start = async (req, res,next) => {
   try {
     const userId = req.userId;
     if (!userId) return res.status(401).json({ ok: false, message: "Unauthorized" });
@@ -39,7 +38,7 @@ export const start = async (req, res) => {
 
     return res.json({ ok: true, authUrl: url.toString() });
   } catch (err) {
-    return res.status(500).json({ ok: false, message: "start failed", error: err.message });
+     next(err);
   }
 };
 /*
@@ -47,7 +46,7 @@ export const start = async (req, res) => {
     CALLBACK (Public)
   ==========================
 */
-export const callback = async (req, res) => {
+export const callback = async (req, res,next) => {
   try {
     const { code, state } = req.query;
 
@@ -81,35 +80,7 @@ export const callback = async (req, res) => {
 
     return res.redirect(`${FRONTEND_URL}/dashboard?tl=connected`);
   } catch (err) {
-    console.error("Callback error:", err);
-    return res.status(500).json({
-      ok: false,
-      message: "callback failed",
-      error: err.message,
-    });
-  }
-};
+         next(err);
 
-export const getAccounts = async (req, res) => {
-  try {
-    const userId = req.userId;
-    if (!userId) return res.status(401).json({ ok: false, message: "Unauthorized" });
-
-    const accessToken = await getValidAccessToken(userId);
-    const data = await tlGet("/accounts", accessToken);
-
-    return res.json({ ok: true, data });
-  } catch (err) {
-    console.log("TL getAccounts error:", {
-      message: err.message,
-      status: err.status,
-      data: err.data,
-    });
-
-    return res.status(err.status || 500).json({
-      ok: false,
-      message: err.message || "Failed to get accounts",
-      details: err.data,
-    });
   }
 };

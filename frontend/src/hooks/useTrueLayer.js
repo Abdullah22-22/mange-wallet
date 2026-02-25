@@ -1,5 +1,11 @@
 import { useState } from "react";
-import { tlStart, tlGetAccounts, tlSelectAccount } from "../api/api.js";
+import {
+  tlStart,
+  tlGetAccounts,
+  tlSelectAccount,
+  tlGetSelectedAccount,
+  tlGetTransactions
+} from "../api/api.js";
 
 export default function useTrueLayer() {
   const [loading, setLoading] = useState(false);
@@ -58,11 +64,47 @@ export default function useTrueLayer() {
       setLoading(false);
     }
   }
+  async function getSelectedAccount() {
+    try {
+      setLoading(true);
+      setError(null);
+
+      const data = await tlGetSelectedAccount();
+      if (!data?.ok) throw new Error(data?.message || "Failed to get selected account");
+      return data.data;
+    } catch (e) {
+      setError(e);
+      throw e;
+    } finally {
+      setLoading(false);
+    }
+
+  }
+
+  async function fetchTransactions(params) {
+    try {
+      setLoading(true);
+      setError(null);
+      const data = await tlGetTransactions(params);
+      if (!data?.ok) {
+        throw new Error(data?.message || "Failed to get transactions");
+      }
+       return data.transactions || data.raw || [];
+    } catch (e) {
+      setError(e);
+      throw e;
+    } finally {
+      setLoading(false);
+    }
+  }
+
 
   return {
     startAuth,
     fetchAccounts,
     selectAccount,
+    getSelectedAccount,
+    fetchTransactions,
     loading,
     error
   };

@@ -13,7 +13,7 @@ import {
    ==================================
 */
 
-export async function createMockStatement(req, res) {
+export async function createMockStatement(req, res, next) {
   const userId = req.userId || req.user?._id || req.user?.id;
   if (!userId) return res.status(401).json({ ok: false, message: "Unauthorized" });
 
@@ -48,7 +48,8 @@ export async function createMockStatement(req, res) {
       message: `Mock statement created; ensured min 2 tx/day and >=€${minDailySpend}/day`,
     });
   } catch (err) {
-    return res.status(500).json({ ok: false, message: err?.message || "Failed to create mock bank statement" });
+    next(err);
+
   }
 }
 
@@ -57,7 +58,7 @@ export async function createMockStatement(req, res) {
      POST /bank/transactions
    ==================================
 */
-export async function CreatBankStatment(req, res) {
+export async function CreatBankStatment(req, res,next) {
   const userId = req.userId || req.user?._id || req.user?.id;
   if (!userId) return res.status(401).json({ ok: false, message: "Unauthorized" });
 
@@ -98,7 +99,7 @@ export async function CreatBankStatment(req, res) {
 
     return res.json({ ok: true, transaction: tx });
   } catch (err) {
-    return res.status(500).json({ ok: false, message: "createLocalPurchase failed", error: err?.message });
+     next(err);
   }
 }
 
@@ -107,7 +108,7 @@ export async function CreatBankStatment(req, res) {
      GET /bank/transactions
    ==================================
 */
-export async function getBankStatments(req, res) {
+export async function getBankStatments(req, res,next) {
   const userId = req.userId || req.user?._id || req.user?.id;
   if (!userId) return res.status(401).json({ ok: false, message: "Unauthorized" });
 
@@ -120,6 +121,6 @@ export async function getBankStatments(req, res) {
 
     return res.json({ ok: true, userId, accountId, count: unified.length, transactions: unified });
   } catch (err) {
-    return res.status(500).json({ ok: false, message: "getBankStatments failed", error: err?.message });
+     next(err);
   }
 }
