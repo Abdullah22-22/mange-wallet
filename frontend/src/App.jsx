@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import Login from "./pages/Auth/Login";
 import Register from "./pages/Auth/Register";
 import Dashboard from "./pages/Dashboard/Dashboard";
@@ -10,7 +10,6 @@ import ConnectBank from "./pages/ConnectBank/ConnectBank";
 import GoalPlan from "./pages/User/GoalPlan/GoalPlan"
 function App() {
   return (
-    <BrowserRouter>
       <Routes>
         <Route path="/" element={<Login />} />
         <Route path="/register" element={<Register />} />
@@ -24,7 +23,6 @@ function App() {
             <Route path="USergoals" element={<GoalPlan />} />
         </Route>
       </Routes>
-    </BrowserRouter>
   );
 }
 

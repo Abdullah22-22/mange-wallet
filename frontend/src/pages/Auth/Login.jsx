@@ -3,12 +3,11 @@ import { useNavigate, Link } from "react-router-dom";
 import { FaHome } from "react-icons/fa";
 import logo from "@/assets/wallet-1.png";
 import { useState } from "react";
-import useAuth from "../../hooks/useAuth";
+import { useAuthContext } from "../../context/AuthContext";
+
 function Login() {
-
-
   const navigate = useNavigate();
-  const { login, loading } = useAuth();
+  const { login, loading } = useAuthContext();
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
 

@@ -3,12 +3,12 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { FaHome } from "react-icons/fa";
-import useAuth from "../../hooks/useAuth";
+import { useAuthContext } from "../../context/AuthContext";
 import logo from "@/assets/wallet-1.png";
 
 
 function Register() {
-  const { register, login, loading } = useAuth();
+  const { register, login, loading } = useAuthContext();
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
