@@ -41,7 +41,6 @@ export default function useAuth() {
       const data = await loginUser(payload);
 
       setUser(data.user || null);
-
       return data;
     } catch (e) {
       setError(e);
@@ -61,8 +60,12 @@ export default function useAuth() {
       setLoading(true);
       setError(null);
 
-      return await renewToken();
+      const data = await renewToken();
+      setUser(data.user || null);
+
+      return data;
     } catch (e) {
+      setUser(null);
       setError(e);
       throw e;
     } finally {

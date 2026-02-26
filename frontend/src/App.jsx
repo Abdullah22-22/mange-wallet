@@ -7,6 +7,7 @@ import Profile from "./pages/Profile/Profile";
 import Content from "./components/Content/Content";
 import AddMockCard from "./pages/AddCard/AddMockCard"
 import ConnectBank from "./pages/ConnectBank/ConnectBank";
+import GoalPlan from "./pages/User/GoalPlan/GoalPlan"
 function App() {
   return (
     <BrowserRouter>
@@ -20,6 +21,7 @@ function App() {
           <Route path="Profile" element={<Profile />} />
           <Route path="card" element={<AddMockCard />} />
            <Route path="ConnectBank" element={<ConnectBank />} />
+            <Route path="USergoals" element={<GoalPlan />} />
         </Route>
       </Routes>
     </BrowserRouter>

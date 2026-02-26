@@ -9,6 +9,7 @@ import bankAccountRoutes from "./routes/Transactions/Local/userBankAccount.js"
 import userRouter from "./routes/Auth/userRouter.js";
 import { errorHandler } from "./Middleware/errorHandler.js";
 import cookieParser from "cookie-parser";
+import goalPlanRoutes from "./routes/User/goalPlan.js"
 dotenv.config();
 const PORT = process.env.PORT || 4001;
 const app = express();
@@ -33,7 +34,7 @@ app.use("/api/tl", trueLayerAuthRoutes);
 app.use("/api/reports", spendingRoutes);
 app.use("/api/bank", bankAccountRoutes);
 app.use("/api/users", userRouter);
-
+app.use("/api/goal-plans", goalPlanRoutes);
 
 app.use(errorHandler);
 app.listen(PORT, async () => {
