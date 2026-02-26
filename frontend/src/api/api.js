@@ -97,7 +97,7 @@ export async function getTrueLayerSpendingDashboard(currency = "GBP") {
 /* ======================================
   GOAL PLAN
 ====================================== */
-export async function createGoalPlan(payload){
+export async function createGoalPlan(payload) {
   const res = await api.post("/goal-plans", payload);
   return res.data;
 }
@@ -109,5 +109,21 @@ export async function getMyGoalPlan() {
 
 export async function updateMyGoalPlan(payload) {
   const res = await api.patch(`/goal-plans/me`, payload);
+  return res.data;
+}
+
+/* ======================================
+  AI
+====================================== */
+export async function getAiStatus() {
+  const res = await api.get("/users/ai/status");
+  return res.data;
+}
+export async function setAiConsent(consent) {
+  const res = await api.post("/users/ai/consent", { consent });
+  return res.data;
+}
+export async function chatAi(payload) {
+  const res = await api.post("/users/ai/chat", payload);
   return res.data;
 }

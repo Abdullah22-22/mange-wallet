@@ -7,6 +7,12 @@ export default function useSpendingDashboard(currency = "EUR") {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+
+  /*
+  ======================================
+  Load Spending Dashboard Data
+  ======================================
+*/
   useEffect(() => {
     let mounted = true;
 
@@ -40,6 +46,7 @@ export default function useSpendingDashboard(currency = "EUR") {
       mounted = false;
     };
   }, [currency]);
+
   return {
     data,
     loading,

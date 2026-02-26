@@ -11,6 +11,13 @@ export default function useTrueLayer() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
+
+
+  /*
+  ======================================
+  Start TrueLayer OAuth Flow
+  ======================================
+*/
   async function startAuth() {
     try {
       setLoading(true);
@@ -31,6 +38,11 @@ export default function useTrueLayer() {
     }
   }
 
+  /*
+   ======================================
+   Fetch User TrueLayer Accounts
+   ======================================
+ */
   async function fetchAccounts() {
     try {
       setLoading(true);
@@ -48,7 +60,11 @@ export default function useTrueLayer() {
       setLoading(false);
     }
   }
-
+  /*
+     ======================================
+     Select TrueLayer Account
+     ======================================
+   */
   async function selectAccount(accountId) {
     try {
       setLoading(true);
@@ -64,6 +80,12 @@ export default function useTrueLayer() {
       setLoading(false);
     }
   }
+
+  /*
+   ======================================
+   Get Currently Selected Account
+   ======================================
+ */
   async function getSelectedAccount() {
     try {
       setLoading(true);
@@ -81,6 +103,11 @@ export default function useTrueLayer() {
 
   }
 
+  /*
+   ======================================
+   Fetch TrueLayer Transactions
+   ======================================
+ */
   async function fetchTransactions(params) {
     try {
       setLoading(true);
@@ -89,7 +116,7 @@ export default function useTrueLayer() {
       if (!data?.ok) {
         throw new Error(data?.message || "Failed to get transactions");
       }
-       return data.transactions || data.raw || [];
+      return data.transactions || data.raw || [];
     } catch (e) {
       setError(e);
       throw e;

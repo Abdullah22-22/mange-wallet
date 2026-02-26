@@ -74,6 +74,7 @@ const GoalPlanSchema = new mongoose.Schema(
       enum: ["active", "paused", "archived"],
       default: "active",
     },
+
   },
   { timestamps: true }
 );
