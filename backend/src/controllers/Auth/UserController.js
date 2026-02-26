@@ -20,7 +20,7 @@ const login = async (req, res, next) => {
     }
 
     const token = CreateJsonWebToken(
-      { sub: user._id.toString(), authType: "local" },
+      { sub: user._id.toString(), authType: "local"},
       process.env.jwt,
       "15m"
     );
@@ -28,7 +28,7 @@ const login = async (req, res, next) => {
 
     // creating refresh token for user verification
     const refreshToken = CreateJsonWebToken(
-      { sub: user._id.toString(), authType: "local" },
+      { sub: user._id.toString(), authType: "local",  },
       process.env.jwt,
       "1d"
     );
@@ -36,7 +36,7 @@ const login = async (req, res, next) => {
 
     const userObj = user.toObject();
     delete userObj.password;
-    res.status(200).json({ message: "Login successful", user: userObj });
+    res.status(200).json({ message: "Login successful", user: userObj,token,refreshToken  });
   } catch (error) {
     next(error);
   }

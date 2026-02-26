@@ -93,3 +93,21 @@ export async function getTrueLayerSpendingDashboard(currency = "GBP") {
   );
   return res.data;
 }
+
+/* ======================================
+  GOAL PLAN
+====================================== */
+export async function createGoalPlan(payload){
+  const res = await api.post("/goal-plans", payload);
+  return res.data;
+}
+
+export async function getMyGoalPlan() {
+  const res = await api.get("/goal-plans/me");
+  return res.data;
+}
+
+export async function updateMyGoalPlan(payload) {
+  const res = await api.patch(`/goal-plans/me`, payload);
+  return res.data;
+}

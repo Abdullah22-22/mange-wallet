@@ -29,9 +29,10 @@ function Login() {
 
       {/* Logo Section */}
       <div className="auth-left mobile-top">
-        <Link to="/Dashboard" className="home-icon">
+        <Link to="/dashboard" className="home-icon">
           <FaHome size={32} />
         </Link>
+
 
         <div className="logo-box">
           <Link to="/">
@@ -74,8 +75,8 @@ function Login() {
           <button className="google-btn main-login-btn">
             Continue with Google
           </button>
-          
-      
+
+
 
           <p className="signup-text">
             Don't have an account? <Link to="/register">Sign Up</Link>

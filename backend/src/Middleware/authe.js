@@ -18,9 +18,9 @@ export const protect = (req, res, next) => {
       return res.status(401).json({ message: "Invalid token payload" });
     }
 
+    req.user = { id: decoded.sub };
     req.userId = decoded.sub;
     req.authType = decoded.authType || "app";
-
     next();
   } catch (err) {
     return res.status(401).json({ message: "Invalid or expired token" });

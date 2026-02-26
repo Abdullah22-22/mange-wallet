@@ -34,6 +34,11 @@ function Sidebar() {
         <FaMoneyCheckAlt className="icon" />
         <span className="text">Connect Bank</span>
       </NavLink>
+      <NavLink to="./USergoals" className="menu-item">
+        <FaMoneyCheckAlt className="icon" />
+        <span className="text">USer goals</span>
+      </NavLink>
+
 
     </div>
   );
