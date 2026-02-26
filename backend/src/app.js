@@ -7,6 +7,7 @@ import trueLayerAuthRoutes from "./routes/Transactions/truelayer/TrueLayerAuth.j
 import spendingRoutes from "./routes/Reports/Spending.js";
 import bankAccountRoutes from "./routes/Transactions/Local/userBankAccount.js"
 import userRouter from "./routes/Auth/userRouter.js";
+import aiRouter from "./routes/AI/ai.js";
 import { errorHandler } from "./Middleware/errorHandler.js";
 import cookieParser from "cookie-parser";
 import goalPlanRoutes from "./routes/User/goalPlan.js"
@@ -34,6 +35,7 @@ app.use("/api/tl", trueLayerAuthRoutes);
 app.use("/api/reports", spendingRoutes);
 app.use("/api/bank", bankAccountRoutes);
 app.use("/api/users", userRouter);
+app.use("/api/users/ai", aiRouter);
 app.use("/api/goal-plans", goalPlanRoutes);
 
 app.use(errorHandler);

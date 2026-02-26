@@ -38,8 +38,16 @@ const userSchema = new Schema(
       type: Boolean,
       default: false,
     },
+    aiConsent: {
+      type: Boolean,
+      default: false,
+    },
+    aiConsentAt: {
+      type: Date,
+      default: null,
+    },
   },
-
+  { timestamps: true }
 );
 
 const User = model("User", userSchema);

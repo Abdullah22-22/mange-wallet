@@ -1,11 +1,17 @@
 import { useEffect, useState } from "react";
-import {getTrueLayerSpendingDashboard,renewToken} from "../api/api";
+import { getTrueLayerSpendingDashboard, renewToken } from "../api/api";
 
 
 export default function useTrueLayerSpendingDashboard(currency = "GBP") {
     const [data, setData] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+
+    /*
+    ======================================
+    Load TrueLayer Spending Dashboard Data
+    ======================================
+  */
 
     useEffect(() => {
         let mounted = true;

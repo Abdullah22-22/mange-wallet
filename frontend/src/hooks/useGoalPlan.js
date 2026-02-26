@@ -7,6 +7,12 @@ export default function useGoalPlan() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
+
+ /*
+    ======================================
+    Fetch  Goal Plan
+    ======================================
+  */
   const fetchMyPlan = useCallback(async () => {
     setLoading(true);
     setError(null);
@@ -22,6 +28,11 @@ export default function useGoalPlan() {
     }
   }, []);
 
+   /*
+    ======================================
+    Create Goal Plan
+    ======================================
+  */
   const createPlan = useCallback(async (payload) => {
     setLoading(true);
     setError(null);
@@ -38,6 +49,11 @@ export default function useGoalPlan() {
     }
   }, []);
 
+ /*
+    ======================================
+    Update Goal Plan
+    ======================================
+  */
   const updatePlan = useCallback(async (payload) => {
     setLoading(true);
     setError(null);

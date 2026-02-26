@@ -38,6 +38,10 @@ function Sidebar() {
         <FaMoneyCheckAlt className="icon" />
         <span className="text">USer goals</span>
       </NavLink>
+      <NavLink to="./ai" className="menu-item">
+        <FaMoneyCheckAlt className="icon" />
+        <span className="text">Char with AI</span>
+      </NavLink>
 
 
     </div>

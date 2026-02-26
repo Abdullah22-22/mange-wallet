@@ -3,6 +3,12 @@ import useMockCard from "./useMockCard";
 export default function useLocalShare() {
   const mock = useMockCard();
 
+
+  /*
+   ======================================
+   Seed & Share Local Transactions
+   ======================================
+ */
   async function shareLocalTransactions() {
     try {
       await mock.seedStatement({
@@ -20,6 +26,11 @@ export default function useLocalShare() {
     }
   }
 
+  /*
+  ======================================
+  Get Existing Local Transactions
+  ======================================
+*/
   async function getLocalTransactions() {
     try {
       const data = await mock.fetchTransactions();
