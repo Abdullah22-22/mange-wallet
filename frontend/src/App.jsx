@@ -1,4 +1,7 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { useAuthContext } from "./context/AuthContext";
+import ProtectedRoute from "./context/ProtectedRoute";
+
 import Login from "./pages/Auth/Login";
 import Register from "./pages/Auth/Register";
 import Dashboard from "./pages/Dashboard/Dashboard";
@@ -9,20 +12,52 @@ import AddMockCard from "./pages/AddCard/AddMockCard"
 import ConnectBank from "./pages/ConnectBank/ConnectBank";
 import GoalPlan from "./pages/User/GoalPlan/GoalPlan";
 import ChatAi from "./pages/AI/ChatAi";
+
+
+function PublicRoute({ children }) {
+  const { user, loading } = useAuthContext();
+  const location = useLocation();
+
+  if (loading) return <div style={{ padding: 16 }}>Loading...</div>;
+
+  if (user) {
+    return <Navigate to="/dashboard" replace state={{ from: location.pathname }} />;
+  }
+  return children;
+}
+
+
 function App() {
   return (
     <Routes>
-      <Route path="/" element={<Login />} />
-      <Route path="/register" element={<Register />} />
+      <Route
+        path="/"
+        element={
+          <PublicRoute>
+            <Login />
+          </PublicRoute>
+        }
+      />
+      <Route
+        path="/register"
+        element={
+          <PublicRoute>
+            <Register />
+          </PublicRoute>
+        }
+      />
 
-      <Route path="/dashboard" element={<Dashboard />}>
-        <Route index element={<Content />} />
-        <Route path="transactions" element={<Transactions />} />
-        <Route path="Profile" element={<Profile />} />
-        <Route path="card" element={<AddMockCard />} />
-        <Route path="ConnectBank" element={<ConnectBank />} />
-        <Route path="USergoals" element={<GoalPlan />} />
-        <Route path="ai" element={<ChatAi />} />
+      {/* Protected  */}
+      <Route element={<ProtectedRoute />}>
+        <Route path="/dashboard" element={<Dashboard />}>
+          <Route index element={<Content />} />
+          <Route path="transactions" element={<Transactions />} />
+          <Route path="Profile" element={<Profile />} />
+          <Route path="card" element={<AddMockCard />} />
+          <Route path="ConnectBank" element={<ConnectBank />} />
+          <Route path="USergoals" element={<GoalPlan />} />
+          <Route path="ai" element={<ChatAi />} />
+        </Route>
       </Route>
     </Routes>
   );
