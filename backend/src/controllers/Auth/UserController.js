@@ -91,4 +91,69 @@ const forgotPassword = async (req, res, next) => {
   // but not sure about it yet 
 };
 
-export { login, register, renew, forgotPassword };
+
+// Delete own account
+const deleteUser = async(req, res) => {
+
+	const user_id = req.userId || req.user?._id || req.user?.id;
+	try {
+		const user = await Users.findById(user_id);
+		if(!user) {
+			return res.status(404).json({message: "User not found" });
+		}
+
+		await user.deleteOne();
+		res.status(200).json({
+			message: "Account deleted"
+		});
+	} catch(e) {
+		res.status(500).json({ message: "Server error" });
+	}	
+};
+
+const editUserAccount = async(req, res) => {
+	
+	const { name, email } = req.body;	
+	const user_id = req.userId || req.user?._id || req.user?.id;
+
+	try {
+		if(!user_id){
+			return res.status(401).json({message: "Unauthorized"});
+		}
+
+		const user = await Users.findById(user_id);
+
+		if(!user) {
+			return res.status(404).json({message: "User not found" });
+		}
+
+		if(name !== undefined){
+			user.name = name.trim();
+		}
+		
+		if(email !== undefined){
+			const normalizedEmail = email.toLowerCase().trim();
+
+			const userExists = await Users.findOne({email = normalizedEmail});
+			if(userExists && userExists._id.toString() !== user_id.toString()){
+				return res.status(400).json({message: "Email already in use"});
+			}
+			user.email = normalizedEmail;
+		}
+		await user.save();
+		return res.status(200).json({
+			message: "Account updated",
+			user: {
+				id: user._id,
+				name: user.name,
+				email: user.email,
+			},
+		});
+	} catch(e) {
+		console.error("Error in updateUser():", e);
+		return res.status(500).json({message: "Internal server error"});
+	}
+};
+
+
+export { login, register, renew, forgotPassword, deleteUser, editUserAccount };
