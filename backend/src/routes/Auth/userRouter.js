@@ -19,7 +19,7 @@ userRouter.post('/login', UserLogin,validate, login);
 userRouter.post('/register', UserReg, validate, register);
 userRouter.get('/renew', renew);
 // Delete own account
-userRouter.delete("/me", protect, deleteUser);
+userRouter.delete("/delete", protect, deleteUser);
 // Update username or email
 userRouter.put("/update", protect, editUserAccount);
 

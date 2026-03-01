@@ -97,7 +97,7 @@ const deleteUser = async(req, res) => {
 
 	const user_id = req.userId || req.user?._id || req.user?.id;
 	try {
-		const user = await Users.findById(user_id);
+		const user = await User.findById(user_id);
 		if(!user) {
 			return res.status(404).json({message: "User not found" });
 		}
@@ -121,7 +121,7 @@ const editUserAccount = async(req, res) => {
 			return res.status(401).json({message: "Unauthorized"});
 		}
 
-		const user = await Users.findById(user_id);
+		const user = await User.findById(user_id);
 
 		if(!user) {
 			return res.status(404).json({message: "User not found" });
@@ -134,7 +134,7 @@ const editUserAccount = async(req, res) => {
 		if(email !== undefined){
 			const normalizedEmail = email.toLowerCase().trim();
 
-			const userExists = await Users.findOne({email = normalizedEmail});
+			const userExists = await User.findOne({email , normalizedEmail});
 			if(userExists && userExists._id.toString() !== user_id.toString()){
 				return res.status(400).json({message: "Email already in use"});
 			}
