@@ -2,8 +2,15 @@
 
 import { Router } from 'express';
 import { UserLogin, UserReg } from '../../utils/valid.js';
-import { login, register, renew } from '../../controllers/Auth/UserController.js';
+import { 
+	login,
+	register,
+	renew,
+	editUserAccount,
+	deleteUser,
+} from '../../controllers/Auth/UserController.js';
 import { validate } from "../../Middleware/validate.js";
+import { protect } from "../../Middleware/authe.js";
 
 const userRouter = Router();
 
@@ -11,5 +18,9 @@ const userRouter = Router();
 userRouter.post('/login', UserLogin,validate, login);
 userRouter.post('/register', UserReg, validate, register);
 userRouter.get('/renew', renew);
+// Delete own account
+userRouter.delete("/me", protect, deleteUser);
+// Update username or email
+userRouter.put("/update", protect, editUserAccount);
 
 export default userRouter;
