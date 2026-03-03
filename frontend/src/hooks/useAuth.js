@@ -8,13 +8,24 @@ import {
   resetPassword,
   getUser,
   updateUser,
-  deleteAccount
+  deleteAccount,
+  setAuthToken
 } from "../api/api";
 
 
 export default function useAuth() {
+  const [user, setUser] = useState(() => {
+    const saved = localStorage.getItem("user");
+    if (saved) {
+      try {
+        return JSON.parse(saved);
+      } catch (e) {
+        return null;
+      }
+    }
+    return null;
+  });
 
-  const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
@@ -27,7 +38,6 @@ export default function useAuth() {
     try {
       setLoading(true);
       setError(null);
-
       const data = await registerUser(payload);
       return data;
     } catch (e) {
@@ -47,10 +57,14 @@ export default function useAuth() {
     try {
       setLoading(true);
       setError(null);
-
       const data = await loginUser(payload);
 
-      setUser(data.user || null);
+      if (data.user) {
+        setUser(data.user);
+        localStorage.setItem("user", JSON.stringify(data.user));
+      }
+      
+      setAuthToken(data.token); 
       return data;
     } catch (e) {
       setError(e);
@@ -67,20 +81,31 @@ export default function useAuth() {
   */
   async function renew() {
     try {
-      setLoading(true);
-      setError(null);
-
+      
       const data = await renewToken();
-      setUser(data.user || null);
+      
+      if (data.user) {
+        setUser(data.user);
+        localStorage.setItem("user", JSON.stringify(data.user));
+      }
+      
+      if (data.token) {
+        setAuthToken(data.token);
+      }
 
       return data;
     } catch (e) {
       setUser(null);
+      setAuthToken(null);
+      localStorage.removeItem("user");
       setError(e);
       throw e;
-    } finally {
-      setLoading(false);
     }
+  }
+  function logout() {
+    setUser(null);
+    setAuthToken(null);
+    localStorage.removeItem("user");
   }
 
   /*
@@ -210,6 +235,7 @@ export default function useAuth() {
     register,
     login,
     renew,
+    logout,
     getMe,
     updateUserByid,
     deleteAccountById,
@@ -218,4 +244,3 @@ export default function useAuth() {
     resetPasswordById
   };
 }
-

@@ -1,4 +1,18 @@
 import axios from "axios";
+let token = localStorage.getItem("token") || null;
+
+export function setAuthToken(newToken, userData = null) {
+  token = newToken;
+  if (newToken) {
+    localStorage.setItem("token", newToken);
+    if (userData) {
+      localStorage.setItem("user", JSON.stringify(userData));
+    }
+  } else {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user"); 
+  }
+}
 
 /*
   ======================================
@@ -10,6 +24,12 @@ const api = axios.create({
   withCredentials: true,
 });
 
+api.interceptors.request.use(config => {
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
 
 
 /* ======================================
@@ -17,6 +37,7 @@ const api = axios.create({
 ====================================== */
 export async function registerUser(payload) {
   const res = await api.post("/users/register", payload);
+  setAuthToken(res.data.token);
   return res.data;
 }
 
