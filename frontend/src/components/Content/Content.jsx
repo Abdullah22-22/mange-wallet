@@ -12,6 +12,9 @@ import InvestingBasics from "../../dashboard/InvestingBasics/InvestingBasics";
 import useSpendingDashboard from "../../hooks/useSpendingDashboard";
 import useTrueLayerSpendingDashboard from "../../hooks/useTrueLayerSpendingDashboard";
 
+import { useState, useEffect } from "react";
+import DashboardAnimation from "../../pages/Auth/DashboardAnimation";
+
 function Content() {
   const outletCtx = useOutletContext?.() || {};
   const source = outletCtx.source || "local";
@@ -34,6 +37,7 @@ function Content() {
 
   return (
     <div className="content">
+      {showAnimation && <DashboardAnimation onComplete={() => setShowAnimation(false)} />}
       <div className="box large-1">
         <TodaysSpending data={today} />
       </div>
