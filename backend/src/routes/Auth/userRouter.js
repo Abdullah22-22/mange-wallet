@@ -8,6 +8,7 @@ import {
 	renew,
 	editUserAccount,
 	deleteUser,
+	getUser,
 } from '../../controllers/Auth/UserController.js';
 import { validate } from "../../Middleware/validate.js";
 import { protect } from "../../Middleware/authe.js";
@@ -22,5 +23,7 @@ userRouter.get('/renew', renew);
 userRouter.delete("/delete", protect, deleteUser);
 // Update username or email
 userRouter.put("/update", protect, editUserAccount);
+// Get user info
+userRouter.get("/me", validate, getUser); 
 
 export default userRouter;
