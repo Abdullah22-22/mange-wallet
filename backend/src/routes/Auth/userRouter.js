@@ -9,9 +9,9 @@ import {
 	editUserAccount,
 	deleteUser,
 	getUser,
-	changePassword,
-	forgotPassword,
-	resetPassword,
+  changePassword,
+  forgotPassword,
+  resetPassword
 } from '../../controllers/Auth/UserController.js';
 import {
 	ChangePasswordValid,
