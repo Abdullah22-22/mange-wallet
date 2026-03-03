@@ -1,5 +1,17 @@
 import { useState } from "react";
-import { registerUser, loginUser, renewToken, setAuthToken } from "../api/api";
+import {
+  registerUser,
+  loginUser,
+  renewToken,
+  changePassword,
+  forgotPassword,
+  resetPassword,
+  getUser,
+  updateUser,
+  deleteAccount,
+  setAuthToken
+} from "../api/api";
+
 
 export default function useAuth() {
   const [user, setUser] = useState(() => {
@@ -96,6 +108,126 @@ export default function useAuth() {
     localStorage.removeItem("user");
   }
 
+  /*
+   ======================================
+   Get Current User
+   ======================================
+ */
+  async function getMe() {
+    try {
+      setLoading(true);
+      setError(null);
+      const data = await getUser();
+      setUser(data.user || null);
+      return data;
+    } catch (e) {
+      setError(e);
+      throw e;
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  /*
+    ======================================
+    Update User
+    ======================================
+  */
+  async function updateUserByid(payload) {
+    try {
+      setLoading(true);
+      setError(null);
+      const data = await updateUser(payload);
+      setUser((prev) => ({
+        ...prev,
+        ...data.user,
+      }));
+      return data;
+    } catch (e) {
+      setError(e);
+      throw e;
+    } finally {
+      setLoading(false)
+    }
+  }
+  /*
+   ======================================
+   Delete Account
+   ======================================
+ */
+  async function deleteAccountById() {
+    try {
+      setLoading(true);
+      setError(null);
+      const data = await deleteAccount();
+      setUser(null);
+      return data;
+    } catch (e) {
+      setError(e);
+      throw e;
+    } finally {
+      setLoading(false);
+    }
+  }
+  /*
+    ======================================
+    Change Password (Logged In)
+    ======================================
+  */
+  async function changePasswordById(payload) {
+    try {
+      setLoading(true);
+      setError(null);
+      const data = await changePassword(payload);
+      return data
+    } catch (e) {
+      setError(e);
+      throw e;
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  /*
+  ======================================
+  Forgot Password
+  ======================================
+*/
+  async function forgotPasswordById(payload) {
+    try {
+      setLoading(true);
+      setError(null);
+
+      const data = await forgotPassword(payload);
+      return data;
+    } catch (e) {
+      setError(e);
+      throw e;
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  /*
+  ======================================
+  Reset Password
+  ======================================
+*/
+  async function resetPasswordById(payload) {
+    try {
+      setLoading(true);
+      setError(null);
+
+      const data = await resetPassword(payload);
+      return data;
+    } catch (e) {
+      setError(e);
+      throw e;
+    } finally {
+      setLoading(false);
+    }
+  }
+
   return {
     user,
     loading,
@@ -104,5 +236,11 @@ export default function useAuth() {
     login,
     renew,
     logout,
+    getMe,
+    updateUserByid,
+    deleteAccountById,
+    changePasswordById,
+    forgotPasswordById,
+    resetPasswordById
   };
 }
