@@ -70,6 +70,8 @@ const renew = async (req, res, next) => {
       return res.status(401).json({ message: "No refresh token provided" });
     }
     const decoded = jwt.verify(oldrefreshToken, process.env.jwt);
+    // Check if the user still exists
+    const user = await User.findById(decoded.sub);
     if (!decoded) {
       return res.status(401).json({ message: "Invalid refresh token" });
     }
@@ -80,8 +82,11 @@ const renew = async (req, res, next) => {
     );
 
     AccessToken(res, token);
+    
+    const userObj = user.toObject();
+    delete userObj.password;
 
-    res.status(200).json({ message: "Access token renewed successfully" });
+    res.status(200).json({ message: "Access token renewed successfully", token, user: userObj });
   } catch (error) {
     next(error);
   }

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getTrueLayerSpendingDashboard, renewToken } from "../api/api";
+import { getTrueLayerSpendingDashboard, renewToken, tlGetAccounts, tlSelectAccount } from "../api/api";
 
 
 export default function useTrueLayerSpendingDashboard(currency = "GBP") {
@@ -22,6 +22,12 @@ export default function useTrueLayerSpendingDashboard(currency = "GBP") {
                 setError(null);
 
                 await renewToken();
+                const accounts = await tlGetAccounts();
+        if (!accounts || accounts.length === 0) {
+          throw new Error("No TrueLayer accounts available");
+        }
+
+        await tlSelectAccount(accounts[0].id);
 
                 const d = await getTrueLayerSpendingDashboard(currency);
 
