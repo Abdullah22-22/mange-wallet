@@ -155,5 +155,34 @@ const editUserAccount = async(req, res) => {
 	}
 };
 
+const getUser = async(req, res) => {
 
-export { login, register, renew, forgotPassword, deleteUser, editUserAccount };
+	const { name, email, phone } = req.body;
+	const user_id = req.userId || req.user?._id || req.user?.id;
+
+	if(!user_id){
+		return res.status(401).json({ message: "Unauthorized" });
+	}
+	
+	try {
+		return res.status(200).json({
+			message: "User info fetched",
+			name: name,
+			email: email,
+			phone: phone,
+		});
+	} catch(e) {
+		console.error("Something went wrong in getUser():", e);
+		return res.status(500).json({error: e});
+	}
+};
+
+export { 
+	login, 
+	register, 
+	renew, 
+	forgotPassword, 
+	deleteUser,
+	editUserAccount,
+	getUser,
+};
