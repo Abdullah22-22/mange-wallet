@@ -1,10 +1,20 @@
-import { FaHome, FaListAlt, FaCog, FaMoneyCheckAlt } from "react-icons/fa";
+import { FaHome, FaListAlt, FaCog, FaMoneyCheckAlt , FaSignOutAlt} from "react-icons/fa";
 import { NavLink } from "react-router-dom";
 import logo from "../../assets/wallet-1.png";
-
+import { useNavigate } from "react-router-dom"; 
 import "./sidebar.css";
 
 function Sidebar() {
+  const navigate = useNavigate();
+  const handleLogout = () => {
+    // remove tokens from localStorage
+    localStorage.removeItem("accessToken");
+    localStorage.removeItem("refreshToken");
+    //   
+    navigate("/", { replace: true });
+    window.location.reload(); 
+  };
+
   return (
     <div className="sidebar">
       <div className="logo">
@@ -42,6 +52,10 @@ function Sidebar() {
         <FaMoneyCheckAlt className="icon" />
         <span className="text">Char with AI</span>
       </NavLink>
+      <div className="menu-item" onClick={handleLogout} style={{ cursor: "pointer" }}>
+        <FaSignOutAlt className="icon" />
+        <span className="text">Logout</span>
+      </div>
 
 
     </div>

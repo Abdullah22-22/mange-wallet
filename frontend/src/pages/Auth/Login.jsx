@@ -3,35 +3,36 @@ import { useNavigate, Link } from "react-router-dom";
 import { FaHome, FaEye, FaEyeSlash } from "react-icons/fa";
 import logo from "@/assets/wallet-1.png";
 import { useState } from "react";
-import useAuth from "../../hooks/useAuth";
+import { useAuthContext } from "../../context/AuthContext";
 
 function Login() {
   const navigate = useNavigate();
-  const { login, loading } = useAuth();
+  const { login, loading } = useAuthContext();
 
-  const [identifier, setIdentifier] = useState("");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
 
   const handleLogin = async () => {
     setError("");
-    if (!identifier.trim() || !password) {
-      setError("Please enter both username/email and password");
+    if (!email.trim() || !password) {
+      setError("Please enter both email and password");
       return;
     }
 
     try {
-      await login({ email: identifier.trim(), password });
+      const res = await login({ email: email.trim(), password });
+      console.log("Login successful:", res);
       navigate("/dashboard");
     } catch (e) {
+      console.error(e);
       setError(e?.response?.data?.message || e.message || "Login failed");
     }
   };
 
   return (
     <div className="auth-container">
-      {/* Logo Section */}
       <div className="auth-left mobile-top">
         <Link to="/" className="home-icon">
           <FaHome size={32} />
@@ -44,7 +45,6 @@ function Login() {
         </div>
       </div>
 
-      {/* Form Section */}
       <div className="auth-right">
         <div className="auth-form">
           <div className="mobile-logo">
@@ -53,16 +53,13 @@ function Login() {
 
           <h2>Login</h2>
 
-          {/* Error message */}
-          {error && (
-            <div className="error-message">{error}</div>
-          )}
+          {error && <div className="error-message">{error}</div>}
 
           <input
-            type="text"
-            placeholder="Username or Email"
-            value={identifier}
-            onChange={(e) => setIdentifier(e.target.value)}
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
           />
 
           <div className="password-wrapper">
@@ -81,7 +78,6 @@ function Login() {
             </button>
           </div>
 
-          {/* Login button */}
           <button
             type="button"
             className="main-login-btn"
@@ -91,7 +87,6 @@ function Login() {
             {loading ? "Logging in..." : "Login"}
           </button>
 
-          {/* Google button */}
           <button className="google-btn main-login-btn">
             Continue with Google
           </button>
