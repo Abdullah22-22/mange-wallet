@@ -1,4 +1,3 @@
-// src/api/api.js
 import axios from "axios";
 
 /*
@@ -28,6 +27,46 @@ export async function loginUser(payload) {
 
 export async function renewToken() {
   const res = await api.get("/users/renew");
+  return res.data;
+}
+/* ======================================
+   PASSWORD
+====================================== */
+
+export async function changePassword(payload) {
+  const res = await api.put("/users/change-password", payload);
+  return res.data;
+}
+
+export async function forgotPassword(payload) {
+  const res = await api.post("/users/forgot-password", payload);
+  return res.data;
+}
+
+export async function resetPassword(payload) {
+  const res = await api.post("/users/reset-password", payload);
+  return res.data;
+}
+
+/* ======================================
+   USER
+====================================== */
+
+// Get current user info
+export async function getUser() {
+  const res = await api.get("/users/me");
+  return res.data;
+}
+
+// Update name or email
+export async function updateUser(payload) {
+  const res = await api.put("/users/update", payload);
+  return res.data;
+}
+
+// Delete own account
+export async function deleteAccount() {
+  const res = await api.delete("/users/delete");
   return res.data;
 }
 
