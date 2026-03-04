@@ -12,7 +12,7 @@ import InvestingBasics from "../../dashboard/InvestingBasics/InvestingBasics";
 import useSpendingDashboard from "../../hooks/useSpendingDashboard";
 import useTrueLayerSpendingDashboard from "../../hooks/useTrueLayerSpendingDashboard";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import DashboardAnimation from "../../pages/Auth/DashboardAnimation";
 
 function Content() {

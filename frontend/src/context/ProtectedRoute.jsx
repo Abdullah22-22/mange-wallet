@@ -3,21 +3,14 @@ import { useAuthContext } from "./AuthContext";
 
 
 export default function ProtectedRoute({ redirectTo = "/" }) {
-    const { user, loading } = useAuthContext();
-    const location = useLocation();
+  const { user, loading, booting } = useAuthContext();
+  const location = useLocation();
 
-    if (loading) {
-        return <div style={{ padding: 16 }}>Loading...</div>;
-    }
+  if (booting || loading) return <div style={{ padding: 16 }}>Loading...</div>;
 
-    if (!user) {
-        return (
-            <Navigate
-                to={redirectTo}
-                replace
-                state={{ from: location.pathname }}
-            />
-        );
-    }
-    return <Outlet />;
+  if (!user) {
+    return <Navigate to={redirectTo} replace state={{ from: location.pathname }} />;
+  }
+
+  return <Outlet />;
 }

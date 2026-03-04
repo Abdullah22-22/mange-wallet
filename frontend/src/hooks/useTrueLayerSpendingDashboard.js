@@ -1,65 +1,76 @@
 import { useEffect, useState } from "react";
-import { getTrueLayerSpendingDashboard, renewToken, tlGetAccounts, tlSelectAccount } from "../api/api";
-
+import {
+  getTrueLayerSpendingDashboard,
+  renewToken,
+  tlGetAccounts,
+  tlSelectAccount,
+  tlGetSelectedAccount,
+  tlStatus,
+} from "../api/api";
 
 export default function useTrueLayerSpendingDashboard(currency = "GBP") {
-    const [data, setData] = useState(null);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [connected, setConnected] = useState(false);
 
-    /*
-    ======================================
-    Load TrueLayer Spending Dashboard Data
-    ======================================
-  */
+  useEffect(() => {
+    let mounted = true;
 
-    useEffect(() => {
-        let mounted = true;
+    async function ensureSelectedAccount() {
+      const sel = await tlGetSelectedAccount();
+      if (sel?.selected?.accountId) return;
 
-        async function load() {
-            try {
-                setLoading(true);
-                setError(null);
+      const accountsRes = await tlGetAccounts();
+      const accounts =
+        accountsRes?.data?.results ||
+        accountsRes?.data ||
+        accountsRes?.results ||
+        [];
+      const first = accounts?.[0];
+      const firstId = first?.account_id;
+      if (!firstId) throw new Error("No TrueLayer accounts found to select");
 
-                await renewToken();
-                const accounts = await tlGetAccounts();
-        if (!accounts || accounts.length === 0) {
-          throw new Error("No TrueLayer accounts available");
+      await tlSelectAccount(firstId);
+    }
+
+    async function load() {
+      try {
+        setLoading(true);
+        setError(null);
+
+        const st = await tlStatus();
+        if (!st?.connected) {
+          if (mounted) {
+            setConnected(false);
+            setData(null);
+            setLoading(false);
+          }
+          return;
         }
 
-        await tlSelectAccount(accounts[0].id);
+        if (mounted) setConnected(true);
 
-                const d = await getTrueLayerSpendingDashboard(currency);
+        await renewToken();
+        await ensureSelectedAccount();
 
-                if (mounted) {
-                    setData(d);
-                }
-            } catch (err) {
-                const status = err?.response?.status;
-
-                if (mounted) {
-                    if (status === 401) {
-                        console.log("No session - user not logged in");
-                    }
-
-                    setError(err);
-                    setData(null);
-                }
-            } finally {
-                if (mounted) {
-                    setLoading(false);
-                }
-            }
+        const d = await getTrueLayerSpendingDashboard(currency);
+        if (mounted) setData(d);
+      } catch (err) {
+        if (mounted) {
+          setError(err);
+          setData(null);
         }
-        load();
-        return () => {
-            mounted = false;
-        };
-    }, [currency]);
+      } finally {
+        if (mounted) setLoading(false);
+      }
+    }
 
-    return {
-        data,
-        loading,
-        error
+    load();
+    return () => {
+      mounted = false;
     };
+  }, [currency]);
+
+  return { data, loading, error, connected };
 }

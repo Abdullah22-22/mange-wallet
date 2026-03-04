@@ -1,17 +1,18 @@
 import { FaHome, FaListAlt, FaUserCircle, FaCreditCard, FaUniversity, FaBullseye, FaRobot, FaSignOutAlt } from "react-icons/fa";
-import { NavLink } from "react-router-dom";
-import logo from "../../assets/wallet-1.png";
-import { useNavigate } from "react-router-dom"; 
-import "./sidebar.css";
+import { NavLink, useNavigate } from "react-router-dom";
 import { useAuthContext } from "../../context/AuthContext";
+import logo from "../../assets/wallet-1.png";
+import "./sidebar.css";
+
+
 
 function Sidebar() {
   const navigate = useNavigate();
   const { logout } = useAuthContext();
 
-  const handleLogout = () => {
-    logout();
-    navigate("/", { replace: true });
+  const handleLogout = async () => {
+    await logout();
+    navigate("/");
   };
 
   return (

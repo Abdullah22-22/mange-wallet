@@ -4,7 +4,7 @@ import { FaHome, FaEye, FaEyeSlash } from "react-icons/fa";
 import logo from "@/assets/wallet-1.png";
 import { useState } from "react";
 import { useAuthContext } from "../../context/AuthContext";
-
+import ForgotPasswordModal from "./ForgotPasswordModal";
 
 function Login() {
   const navigate = useNavigate();
@@ -14,6 +14,8 @@ function Login() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
+
+  const [showForgotModal, setShowForgotModal] = useState(false);
 
   const handleLogin = async () => {
     setError("");
@@ -34,6 +36,9 @@ function Login() {
 
   return (
     <div className="auth-container">
+      {showForgotModal && (
+        <ForgotPasswordModal onClose={() => setShowForgotModal(false)} />
+      )}
       <div className="auth-left mobile-top">
         <Link to="/" className="home-icon">
           <FaHome size={32} />
@@ -95,6 +100,16 @@ function Login() {
           <p className="signup-text">
             Don't have an account? <Link to="/register">Sign Up</Link>
           </p>
+          <div className="forgot-password">
+            <button
+              type="button"
+              className="link-btn"
+              onClick={() => setShowForgotModal(true)}
+            >
+              Forgot Password?
+            </button>
+          </div>
+
         </div>
       </div>
     </div>

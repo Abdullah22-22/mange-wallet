@@ -11,7 +11,8 @@ import {
 	getUser,
   changePassword,
   forgotPassword,
-  resetPassword
+  resetPassword,
+  logout 
 } from '../../controllers/Auth/UserController.js';
 import {
 	ChangePasswordValid,
@@ -37,5 +38,8 @@ userRouter.get("/me", protect, getUser);
 userRouter.put("/change-password", protect, ChangePasswordValid, validate, changePassword);
 userRouter.post("/forgot-password", ForgotPasswordValid, validate, forgotPassword);
 userRouter.post("/reset-password", ResetPasswordValid, validate, resetPassword);
+
+userRouter.post("/logout", protect, logout);
+
 
 export default userRouter;

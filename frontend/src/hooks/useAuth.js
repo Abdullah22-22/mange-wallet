@@ -9,23 +9,13 @@ import {
   getUser,
   updateUser,
   deleteAccount,
-  setAuthToken
+  logoutUser
 } from "../api/api";
 
 
 export default function useAuth() {
-  const [user, setUser] = useState(() => {
-    const saved = localStorage.getItem("user");
-    if (saved) {
-      try {
-        return JSON.parse(saved);
-      } catch (e) {
-        return null;
-      }
-    }
-    return null;
-  });
 
+  const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
@@ -38,6 +28,7 @@ export default function useAuth() {
     try {
       setLoading(true);
       setError(null);
+
       const data = await registerUser(payload);
       return data;
     } catch (e) {
@@ -57,14 +48,10 @@ export default function useAuth() {
     try {
       setLoading(true);
       setError(null);
+
       const data = await loginUser(payload);
 
-      if (data.user) {
-        setUser(data.user);
-        localStorage.setItem("user", JSON.stringify(data.user));
-      }
-      
-      setAuthToken(data.token); 
+      setUser(data.user || null);
       return data;
     } catch (e) {
       setError(e);
@@ -81,32 +68,42 @@ export default function useAuth() {
   */
   async function renew() {
     try {
-      
+      setLoading(true);
+      setError(null);
+
       const data = await renewToken();
-      
-      if (data.user) {
-        setUser(data.user);
-        localStorage.setItem("user", JSON.stringify(data.user));
-      }
-      
-      if (data.token) {
-        setAuthToken(data.token);
-      }
+      setUser(data.user || null);
 
       return data;
     } catch (e) {
       setUser(null);
-      setAuthToken(null);
-      localStorage.removeItem("user");
       setError(e);
       throw e;
+    } finally {
+      setLoading(false);
     }
   }
-  function logout() {
+
+    /*
+    ======================================
+    logout User
+    ======================================
+  */
+ async function logout() {
+  try {
+    setLoading(true);
+    setError(null);
+
+    const data = await logoutUser();
     setUser(null);
-    setAuthToken(null);
-    localStorage.removeItem("user");
+    return data;
+  } catch (e) {
+    setError(e);
+    throw e;
+  } finally {
+    setLoading(false);
   }
+}
 
   /*
    ======================================
@@ -235,12 +232,12 @@ export default function useAuth() {
     register,
     login,
     renew,
-    logout,
     getMe,
     updateUserByid,
     deleteAccountById,
     changePasswordById,
     forgotPasswordById,
-    resetPasswordById
+    resetPasswordById,
+    logout
   };
 }

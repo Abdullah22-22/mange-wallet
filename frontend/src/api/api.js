@@ -1,18 +1,4 @@
 import axios from "axios";
-let token = localStorage.getItem("token") || null;
-
-export function setAuthToken(newToken, userData = null) {
-  token = newToken;
-  if (newToken) {
-    localStorage.setItem("token", newToken);
-    if (userData) {
-      localStorage.setItem("user", JSON.stringify(userData));
-    }
-  } else {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user"); 
-  }
-}
 
 /*
   ======================================
@@ -24,12 +10,6 @@ const api = axios.create({
   withCredentials: true,
 });
 
-api.interceptors.request.use(config => {
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
-  }
-  return config;
-});
 
 
 /* ======================================
@@ -37,7 +17,6 @@ api.interceptors.request.use(config => {
 ====================================== */
 export async function registerUser(payload) {
   const res = await api.post("/users/register", payload);
-  setAuthToken(res.data.token);
   return res.data;
 }
 
@@ -48,6 +27,11 @@ export async function loginUser(payload) {
 
 export async function renewToken() {
   const res = await api.get("/users/renew");
+  return res.data;
+}
+
+export async function logoutUser() {
+  const res = await api.post("/users/logout");
   return res.data;
 }
 /* ======================================
@@ -151,6 +135,10 @@ export async function getTrueLayerSpendingDashboard(currency = "GBP") {
   const res = await api.get(
     `/reports/truelayer/spending?currency=${currency}`
   );
+  return res.data;
+}
+export async function tlStatus() {
+  const res = await api.get("/tl/status");
   return res.data;
 }
 

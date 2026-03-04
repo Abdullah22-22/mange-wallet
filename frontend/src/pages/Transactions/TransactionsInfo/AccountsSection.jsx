@@ -1,5 +1,3 @@
-
-
 function AccountCard({ account, selected, onClick }) {
   return (
     <button
@@ -21,7 +19,6 @@ export default function AccountsSection({
   tlAccounts,
   selectedAccount,
   onSelectAccount,
-  onLocalTransfer,
   error,
   loading,
 }) {
@@ -34,7 +31,6 @@ export default function AccountsSection({
 
   return (
     <div className="accounts-wrap">
- 
       <div className="accounts-row" role="list">
         {/* Local Account */}
         <div
@@ -53,19 +49,9 @@ export default function AccountsSection({
             <div className="acc-dashes">----</div>
             <div className="acc-currency">{safeLocal?.currency}</div>
           </div>
-
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              onLocalTransfer?.();
-            }}
-            style={{ marginTop: 8 }}
-          >
-            Transfer / Share
-          </button>
         </div>
 
-          {/* True Layers Account */}
+        {/* TrueLayer Accounts */}
         {(tlAccounts || [])
           .filter((a) => a && a.id)
           .map((acc, idx) => (
@@ -80,9 +66,7 @@ export default function AccountsSection({
             />
           ))}
 
-        {loading ? (
-          <div className="accounts-hint">Loading accounts...</div>
-        ) : null}
+        {loading ? <div className="accounts-hint">Loading accounts...</div> : null}
 
         {error ? (
           <div className="accounts-error">
