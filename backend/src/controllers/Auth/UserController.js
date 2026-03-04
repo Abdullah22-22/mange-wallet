@@ -67,32 +67,32 @@ const register = async (req, res, next) => {
 // renew access token using refresh token
 const renew = async (req, res, next) => {
 
-  try {
-    const oldrefreshToken = req.cookies.RefreshToken;
-    if (!oldrefreshToken) {
-      return res.status(401).json({ message: "No refresh token provided" });
-    }
-    const decoded = jwt.verify(oldrefreshToken, process.env.jwt);
-    // Check if the user still exists
-    const user = await User.findById(decoded.sub);
-    if (!decoded) {
-      return res.status(401).json({ message: "Invalid refresh token" });
-    }
-    const token = CreateJsonWebToken(
-      { sub: decoded.sub, authType: decoded.authType },
-      process.env.jwt,
-      "15m"
-    );
+	try {
+		const oldrefreshToken = req.cookies.RefreshToken;
+		if (!oldrefreshToken) {
+			return res.status(401).json({ message: "No refresh token provided" });
+		}
+		const decoded = jwt.verify(oldrefreshToken, process.env.jwt);
+		// Check if the user still exists
+		const user = await User.findById(decoded.sub);
+		if (!decoded) {
+			return res.status(401).json({ message: "Invalid refresh token" });
+		}
+		const token = CreateJsonWebToken(
+			{ sub: decoded.sub, authType: decoded.authType },
+			process.env.jwt,
+			"15m"
+		);
 
-    AccessToken(res, token);
-    
-    const userObj = user.toObject();
-    delete userObj.password;
+		AccessToken(res, token);
 
-    res.status(200).json({ message: "Access token renewed successfully", token, user: userObj });
-  } catch (error) {
-    next(error);
-  }
+		const userObj = user.toObject();
+		delete userObj.password;
+
+		res.status(200).json({ message: "Access token renewed successfully", token, user: userObj });
+	} catch (error) {
+		next(error);
+	}
 };
 
 // Delete own account
@@ -179,71 +179,92 @@ const getUser = async (req, res) => {
 
 
 const changePassword = async (req, res, next) => {
-  try {
-    const user_id = req.userId || req.user?._id || req.user?.id;
-    const { currentPassword, newPassword } = req.body;
+	try {
+		const user_id = req.userId || req.user?._id || req.user?.id;
+		const { currentPassword, newPassword } = req.body;
 
-    const user = await User.findById(user_id).select("+password");
-    if (!user) return res.status(404).json({ message: "User not found" });
+		const user = await User.findById(user_id).select("+password");
+		if (!user) return res.status(404).json({ message: "User not found" });
 
-    const isMatch = await bcrypt.compare(currentPassword, user.password);
-    if (!isMatch) return res.status(400).json({ message: "Current password is incorrect" });
+		const isMatch = await bcrypt.compare(currentPassword, user.password);
+		if (!isMatch) return res.status(400).json({ message: "Current password is incorrect" });
 
-    user.password = newPassword; 
-    await user.save();
+		user.password = newPassword;
+		await user.save();
 
-    return res.status(200).json({ message: "Password changed successfully" });
-  } catch (err) {
-    next(err);
-  }
+		return res.status(200).json({ message: "Password changed successfully" });
+	} catch (err) {
+		next(err);
+	}
 };
 
 const forgotPassword = async (req, res, next) => {
-  try {
-    const { email } = req.body;
+	try {
+		const { email } = req.body;
 
-    const user = await User.findOne({ email: email.toLowerCase().trim() });
-    if (!user) return res.status(200).json({ message: "If the email exists, a reset link will be sent." });
+		const user = await User.findOne({ email: email.toLowerCase().trim() });
+		if (!user) return res.status(200).json({ message: "If the email exists, a reset link will be sent." });
 
-    const rawToken = crypto.randomBytes(32).toString("hex");
-    const hashedToken = crypto.createHash("sha256").update(rawToken).digest("hex");
+		const rawToken = crypto.randomBytes(32).toString("hex");
+		const hashedToken = crypto.createHash("sha256").update(rawToken).digest("hex");
 
-    user.resetPasswordToken = hashedToken;
-    user.resetPasswordExpires = new Date(Date.now() + 15 * 60 * 1000); 
-    await user.save();
+		user.resetPasswordToken = hashedToken;
+		user.resetPasswordExpires = new Date(Date.now() + 15 * 60 * 1000);
+		await user.save();
 
-    return res.status(200).json({
-      message: "If the email exists, a reset link will be sent.",
-      resetToken: rawToken,
-    });
-  } catch (err) {
-    next(err);
-  }
+		return res.status(200).json({
+			message: "If the email exists, a reset link will be sent.",
+			resetToken: rawToken,
+		});
+	} catch (err) {
+		next(err);
+	}
 };
 
 const resetPassword = async (req, res, next) => {
-  try {
-    const { token, newPassword } = req.body;
+	try {
+		const { token, newPassword } = req.body;
 
-    const hashedToken = crypto.createHash("sha256").update(token).digest("hex");
+		const hashedToken = crypto.createHash("sha256").update(token).digest("hex");
 
-    const user = await User.findOne({
-      resetPasswordToken: hashedToken,
-      resetPasswordExpires: { $gt: new Date() },
-    }).select("+resetPasswordToken +resetPasswordExpires");
+		const user = await User.findOne({
+			resetPasswordToken: hashedToken,
+			resetPasswordExpires: { $gt: new Date() },
+		}).select("+resetPasswordToken +resetPasswordExpires");
 
-    if (!user) return res.status(400).json({ message: "Invalid or expired reset token" });
+		if (!user) return res.status(400).json({ message: "Invalid or expired reset token" });
 
-    user.password = newPassword;
-    user.resetPasswordToken = null;
-    user.resetPasswordExpires = null;
+		user.password = newPassword;
+		user.resetPasswordToken = null;
+		user.resetPasswordExpires = null;
 
-    await user.save();
+		await user.save();
 
-    return res.status(200).json({ message: "Password reset successfully" });
-  } catch (err) {
-    next(err);
-  }
+		return res.status(200).json({ message: "Password reset successfully" });
+	} catch (err) {
+		next(err);
+	}
+};
+
+
+const logout = async (req, res, next) => {
+	try {
+		res.clearCookie("AccessToken", {
+			httpOnly: true,
+			sameSite: "lax"
+		});
+
+		res.clearCookie("RefreshToken", {
+			httpOnly: true,
+			sameSite: "lax"
+		});
+
+		return res.status(200).json({
+			message: "Logged out successfully"
+		});
+	} catch (err) {
+		next(err);
+	}
 };
 
 export {
@@ -255,5 +276,6 @@ export {
 	getUser,
 	resetPassword,
 	changePassword,
-	forgotPassword
+	forgotPassword,
+	logout
 }

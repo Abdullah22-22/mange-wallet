@@ -23,8 +23,15 @@ const LOCAL_ACCOUNT = {
 };
 
 function Transactions() {
-  const { fetchAccounts, selectAccount, fetchTransactions, loading, error } =
-    useTrueLayer();
+  const {
+    checkStatus,
+    connected,
+    fetchAccounts,
+    selectAccount,
+    fetchTransactions,
+    loading,
+    error,
+  } = useTrueLayer();
 
   const localShare = useLocalShare();
 
@@ -34,18 +41,34 @@ function Transactions() {
   const [loadingTx, setLoadingTx] = useState(false);
 
   useEffect(() => {
+    let mounted = true;
+
     (async () => {
       try {
+        const isConnected = await checkStatus({ silent: true });
+        if (!mounted) return;
+
+        if (!isConnected) {
+          setTlAccounts([]);
+          return;
+        }
+
         const accounts = await fetchAccounts();
-        setTlAccounts(
-          (accounts || []).filter(Boolean).map(normalizeTLAccount)
-        );
+        if (!mounted) return;
+
+        setTlAccounts((accounts || []).filter(Boolean).map(normalizeTLAccount));
       } catch {
+        if (!mounted) return;
         setTlAccounts([]);
       }
     })();
+
+    return () => {
+      mounted = false;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
 
   async function handleSelectAccount(acc) {
     if (!acc?.id) return;
@@ -53,7 +76,7 @@ function Transactions() {
     setSelectedAccount(acc);
 
     try {
-      // Local
+      // Local (READ ONLY - no create/share)
       if (acc.source === "local") {
         const txs = await localShare.getLocalTransactions();
         setTransactions(Array.isArray(txs) ? txs : []);
@@ -61,9 +84,15 @@ function Transactions() {
       }
 
       // TrueLayer
+      if (connected === false) {
+        setTransactions([]);
+        return;
+      }
+
       setLoadingTx(true);
       await selectAccount(acc.id);
-      const tx = await fetchTransactions();
+
+      const tx = await fetchTransactions({});
       setTransactions(Array.isArray(tx) ? tx : []);
     } catch (err) {
       console.log(err);
@@ -73,26 +102,34 @@ function Transactions() {
     }
   }
 
-  async function handleLocalTransfer() {
-    const txs = await localShare.shareLocalTransactions();
-    setSelectedAccount(LOCAL_ACCOUNT);
-    setTransactions(Array.isArray(txs) ? txs : []);
-  }
-
   return (
     <div className="transactions">
-      <div className="t-box t-box-top">
-        <AccountsSection
-          localAccount={LOCAL_ACCOUNT}
-          tlAccounts={tlAccounts}
-          selectedAccount={selectedAccount}
-          onSelectAccount={handleSelectAccount}
-          onLocalTransfer={handleLocalTransfer}
-          error={error}
-          loading={loading}
-        />
-      </div>
+      {connected === false ? (
+        <div className="t-box t-box-top" style={{ display: "grid", gap: 12 }}>
+          <AccountsSection
+            localAccount={LOCAL_ACCOUNT}
+            tlAccounts={[]}
+            selectedAccount={selectedAccount}
+            onSelectAccount={handleSelectAccount}
+            error={null}
+            loading={loading}
+          />
+        </div>
+      ) : (
+        <>
+          <div className="t-box t-box-top">
+            <AccountsSection
+              localAccount={LOCAL_ACCOUNT}
+              tlAccounts={tlAccounts}
+              selectedAccount={selectedAccount}
+              onSelectAccount={handleSelectAccount}
+              error={error}
+              loading={loading}
+            />
+          </div>
 
+        </>
+      )}
       <div className="t-box t-box-bottom">
         <TransactionsListSection
           selectedAccount={selectedAccount}

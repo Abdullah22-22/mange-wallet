@@ -3,13 +3,14 @@ import TLAccount from "../../../modules/Transactions/truelayer/TLAccount.js";
 import TLSelectedAccount from "../../../modules/Transactions/truelayer/TLSelectedAccount.js";
 import { mapTrueLayerTxToUnified } from "../../../modules/Transactions/Transactions.logic.js";
 
-export const getAccounts = async (req, res,next) => {
+export const getAccounts = async (req, res, next) => {
   try {
     const userId = req.userId;
     if (!userId) return res.status(401).json({ ok: false, message: "Unauthorized" });
 
     const accessToken = await getValidAccessToken(userId);
-    const data = await tlGet("/accounts", accessToken);
+    // const data = await tlGet("/accounts", accessToken);
+    const data = await tlGet("/accounts", accessToken, {}, userId);
 
     const accounts = data?.results || data?.data || data;
 
@@ -170,8 +171,12 @@ export const getTLTransactionsSelected = async (req, res, next) => {
     if (cursor) qs.set("cursor", String(cursor));
 
     const accessToken = await getValidAccessToken(userId);
-    const data = await tlGet(`/accounts/${accountId}/transactions?${qs.toString()}`, accessToken);
-
+    const data = await tlGet(
+      `/accounts/${accountId}/transactions?${qs.toString()}`,
+      accessToken,
+      {},
+      userId
+    );
     const rawTxs = data?.results || data?.data || data?.transactions || [];
     const unified = Array.isArray(rawTxs)
       ? rawTxs.map((t) =>

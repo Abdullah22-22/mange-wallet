@@ -104,3 +104,64 @@
 .sc-btn:hover {
   background: rgba(255, 255, 255, 0.10);
 }
+
+
+@media (max-width: 900px) {
+  .sc-card {
+    padding: 12px;
+  }
+
+  .sc-header {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .sc-tabs {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .sc-title {
+    font-size: 16px;
+  }
+
+  .sc-footer {
+    grid-template-columns: 1fr; 
+    gap: 12px;
+  }
+
+  .sc-divider {
+    display: none;
+  }
+
+  .sc-metricValue {
+    margin-left: 0;
+    font-size: 20px;
+  }
+
+  .sc-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .sc-card {
+    border-radius: 12px;
+    padding: 10px;
+  }
+
+  .sc-title {
+    font-size: 15px;
+  }
+
+  .sc-tabs {
+    font-size: 11px;
+  }
+
+  .sc-metricValue {
+    font-size: 18px;
+  }
+}

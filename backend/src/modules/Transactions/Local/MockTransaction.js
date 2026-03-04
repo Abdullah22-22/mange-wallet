@@ -62,12 +62,12 @@ const MockTransactionSchema = new mongoose.Schema(
       maxlength: 500,
     },
 
-    necessity: {
-      type: String,
-      enum: ["essential", "non-essential", "unknown"],
-      default: "unknown",
-      index: true,
-    },
+ necessity: {
+  type: String,
+  enum: ["essential", "non-essential", "optional", "unknown"],
+  default: "unknown",
+  index: true,
+},
 
     tags: {
       type: [String],
