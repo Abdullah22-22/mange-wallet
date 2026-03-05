@@ -61,6 +61,7 @@ function Content() {
 
       <div className="box col-1">
         <Savings data={yearly} />
+        
       </div>
 
       <div className="box col-2">
@@ -74,6 +75,7 @@ function Content() {
       <div className="box col-4">
         <InvestingBasics data={yearly} />
       </div>
+
     </div>
   );
 }
