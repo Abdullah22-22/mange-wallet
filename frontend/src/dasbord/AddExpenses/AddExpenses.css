@@ -1,41 +1,78 @@
-.addExpense{
-    font-family: Arial;
-    text-align: left;
-    margin-top: 100px;
+.expense-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  max-width: 350px;
+  font-family: sans-serif;
+  border: 1px solid #eee;
 }
-h1{
-    font-size: 4rem;
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
 }
-button{
-    font-size: 1.7rem;
-    font-weight: bold;
-    padding: 10px 20px;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.5 ease;
+
+.merchant-name {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #333;
 }
-.add-button{
-    background-color: rgb(43, 255, 0);
+
+.category-tag {
+  font-size: 0.75rem;
+  color: #888;
+  text-transform: uppercase;
 }
-.add-button:hover{
-    background-color: rgb(32, 143, 37);
+
+.amount {
+  font-weight: bold;
+  font-size: 1.1rem;
 }
-.delete-button{
-    background-color: rgb(255, 0, 0);
+
+.negative { color: #e53935; }
+.positive { color: #43a047; }
+
+.description {
+  font-size: 0.9rem;
+  color: #555;
+  margin: 8px 0 16px 0;
 }
-.delete-button:hover{
-    background-color: rgb(155, 36, 36);
+
+.card-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 1px solid #fafafa;
+  padding-top: 10px;
 }
-input[type="text"]{
-    font-size: 1.6rem;
-    padding: 10px;
+
+.date {
+  font-size: 0.8rem;
+  color: #999;
 }
-li{
-    font-size: 2rem;
-    font-weight: bold;
-    padding: 10px;
-    margin-right: 10px;
-    
+
+.badge-group {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.necessity-badge {
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  text-transform: capitalize;
+}
+
+.essential { background: #e3f2fd; color: #1976d2; }
+
+.tag {
+  font-size: 0.7rem;
+  color: #666;
+  background: #f0f0f0;
+  padding: 2px 6px;
+  border-radius: 4px;
 }

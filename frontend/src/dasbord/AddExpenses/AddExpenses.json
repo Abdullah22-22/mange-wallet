@@ -1,0 +1,12 @@
+{
+  "merchantName": "Lidl Supermarket",
+  "direction": "OUT",
+  "amount": 45.9,
+  "currency": "EUR",
+  "occurredAt": "2026-03-03T08:30:00.000Z",
+  "category": "groceries",
+  "description": "Weekly grocery shopping",
+  "necessity": "essential",
+  "tags": ["food", "family"],
+  "source": "mock"
+}

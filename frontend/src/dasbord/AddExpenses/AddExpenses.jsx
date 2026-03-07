@@ -1,55 +1,51 @@
-import AddExpenses from AddExpenses.jsx
-import React, { useState } from "react";
-import "./AddExpenses.css";
+import React from 'react';
+import './addExpenses.css'; 
+import expenseData from './addExpenses.json'; 
 
-function AddExpenses() {
-  const [amounts, setAmounts] = useState(["1200", "4322", "6767"]);
-  const [newExpense, setNewExpense] = useState("");
+const AddExpenses = () => {
+  const { 
+    merchantName, 
+    amount, 
+    currency, 
+    occurredAt, 
+    category, 
+    description, 
+    necessity, 
+    direction,
+    tags 
+  } = expenseData;
 
-  function handleInputChange(event) {
-    setNewExpense(event.target.value);
-  }
+  const formattedDate = new Date(occurredAt).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
 
-  function addExpense() {
-    if (newExpense.trim() === "") return;
-    setAmounts((prev) => [...prev, newExpense.trim()]);
-    setNewExpense("");
-  }
-
-  function deleteExpense(index) {
-    setAmounts((prev) => prev.filter((_, i) => i !== index));
-  }
-//button
   return (
-    <div className="addExpense">
-      <h1>Add Expenses</h1>
-      <div>
-        <input
-          type="text"
-          placeholder="Enter Amount"
-          value={newExpense}
-          onChange={handleInputChange}
-        />
-        <button className="add-button" onClick={addExpense}>
-          Add
-        </button>
+    <div className="expense-card">
+      <div className="card-header">
+        <div>
+          <h3 className="merchant-name">{merchantName}</h3>
+          <span className="category-tag">{category}</span>
+        </div>
+        <div className={`amount ${direction === 'OUT' ? 'negative' : 'positive'}`}>
+          {direction === 'OUT' ? '-' : '+'}{amount.toFixed(2)} {currency}
+        </div>
       </div>
 
-      <ol>
-        {amounts.map((expense, index) => (
-          <li key={index}>
-            <span className="text">{expense}</span>
-            <button
-              className="delete-button"
-              onClick={() => deleteExpense(index)}
-            >
-              Delete
-            </button>
-          </li>
-        ))}
-      </ol>
+      <p className="description">{description}</p>
+
+      <div className="card-footer">
+        <span className="date">{formattedDate}</span>
+        <div className="badge-group">
+          <span className={`necessity-badge ${necessity}`}>{necessity}</span>
+          {tags.map((tag, index) => (
+            <span key={index} className="tag">#{tag}</span>
+          ))}
+        </div>
+      </div>
     </div>
   );
-}
+};
 
-export default AddExpenses;
+export default AddExpenses; 
