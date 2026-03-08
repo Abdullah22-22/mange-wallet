@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { onlyDigits, validate } from "./Digits";
 import useMockCard from "../../hooks/useMockCard";
 import useLocalShare from "../../hooks/useLocalShare";
@@ -13,22 +13,25 @@ function AddMockCard() {
   const [expiryMonth, setExpiryMonth] = useState(12);
   const [expiryYear, setExpiryYear] = useState(2030);
 
-  const { createCard } = useMockCard();
+  const { createCard, card } = useMockCard();
   const localShare = useLocalShare();
 
   const [isBack, setIsBack] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  // Modal state
   const [shareModalOpen, setShareModalOpen] = useState(false);
   const [shareLoading, setShareLoading] = useState(false);
   const [shareError, setShareError] = useState(null);
 
-  // Open modal automatically only once ever (persisted)
   const [shareModalShownOnce, setShareModalShownOnce] = useState(() => {
     return localStorage.getItem("mw_share_modal_shown_once") === "1";
   });
+
+  useEffect(() => {
+    if (card) setCards([card]);
+    else setCards([]);
+  }, [card]);
 
   const formattedCardNumber = useMemo(() => {
     const digits = onlyDigits(cardNumber).slice(0, 16);
@@ -59,13 +62,11 @@ function AddMockCard() {
       const res = await createCard(payload);
 
       if (res?.ok) {
-        setCards((prev) => [res.card, ...prev]);
         setFullName("");
         setCardNumber("");
         setCvc("");
         setIsBack(false);
 
-        // Auto-open modal only the first time ever
         if (!shareModalShownOnce) {
           setShareError(null);
           setShareModalOpen(true);
@@ -99,7 +100,6 @@ function AddMockCard() {
 
   return (
     <div className="main-wrapper">
-      {/* list of cards */}
       <section className="cards-display-area">
         <h3 className="section-title">My Wallets</h3>
 
@@ -123,7 +123,6 @@ function AddMockCard() {
               ))}
             </div>
 
-            {/* Button always after at least 1 card */}
             <div style={{ marginTop: 12, display: "flex", gap: 10 }}>
               <button type="button" onClick={() => setShareModalOpen(true)}>
                 Share Transactions
@@ -139,11 +138,9 @@ function AddMockCard() {
 
       <div className="divider" />
 
-      {/* add card */}
       <section className="add-card-grid">
         <div className="card-visual-preview">
           <div className={`card3d-container ${isBack ? "is-flipped" : ""}`}>
-            {/* Front */}
             <div className="face face-front">
               <div className="card-header">
                 <div className="emv-chip" />
@@ -166,7 +163,6 @@ function AddMockCard() {
               </div>
             </div>
 
-            {/* Back */}
             <div className="face face-back">
               <div className="black-stripe" />
               <div className="cvc-display">
@@ -242,7 +238,6 @@ function AddMockCard() {
         </form>
       </section>
 
-      {/* Modal component */}
       <ShareTransactionsModal
         open={shareModalOpen}
         loading={shareLoading}
