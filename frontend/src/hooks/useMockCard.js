@@ -1,11 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   createMockAccount,
   getBankAccount,
   seedMockStatement,
   getBankTransactions,
 } from "../api/api";
-
 
 export default function useMockCard() {
   const [account, setAccount] = useState(null);
@@ -18,11 +17,6 @@ export default function useMockCard() {
   const [hasTransactions, setHasTransactions] = useState(false);
   const [checkingTx, setCheckingTx] = useState(false);
 
-  /*
-    ======================================
-    Fetch Account
-    ======================================
-  */
   async function fetchAccount() {
     try {
       setLoading(true);
@@ -42,11 +36,10 @@ export default function useMockCard() {
     }
   }
 
-  /*
-    ======================================
-    Create Card
-    ======================================
-  */
+  useEffect(() => {
+    fetchAccount().catch(() => {});
+  }, []);
+
   async function createCard(payload) {
     try {
       setLoading(true);
@@ -68,11 +61,6 @@ export default function useMockCard() {
     }
   }
 
-  /*
-    ======================================
-    Fetch Transactions
-    ======================================
-  */
   async function fetchTransactions(params) {
     try {
       setTxLoading(true);
@@ -95,11 +83,6 @@ export default function useMockCard() {
     }
   }
 
-  /*
-    ======================================
-    Check Transactions (Light)
-    ======================================
-  */
   async function checkTransactions() {
     try {
       setCheckingTx(true);
@@ -117,11 +100,6 @@ export default function useMockCard() {
     }
   }
 
-  /*
-    ======================================
-    Seed Statement
-    ======================================
-  */
   async function seedStatement(
     payload = { days: 365, currency: "EUR", minDailySpend: 100 }
   ) {
@@ -142,7 +120,6 @@ export default function useMockCard() {
       setLoading(false);
     }
   }
-
 
   return {
     card,

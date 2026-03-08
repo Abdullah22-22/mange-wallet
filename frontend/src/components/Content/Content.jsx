@@ -31,12 +31,13 @@ function Content() {
   if (error) return <div className="content">Error loading data</div>;
   if (!data) return null;
 
-  const today = data.today;
+  const today = data.today ?? data;
   const weekly = data.report?.weekly;
   const monthly = data.report?.monthly;
   const yearly = data.report?.yearly;
   const topCategories = data.top?.topCategories ?? [];
 
+  
   return (
     <div className="content">
       {showAnimation && (
@@ -60,7 +61,8 @@ function Content() {
       </div>
 
       <div className="box col-1">
-        <Savings data={yearly} />
+        <Savings />
+
       </div>
 
       <div className="box col-2">
@@ -74,6 +76,7 @@ function Content() {
       <div className="box col-4">
         <InvestingBasics data={yearly} />
       </div>
+
     </div>
   );
 }
