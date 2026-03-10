@@ -8,7 +8,7 @@ import ForgotPasswordModal from "./ForgotPasswordModal";
 
 function Login() {
   const navigate = useNavigate();
-  const { login, loading } = useAuthContext();
+  const { login, loading, error: authError } = useAuthContext();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -17,20 +17,26 @@ function Login() {
 
   const [showForgotModal, setShowForgotModal] = useState(false);
 
-  const handleLogin = async () => {
+  const handleLogin = async (e) => {
+    e.preventDefault();
     setError("");
-    if (!email.trim() || !password) {
-      setError("Please enter both email and password");
-      return;
-    }
+
+    if (!email.trim()) return setError("Please enter your email");
+    if (!password) return setError("Please enter your password");
 
     try {
-      const res = await login({ email: email.trim(), password });
-      console.log("Login successful:", res);
+      await login({
+        email: email.trim(),
+        password,
+      });
+
       navigate("/dashboard");
     } catch (e) {
-      console.error(e);
-      setError(e?.response?.data?.message || e.message || "Login failed");
+      setError(
+        e?.response?.data?.message ||
+        e?.message ||
+        "Login failed"
+      );
     }
   };
 
@@ -59,7 +65,12 @@ function Login() {
 
           <h2>Login</h2>
 
-          {error && <div className="error-message">{error}</div>}
+           {(error || authError) && (
+            <div className="error-message">
+              {error || authError?.response?.data?.message || authError?.message}
+            </div>
+          )}
+
 
           <input
             type="email"

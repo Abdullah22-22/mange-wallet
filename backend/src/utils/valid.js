@@ -17,10 +17,10 @@ const UserReg = [
     .trim()
     .notEmpty()
     .withMessage("Password is required")
-    .isLength({ min: 6 })
+    .isLength({ min: 6, max :36})
     .withMessage("Password length must be min 6 characters long")
     .matches(
-      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?8])[A-Za-z\d@$!%*?8]+$/
+      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/
     )
     .withMessage(
       "Password should contain uppercase, lowercase, number & special character."
@@ -38,10 +38,10 @@ const UserLogin = [
     .trim()
     .notEmpty()
     .withMessage("Password is required")
-    .isLength({ min: 6 })
-    .withMessage("Password length must be min 6 characters long")
+    .isLength({ min: 6, max: 36 })
+    .withMessage("Password length must be 6-36 characters long")
     .matches(
-      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?8])[A-Za-z\d@$!%*?8]+$/
+      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/
     )
     .withMessage(
       "Password should contain uppercase, lowercase, number & special character."
@@ -53,15 +53,15 @@ const UserLogin = [
     .trim()
     .notEmpty()
     .withMessage("Current password is required")
-    .isLength({ min: 6 })
-    .withMessage("Current password length must be min 6 characters long"),
+    .isLength({ min: 6, max: 36 })
+    .withMessage("Current password length must be 6-36 characters long"),
   body("newPassword")
     .trim()
     .notEmpty()
     .withMessage("New password is required")
-    .isLength({ min: 6 })
-    .withMessage("New password length must be min 6 characters long")
-    .matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?8])[A-Za-z\d@$!%*?8]+$/)
+    .isLength({ min: 6, max: 36 })
+    .withMessage("New password length must be 6-36 characters long")
+    .matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/)
     .withMessage("Password should contain uppercase, lowercase, number & special character."),
 ];
 
@@ -83,9 +83,9 @@ const UserLogin = [
     .trim()
     .notEmpty()
     .withMessage("New password is required")
-    .isLength({ min: 6 })
-    .withMessage("New password length must be min 6 characters long")
-    .matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?8])[A-Za-z\d@$!%*?8]+$/)
+    .isLength({ min: 6, max: 36 })
+    .withMessage("New password length must be 6-36 characters long")
+    .matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/)
     .withMessage("Password should contain uppercase, lowercase, number & special character."),
 ];
 
