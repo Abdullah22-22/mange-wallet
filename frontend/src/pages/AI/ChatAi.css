@@ -67,6 +67,40 @@
   overflow: auto;
 }
 
+.ai-actions {
+  display: flex;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  background: #fafafa;
+}
+
+.ai-action-btn {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,0.12);
+  background: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.ai-action-btn:hover:not(:disabled) {
+  background: #f3f4f6;
+}
+
+.ai-action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ai-bubble.typing {
+  opacity: 0.6;
+  font-style: italic;
+}
+
 .ai-bubble-row {
   display: flex;
   margin: 10px 0;

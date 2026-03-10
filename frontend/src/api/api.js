@@ -183,8 +183,10 @@ const flaskApi = axios.create({
   baseURL: "/flask-api",
 });
 
+
 export async function getFlaskStocks(limit = 100) {
   const res = await flaskApi.get("/stocks", { params: { limit } });
+
   return res.data;
 }
 
