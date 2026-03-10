@@ -14,6 +14,7 @@ function TodaysSpending({ data }) {
 	if (!data) return null;
 
 	const today = data.today ?? data;
+	
 	if (!today) return null;
 
 	const compareToYesterday =
@@ -22,6 +23,7 @@ function TodaysSpending({ data }) {
 			transactionsDeltaPercent: 0,
 			categoriesDeltaPercent: 0,
 		};
+	
 
 	// I extracter the title to a variable
 	// because i was having issues with the ' symbol
@@ -55,7 +57,7 @@ function TodaysSpending({ data }) {
 
 				<div className='stat-card'>
 					<FaExchangeAlt className="stat-icon green" />
-					<div className='box-large-text'>€{Number(today.totalSpent ?? 0).toFixed(2)}</div>
+					<div className='box-large-text'>{today.transactionsCount ?? 0}</div>
 					<div className='box-normal-text'>Total Transction</div>
 					<div className={classes_green}>
 						{transactions_sign}
