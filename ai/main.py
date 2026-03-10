@@ -53,7 +53,7 @@ loadedstock = exist is None
 RunLast = None
 
 
-defpipeline():
+def pipeline():
     """Run full pipeline then load predicted stocks into memory"""
     global TOP_STOCKS, loadedstock, RunLast
     loadedstock = True
@@ -97,11 +97,11 @@ def nightly_scheduler():
         time.sleep(wait_seconds)
 
         print(f"\nNightly pipeline triggered at {datetime.now(Autorunned).strftime('%H:%M:%S GMT+3')}")
-       pipeline()
+        pipeline()
 
 
 # Start initial pipeline in background thread
-loader_thread = threading.Thread(target=run_pipeline_and_load, daemon=True)
+loader_thread = threading.Thread(target=pipeline, daemon=True)
 loader_thread.start()
 
 # Start nightly scheduler in background thread
