@@ -175,3 +175,30 @@ export async function chatAi(payload) {
   const res = await api.post("/users/ai/chat", payload);
   return res.data;
 }
+
+/* ======================================
+  FLASK STOCK API
+====================================== */
+const flaskApi = axios.create({
+  baseURL: "/flask-api",
+});
+
+export async function getFlaskStocks(limit = 100) {
+  const res = await flaskApi.get("/stocks", { params: { limit } });
+  return res.data;
+}
+
+export async function getFlaskStatus() {
+  const res = await flaskApi.get("/status");
+  return res.data;
+}
+
+export async function analyzeFinances(payload) {
+  const res = await flaskApi.post("/analyze", payload);
+  return res.data;
+}
+
+export async function getInvestmentRecs(payload) {
+  const res = await flaskApi.post("/invest", payload);
+  return res.data;
+}

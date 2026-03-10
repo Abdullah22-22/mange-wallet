@@ -5,6 +5,7 @@ import crypto from "crypto";
 import bcrypt from "bcryptjs";
 import { AccessToken, RefreshToken } from "../../utils/cookies.js";
 import { CreateJsonWebToken } from "../../utils/Jsonwebtoken.js";
+import { sendEmail, sendHTMLEmail } from "../../utils/emai.js";
 
 
 // login user
@@ -209,27 +210,47 @@ const changePassword = async (req, res, next) => {
 };
 
 const forgotPassword = async (req, res, next) => {
-	try {
+	try{
 		const { email } = req.body;
-
-		const user = await User.findOne({ email: email.toLowerCase().trim() });
-		if (!user) return res.status(200).json({ message: "If the email exists, a reset link will be sent." });
-
-		const rawToken = crypto.randomBytes(32).toString("hex");
-		const hashedToken = crypto.createHash("sha256").update(rawToken).digest("hex");
-
+		const user = await User.findOne({ email });
+		if (!user) return res.status(404).json({ message: "User not found" });
+		const resetToken = crypto.randomBytes(20).toString("hex");
+		const hashedToken = crypto.createHash("sha256").update(resetToken).digest("hex");
 		user.resetPasswordToken = hashedToken;
-		user.resetPasswordExpires = new Date(Date.now() + 15 * 60 * 1000);
+		user.resetPasswordExpires = Date.now() + 3600000;
 		await user.save();
 
-		return res.status(200).json({
-			message: "If the email exists, a reset link will be sent.",
-			resetToken: rawToken,
-		});
-	} catch (err) {
+		const resetUrl = `${process.env.FRONTEND_URL}/reset-password?token=${resetToken}`;
+		await sendHTMLEmail(user.email, "Reset Your Password - Mange Wallet", `
+			<div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; padding: 32px; background: #f9fafb; border-radius: 12px;">
+				<h2 style="color: #111827; margin-bottom: 8px;">Password Reset</h2>
+				<p style="color: #4b5563; font-size: 15px; line-height: 1.6;">
+					Hi ${user.name},<br><br>
+					We received a request to reset your password. Click the button below to choose a new one.
+				</p>
+				<a href="${resetUrl}" style="display: inline-block; margin: 24px 0; padding: 12px 28px; background: #2563eb; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 15px;">
+					Reset Password
+				</a>
+				<p style="color: #6b7280; font-size: 13px; line-height: 1.5;">
+					This link expires in 1 hour. If you didn't request this, you can safely ignore this email.
+				</p>
+				<hr style="border: none; border-top: 1px solid #e5e7eb; margin: 24px 0;" />
+				<p style="color: #9ca3af; font-size: 12px;">
+					If the button doesn't work, copy and paste this link:<br>
+					<a href="${resetUrl}" style="color: #2563eb; word-break: break-all;">${resetUrl}</a>
+				</p>
+			</div>
+		`);
+		return res.status(200).json({ message: "Password reset email sent" });
+	}
+	catch (err) {
 		next(err);
 	}
+
+
 };
+
+
 
 const resetPassword = async (req, res, next) => {
 	try {

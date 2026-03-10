@@ -11,6 +11,7 @@ import Content from "./components/Content/Content";
 import AddMockCard from "./pages/AddCard/AddMockCard"
 import GoalPlan from "./pages/User/GoalPlan/GoalPlan";
 import ChatAi from "./pages/AI/ChatAi";
+import Forgotpassword from "./pages/Forgotpassword/Forgotpassword";
 
 
 function PublicRoute({ children }) {
@@ -42,6 +43,14 @@ function App() {
         element={
           <PublicRoute>
             <Register />
+          </PublicRoute>
+        }
+      />
+      <Route
+        path="/reset-password"
+        element={
+          <PublicRoute>
+            <Forgotpassword />
           </PublicRoute>
         }
       />
