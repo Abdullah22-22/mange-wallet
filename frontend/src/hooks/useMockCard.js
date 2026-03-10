@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   createMockAccount,
   getBankAccount,
@@ -35,10 +35,6 @@ export default function useMockCard() {
       setLoading(false);
     }
   }
-
-  useEffect(() => {
-    fetchAccount().catch(() => {});
-  }, []);
 
   async function createCard(payload) {
     try {
