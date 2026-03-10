@@ -9,7 +9,6 @@ import Transactions from "./pages/Transactions/Transactions";
 import Profile from "./pages/User//Profile/Profile";
 import Content from "./components/Content/Content";
 import AddMockCard from "./pages/AddCard/AddMockCard"
-import ConnectBank from "./pages/ConnectBank/ConnectBank";
 import GoalPlan from "./pages/User/GoalPlan/GoalPlan";
 import ChatAi from "./pages/AI/ChatAi";
 
@@ -54,7 +53,6 @@ function App() {
           <Route path="transactions" element={<Transactions />} />
           <Route path="Profile" element={<Profile />} />
           <Route path="card" element={<AddMockCard />} />
-          <Route path="ConnectBank" element={<ConnectBank />} />
           <Route path="USergoals" element={<GoalPlan />} />
           <Route path="ai" element={<ChatAi />} />
         </Route>

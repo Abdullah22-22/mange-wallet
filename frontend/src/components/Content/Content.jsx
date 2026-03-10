@@ -13,7 +13,7 @@ import useSpendingDashboard from "../../hooks/useSpendingDashboard";
 import useTrueLayerSpendingDashboard from "../../hooks/useTrueLayerSpendingDashboard";
 
 import { useState } from "react";
-import DashboardAnimation from "../../pages/Auth/DashboardAnimation";
+import DashboardAnimation from "../../pages/Dashboard/DashboardAnimation";
 
 function Content() {
   const outletCtx = useOutletContext?.() || {};

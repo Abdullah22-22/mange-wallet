@@ -60,7 +60,17 @@ const register = async (req, res, next) => {
 
 		res.status(201).json({ message: "User registered successfully", user: userObj });
 	} catch (error) {
+		console.log("REGISTER ERROR:", error);
+
+		if (error.name === "ValidationError") {
+			const firstError = Object.values(error.errors)[0]?.message;
+
+			return res.status(400).json({
+				message: firstError || "Validation failed",
+			});
+		}
 		next(error);
+
 	}
 };
 
