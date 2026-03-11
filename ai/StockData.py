@@ -5,12 +5,11 @@ import pandas as pd
 import glob
 
 
+## this loads the prediction file for the frontend to be used later on
 def load_predictions():
-    """Load latest predictions from pipeline (after model training)"""
-    files = glob.glob('save/predictions_*.csv') or glob.glob('save/stocks_clean_complete_*.csv')
+    files = glob.glob('save/predictions_*.csv')
     if not files:
         return None
-
     latest_file = sorted(files, reverse=True)[0]
     try:
         return pd.read_csv(latest_file)
@@ -18,12 +17,14 @@ def load_predictions():
         return None
 
 
-def get_top_stocks(limit=10):
-    """Get top predicted stocks from pipeline model predictions"""
+def get_top_stocks():
     df = load_predictions()
+
+    ## if theres no data just stop
     if df is None or df.empty:
         return None
 
+    ## filter out cheap stocks under $9 and low volume ones since they are not worth investing in
     df = df[df['close'] > 9]
     df = df[df['volume'] > 2]
     if df.empty:
@@ -33,9 +34,9 @@ def get_top_stocks(limit=10):
         df = df.copy()
         df['predicted_gain'] = ((df['predicted_close'] - df['close']) / df['close'] * 100)
         df = df[df['predicted_gain'].apply(lambda x: math.isfinite(x))]
-        top = df.nlargest(limit, 'predicted_gain')
+        top = df.nlargest(20, 'predicted_gain')
     else:
-        top = df.nlargest(limit, 'volume')
+        top = df.nlargest(20, 'volume')
 
     results = []
     for _, row in top.iterrows():
@@ -56,12 +57,15 @@ def get_top_stocks(limit=10):
     return results if results else None
 
 
+## returns every single stock from the latest pipeline run for the frontend
 def get_all_stocks():
-    """Return all stocks from the latest pipeline run"""
     df = load_predictions()
+
+    ## if theres no data just stop
     if df is None or df.empty:
         return None
 
+    ## build a clean list with all stocks
     results = []
     for _, row in df.iterrows():
         entry = {
@@ -72,6 +76,7 @@ def get_all_stocks():
             "close": round(float(row['close']), 4) if pd.notna(row.get('close')) else 0,
             "volume": int(row['volume']) if pd.notna(row.get('volume')) else 0,
         }
+        ## only add prediction fields if they exist
         if 'predicted_close' in row and pd.notna(row['predicted_close']):
             entry["predicted_close"] = round(float(row['predicted_close']), 4)
         if 'predicted_change' in row and pd.notna(row['predicted_change']):
