@@ -12,7 +12,8 @@ import {
   changePassword,
   forgotPassword,
   resetPassword,
-  logout 
+  logout,
+  verifyUser
 } from '../../controllers/Auth/UserController.js';
 import {
 	ChangePasswordValid,
@@ -27,6 +28,7 @@ const userRouter = Router();
 
 userRouter.post('/login', UserLogin, validate, login);
 userRouter.post('/register', UserReg, validate, register);
+
 userRouter.get('/renew', renew);
 // Delete own account
 userRouter.delete("/delete", protect, deleteUser);
