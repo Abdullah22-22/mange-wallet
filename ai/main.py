@@ -73,36 +73,6 @@ def pipeline():
     loadedstock = False
 
 
-def nightly_scheduler():
-    """Runs the pipeline every day at 22:00 GMT+3"""
-
-    while True:
-        now = datetime.now(Autorunned)
-
-        run_time = now.replace(hour=22, minute=0, second=0, microsecond=0)
-
-        # if already past 22:00 today, schedule tomorrow
-        if now >= run_time:
-            run_time = run_time + timedelta(days=1)
-
-        wait_seconds = (run_time - now).total_seconds()
-
-        print("Next pipeline run:", run_time.strftime("%Y-%m-%d %H:%M:%S GMT+3"))
-        print("Waiting", round(wait_seconds / 3600, 2), "hours")
-
-        time.sleep(wait_seconds)
-
-        print("\nNightly pipeline starting...",
-              datetime.now(Autorunned).strftime("%H:%M:%S GMT+3"))
-
-        pipeline()
-
-
-# Start first pipeline in background
-loader_thread = threading.Thread(target=pipeline)
-loader_thread.daemon = True
-loader_thread.start()
-
 
 def get_stocks():
     """Return currently loaded stocks"""
