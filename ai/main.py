@@ -41,9 +41,10 @@ RunLast = None
 def pipeline():
     """Run the stock pipeline and refresh in-memory predictions"""
 
-    global TOP_STOCKS
-    global loadedstock
-    global RunLast
+def pipeline():
+    """Run full pipeline then load predicted stocks into memory"""
+    global TOP_STOCKS, loadedstock, RunLast
+    loadedstock = True
 
     loadedstock = True
     print("Starting stock pipeline...")
@@ -92,11 +93,14 @@ def nightly_scheduler():
 
         time.sleep(wait_seconds)
 
-        print("\nNightly pipeline starting...",
-              datetime.now(Autorunned).strftime("%H:%M:%S GMT+3"))
+        print(f"\nNightly pipeline triggered at {datetime.now(Autorunned).strftime('%H:%M:%S GMT+3')}")
+        pipeline()
 
         pipeline()
 
+# Start initial pipeline in background thread
+loader_thread = threading.Thread(target=pipeline, daemon=True)
+loader_thread.start()
 
 # Start first pipeline in background
 loader_thread = threading.Thread(target=pipeline)

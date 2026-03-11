@@ -3,12 +3,14 @@
   display: flex;
   justify-content: center;
   padding: 24px 12px;
+  box-sizing: border-box;
 }
 
 .ai-shell {
   width: 100%;
   max-width: 860px;
-  border: 1px solid rgba(0,0,0,0.08);
+  min-height: calc(100vh - 48px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
   border-radius: 14px;
   overflow: hidden;
   background: #fff;
@@ -22,7 +24,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 14px 16px;
-  border-bottom: 1px solid rgba(0,0,0,0.08);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
   background: #fafafa;
 }
 
@@ -30,61 +32,70 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
+  min-width: 0;
 }
 
 .ai-title h2 {
   margin: 0;
   font-size: 16px;
   font-weight: 700;
+  line-height: 1.2;
 }
 
 .ai-title p {
   margin: 0;
   font-size: 12px;
   opacity: 0.7;
+  line-height: 1.4;
 }
 
 .ai-controls {
   display: flex;
   gap: 10px;
   align-items: center;
+  flex-wrap: wrap;
 }
 
 .ai-select {
   height: 34px;
   padding: 0 10px;
   border-radius: 10px;
-  border: 1px solid rgba(0,0,0,0.12);
+  border: 1px solid rgba(0, 0, 0, 0.12);
   background: #fff;
   font-size: 13px;
   outline: none;
+  max-width: 100%;
 }
 
 .ai-chat {
   flex: 1;
   padding: 18px 14px;
   background: #ffffff;
-  overflow: auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 280px;
 }
 
 .ai-actions {
   display: flex;
   gap: 8px;
   padding: 10px 14px;
-  border-bottom: 1px solid rgba(0,0,0,0.06);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
   background: #fafafa;
+  flex-wrap: wrap;
 }
 
 .ai-action-btn {
-  height: 32px;
-  padding: 0 14px;
+  min-height: 32px;
+  padding: 8px 14px;
   border-radius: 10px;
-  border: 1px solid rgba(0,0,0,0.12);
+  border: 1px solid rgba(0, 0, 0, 0.12);
   background: #fff;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
   transition: background 0.15s;
+  white-space: nowrap;
 }
 
 .ai-action-btn:hover:not(:disabled) {
@@ -104,6 +115,7 @@
 .ai-bubble-row {
   display: flex;
   margin: 10px 0;
+  width: 100%;
 }
 
 .ai-bubble-row.user {
@@ -116,12 +128,14 @@
 
 .ai-bubble {
   max-width: 78%;
-  padding: 12px 12px;
+  padding: 12px;
   border-radius: 14px;
-  line-height: 1.35;
+  line-height: 1.5;
   font-size: 14px;
   white-space: pre-wrap;
   word-break: break-word;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
 }
 
 .ai-bubble.user {
@@ -134,7 +148,7 @@
   background: #f3f4f6;
   color: #111827;
   border-bottom-left-radius: 6px;
-  border: 1px solid rgba(0,0,0,0.06);
+  border: 1px solid rgba(0, 0, 0, 0.06);
 }
 
 .ai-meta {
@@ -144,7 +158,7 @@
 }
 
 .ai-composer {
-  border-top: 1px solid rgba(0,0,0,0.08);
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
   padding: 12px;
   background: #fafafa;
 }
@@ -155,7 +169,7 @@
   align-items: flex-end;
   padding: 10px;
   border-radius: 14px;
-  border: 1px solid rgba(0,0,0,0.12);
+  border: 1px solid rgba(0, 0, 0, 0.12);
   background: #fff;
 }
 
@@ -165,9 +179,11 @@
   border: none;
   outline: none;
   font-size: 14px;
-  line-height: 1.35;
+  line-height: 1.5;
   min-height: 42px;
   max-height: 140px;
+  width: 100%;
+  background: transparent;
 }
 
 .ai-send {
@@ -179,6 +195,7 @@
   color: #fff;
   font-weight: 700;
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 .ai-send:disabled {
@@ -191,7 +208,7 @@
 }
 
 .ai-consent-card {
-  border: 1px solid rgba(0,0,0,0.10);
+  border: 1px solid rgba(0, 0, 0, 0.1);
   border-radius: 14px;
   padding: 16px;
   background: #fff;
@@ -206,19 +223,20 @@
   margin: 0 0 12px;
   opacity: 0.8;
   font-size: 13px;
-  line-height: 1.4;
+  line-height: 1.5;
 }
 
 .ai-consent-actions {
   display: flex;
   gap: 10px;
+  flex-wrap: wrap;
 }
 
 .ai-btn {
-  height: 36px;
+  min-height: 36px;
   padding: 0 14px;
   border-radius: 12px;
-  border: 1px solid rgba(0,0,0,0.12);
+  border: 1px solid rgba(0, 0, 0, 0.12);
   background: #fff;
   cursor: pointer;
   font-weight: 700;
@@ -230,7 +248,156 @@
   border: none;
 }
 
+/* Tablet */
+@media (max-width: 768px) {
+  .ai-page {
+    padding: 16px 10px;
+  }
+
+  .ai-shell {
+    min-height: calc(100vh - 32px);
+    border-radius: 12px;
+  }
+
+  .ai-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px 14px;
+  }
+
+  .ai-controls {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .ai-actions {
+    padding: 10px 12px;
+  }
+
+  .ai-action-btn {
+    flex: 1 1 calc(50% - 8px);
+    text-align: center;
+  }
+
+  .ai-chat {
+    padding: 14px 12px;
+  }
+
+  .ai-bubble {
+    max-width: 86%;
+    font-size: 13.5px;
+  }
+
+  .ai-composer {
+    padding: 10px;
+  }
+}
+
+/* Mobile */
 @media (max-width: 520px) {
-  .ai-bubble { max-width: 92%; }
-  .ai-controls { flex-wrap: wrap; justify-content: flex-end; }
+  .ai-page {
+    padding: 0;
+  }
+
+  .ai-shell {
+    min-height: 100vh;
+    max-width: 100%;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+
+  .ai-header {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .ai-title h2 {
+    font-size: 15px;
+  }
+
+  .ai-title p {
+    font-size: 11.5px;
+  }
+
+  .ai-actions {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .ai-action-btn {
+    flex: 1 1 100%;
+    width: 100%;
+    min-height: 38px;
+  }
+
+  .ai-chat {
+    padding: 12px 10px;
+    min-height: 220px;
+  }
+
+  .ai-bubble {
+    max-width: 92%;
+    padding: 10px 11px;
+    font-size: 13px;
+  }
+
+  .ai-composer {
+    padding: 10px;
+  }
+
+  .ai-composer-box {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .ai-textarea {
+    min-height: 44px;
+    max-height: 120px;
+  }
+
+  .ai-send {
+    width: 100%;
+    height: 40px;
+  }
+
+  .ai-consent {
+    padding: 12px;
+  }
+
+  .ai-consent-card {
+    padding: 14px;
+  }
+
+  .ai-consent-actions {
+    flex-direction: column;
+  }
+
+  .ai-btn {
+    width: 100%;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 360px) {
+  .ai-title h2 {
+    font-size: 14px;
+  }
+
+  .ai-title p {
+    font-size: 11px;
+  }
+
+  .ai-bubble {
+    max-width: 96%;
+    font-size: 12.5px;
+  }
+
+  .ai-action-btn,
+  .ai-btn,
+  .ai-send {
+    font-size: 12px;
+  }
 }

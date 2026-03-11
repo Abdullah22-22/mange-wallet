@@ -167,12 +167,9 @@ export async function getAiStatus() {
   const res = await api.get("/users/ai/status");
   return res.data;
 }
+
 export async function setAiConsent(consent) {
   const res = await api.post("/users/ai/consent", { consent });
-  return res.data;
-}
-export async function chatAi(payload) {
-  const res = await api.post("/users/ai/chat", payload);
   return res.data;
 }
 
@@ -183,10 +180,8 @@ const flaskApi = axios.create({
   baseURL: "/flask-api",
 });
 
-
-export async function getFlaskStocks(limit = 100) {
-  const res = await flaskApi.get("/stocks", { params: { limit } });
-
+export async function getFlaskStocks() {
+  const res = await flaskApi.get("/stocks");
   return res.data;
 }
 
