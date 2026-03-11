@@ -4,20 +4,18 @@ import time
 from datetime import datetime
 
 
-def clean_and_download_stocks(csv_file):
+def Cleandownloadeds(csv_file):
     df = pd.read_csv(csv_file)
     tickers = df['ticker'].tolist()
     
-    print(f"Processing {len(tickers)} stocks...\n")
     
-    all_clean_data = []
-    failed_tickers = []
+    alldata = []
     
-    for i in range(0, len(tickers), 50):
-        batch = tickers[i:i + 50]
+    for i in range(0, len(tickers), 100):
+        batch = tickers[i:i + 100]
         
         try:
-            data = yf.download(batch, period="1d", group_by='ticker', timeout=60)
+            data = yf.download(batch, period="1d", group_by='ticker', timeout=30)
             
             for ticker in batch:
                 if ticker in data and not data[ticker].empty:
@@ -26,23 +24,16 @@ def clean_and_download_stocks(csv_file):
                     
                     clean_record = clean_stock_data(ticker, row, data[ticker].index[-1], company_info)
                     if clean_record:
-                        all_clean_data.append(clean_record)
-                    else:
-                        failed_tickers.append(ticker)
-                else:
-                    failed_tickers.append(ticker)
-            
-            print(f"Batch {i//50 + 1}: {len([t for t in batch if t in data])}/{len(batch)} successful")
+                        alldata.append(clean_record)
+            print(f"Batch {i//100 + 1}: {len([t for t in batch if t in data])}/{len(batch)} successful") ## note it was sending 50  before but i put 100 to speedup things 
                         
         except Exception as e:
-            print(f"Batch failed: {e}")
-            failed_tickers.extend(batch)
+            print(e)
         
         print("Waiting 15s...")
-        time.sleep(15)
+        time.sleep(9) ## same here changed from 15 seconds to 9 seconds to speedup things, you can adjust it as needed
     
-    print(f"Done: {len(all_clean_data)} successful | {len(failed_tickers)} failed")
-    return all_clean_data, failed_tickers
+    return alldata
 
 
 def clean_stock_data(ticker, row, date, company_info):

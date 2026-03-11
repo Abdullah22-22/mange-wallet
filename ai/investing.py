@@ -1,30 +1,25 @@
-"""
-Stock Data Pipeline
-Downloads stock data, cleans it, enhances it, trains model, predicts, and saves for API use
-"""
-import time
+## this file is responsible for downloading the stock data, enhancing it, saving it, and then building a prediction model to predict future stock prices. It also prints a summary of the results.
 from datetime import datetime
-from Sget import clean_and_download_stocks
-from Strain import enhance_final_data, save_final_datasets, print_summary, build_improved_prediction_model, predict_prices_improved
+from Sget import Cleandownloadeds
+from Strain import enhance_final_data, save_final_datasets, build_improved_prediction_model, predict_prices_improved
 import pandas as pd
 
-COMPANIES_CSV = 'save/companies.csv'
 
-def run_stock_pipeline():
-    """Main pipeline: Download -> Clean -> Enhance -> Train -> Predict -> Save"""
-    print(f"Pipeline started at {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
-    
+#this is the file that has company names and tickers, it is used to download the stock data
+data = 'save/companies.csv'
+
+def downloader():
+    ## this command will download the stock data and clean it, it will return a dataframe with the cleaned data and a list of failed tickers
     try:
-        all_data, failed = clean_and_download_stocks(COMPANIES_CSV)
-        print(f"Downloaded: {len(all_data)} | Failed: {len(failed)}")
+         all_data = Cleandownloadeds(data)
+         print(f"Downloaded: {len(all_data)} ")
     except Exception as e:
         print(f"Download failed: {e}")
         return None
-    
+
     if not all_data:
         print("No data downloaded")
         return None
-    
     try:
         df = pd.DataFrame(all_data)
         df = enhance_final_data(df)
@@ -34,6 +29,15 @@ def run_stock_pipeline():
         return None
     
     try:
+        save_final_datasets(df, [])
+        df.to_csv(f'save/predictions.csv', )
+        print(f"Saved to save/ folder")
+    except Exception as e:
+        print(f"Save failed: {e}")
+        return None
+    
+
+    try:        
         models, scalers, features = build_improved_prediction_model(df, save_trained=True)
         if models:
             predictions = predict_prices_improved(df, models, scalers, features)
@@ -46,21 +50,7 @@ def run_stock_pipeline():
             print("Could not train model")
     except Exception as e:
         print(f"Prediction step failed: {e}")
-    
-    try:
-        save_final_datasets(df, failed)
-        timestamp = datetime.now().strftime('%Y%m%d_%H%M')
-        df.to_csv(f'save/predictions_{timestamp}.csv', index=False)
-        print(f"Saved to save/ folder")
-    except Exception as e:
-        print(f"Save failed: {e}")
-        return None
-    
-    print_summary(df, failed, len(all_data) + len(failed))
 
-    
-    return df
 
 if __name__ == "__main__":
-    run_stock_pipeline()
-
+    downloader()

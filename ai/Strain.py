@@ -6,7 +6,7 @@ import pickle, os
 
 SAVE_DIR = 'save/'
 MODEL_DIR = 'save/models/'
-FEATURES = ['open', 'high', 'low', 'volume', 'price_change', 'daily_range', 'range_pct']
+FEATURES = ['open', 'high', 'low', 'volume', 'price_change']
 
 
 def enhance_final_data(df):
@@ -59,24 +59,6 @@ def save_final_datasets(clean_df, failed_tickers):
         }]).to_csv(f'{SAVE_DIR}stocks_summary_{ts}.csv', index=False)
 
 
-def print_summary(clean_df, failed_tickers, total_tickers):
-    """Print a quick recap to the console."""
-    ok, fail = len(clean_df), len(failed_tickers)
-    pct = round(ok / total_tickers * 100, 1) if total_tickers else 0
-
-    print(f"\n{'='*50}")
-    print(f"COMPLETED  —  {ok} ok / {fail} failed  ({pct}%)")
-    print(f"{'='*50}")
-
-    print(f"  Zero volume: {clean_df['has_zero_volume'].sum()}")
-    print(f"  Zero price:  {clean_df['has_zero_price'].sum()}")
-    print(f"  ETFs:        {clean_df['is_etf'].sum()}")
-
-    ch = clean_df['price_change_pct']
-    print(f"\n  Avg change: {ch.mean():.2f}%   "
-          f"Best: {ch.max():.2f}%   Worst: {ch.min():.2f}%")
-    print(f"  Total volume: {int(clean_df['volume'].sum())}")
-    print(f"  Files saved to {SAVE_DIR}\n{'='*50}")
 
 
 def check_accuracy(pred_df, actual_df):
