@@ -3,40 +3,6 @@ import GoalPlan from "../../modules/User/GoalPlan.js";
 const VALID_DIFFICULTIES = ["easy", "medium", "hard"];
 const VALID_STRICTNESS = ["flexible", "balanced", "strict"];
 
-function buildAiMessage(plan) {
-  const level =
-    plan.difficulty === "easy"
-      ? "Easy"
-      : plan.difficulty === "medium"
-      ? "Medium"
-      : "Hard";
-
-  const strict =
-    plan.strictness === "flexible"
-      ? "Flexible"
-      : plan.strictness === "balanced"
-      ? "Balanced"
-      : "Strict";
-
-  const dateStr = plan.targetDate
-    ? new Date(plan.targetDate).toISOString().slice(0, 10)
-    : "";
-
-  return (
-    `Saved \n` +
-    `Monthly income: ${plan.monthlyIncome}\n` +
-    `Fixed expenses: ${plan.fixedExpensesMonthly}\n` +
-    `Monthly savings target: ${plan.targetSavingsMonthly}\n` +
-    `Target date: ${dateStr}\n` +
-    `Difficulty: ${level}\n` +
-    `Strictness: ${strict}\n` +
-    `Payday: ${plan.payday}\n` +
-    `Priority: ${plan.priority}\n` +
-    `Categories to reduce: ${plan.categoriesToReduce.join(", ")}\n` +
-    (plan.reason ? `Reason: ${plan.reason}` : "")
-  );
-}
-
 function normalizeAndValidate(body) {
   const monthlyIncome = Number(body.monthlyIncome);
   const fixedExpensesMonthly = Number(body.fixedExpensesMonthly ?? 0);
@@ -81,6 +47,7 @@ function normalizeAndValidate(body) {
   const cleanCategories = [
     ...new Set(categoriesToReduce.map(String).map((s) => s.trim()).filter(Boolean)),
   ];
+
   if (cleanCategories.length === 0)
     return { ok: false, message: "categoriesToReduce is empty" };
 
@@ -93,7 +60,7 @@ function normalizeAndValidate(body) {
       monthlyIncome,
       fixedExpensesMonthly,
       targetSavingsMonthly,
-      targetDate, 
+      targetDate,
       payday,
       difficulty,
       strictness,
@@ -122,7 +89,7 @@ export const createGoalPlan = async (req, res, next) => {
       monthlyIncome: v.value.monthlyIncome,
       fixedExpensesMonthly: v.value.fixedExpensesMonthly,
       targetSavingsMonthly: v.value.targetSavingsMonthly,
-      targetDate: v.value.targetDate, 
+      targetDate: v.value.targetDate,
       payday: v.value.payday,
       difficulty: v.value.difficulty,
       strictness: v.value.strictness,
@@ -132,7 +99,7 @@ export const createGoalPlan = async (req, res, next) => {
       status: "active",
     });
 
-    return res.status(201).json({ plan, aiMessage: buildAiMessage(plan) });
+    return res.status(201).json({ plan });
   } catch (err) {
     next(err);
   }
@@ -167,7 +134,7 @@ export const updateMyGoalPlan = async (req, res, next) => {
         monthlyIncome: v.value.monthlyIncome,
         fixedExpensesMonthly: v.value.fixedExpensesMonthly,
         targetSavingsMonthly: v.value.targetSavingsMonthly,
-        targetDate: v.value.targetDate, 
+        targetDate: v.value.targetDate,
         payday: v.value.payday,
         difficulty: v.value.difficulty,
         strictness: v.value.strictness,
@@ -180,7 +147,7 @@ export const updateMyGoalPlan = async (req, res, next) => {
 
     if (!plan) return res.status(404).json({ message: "Plan not found" });
 
-    return res.status(200).json({ plan, aiMessage: buildAiMessage(plan) });
+    return res.status(200).json({ plan });
   } catch (err) {
     next(err);
   }

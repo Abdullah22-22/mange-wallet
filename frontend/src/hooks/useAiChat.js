@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { getAiStatus, setAiConsent, chatAi } from "../api/api";
+import { getAiStatus, setAiConsent} from "../api/api";
 
 export default function useAiChat() {
     const [status, setStatus] = useState(null);
@@ -43,31 +43,12 @@ export default function useAiChat() {
         }
     }
 
-    /*
-  ======================================
-  Send Message To AI
-  ======================================
-*/
-    async function sendMessage(payload) {
-        try {
-            setLoading(true);
-            setError(null);
-            const data = await chatAi(payload);
-            // setStatus(data);
-            return data;
-        } catch (e) {
-            setError(e);
-            throw e;
-        } finally {
-            setLoading(false);
-        }
-    }
+
     return {
         status,
         loading,
         error,
         fetchStatus,
         approveConsent,
-        sendMessage
     };
 }

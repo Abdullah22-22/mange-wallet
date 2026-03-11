@@ -41,9 +41,10 @@ RunLast = None
 def pipeline():
     """Run the stock pipeline and refresh in-memory predictions"""
 
-    global TOP_STOCKS
-    global loadedstock
-    global RunLast
+def pipeline():
+    """Run full pipeline then load predicted stocks into memory"""
+    global TOP_STOCKS, loadedstock, RunLast
+    loadedstock = True
 
     loadedstock = True
     print("Starting stock pipeline...")
