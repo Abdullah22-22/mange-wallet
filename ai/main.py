@@ -38,16 +38,8 @@ TOP_STOCKS = exist if exist else []
 loadedstock = exist is None
 RunLast = None
 
-<<<<<<< Updated upstream
-
-defpipeline():
-    """Run full pipeline then load predicted stocks into memory"""
-    global TOP_STOCKS, loadedstock, RunLast
-    loadedstock = True
-=======
 def pipeline():
     """Run the stock pipeline and refresh in-memory predictions"""
->>>>>>> Stashed changes
 
     global TOP_STOCKS
     global loadedstock
@@ -100,14 +92,6 @@ def nightly_scheduler():
 
         time.sleep(wait_seconds)
 
-<<<<<<< Updated upstream
-        print(f"\nNightly pipeline triggered at {datetime.now(Autorunned).strftime('%H:%M:%S GMT+3')}")
-       pipeline()
-
-
-# Start initial pipeline in background thread
-loader_thread = threading.Thread(target=run_pipeline_and_load, daemon=True)
-=======
         print("\nNightly pipeline starting...",
               datetime.now(Autorunned).strftime("%H:%M:%S GMT+3"))
 
@@ -117,7 +101,6 @@ loader_thread = threading.Thread(target=run_pipeline_and_load, daemon=True)
 # Start first pipeline in background
 loader_thread = threading.Thread(target=pipeline)
 loader_thread.daemon = True
->>>>>>> Stashed changes
 loader_thread.start()
 
 
@@ -309,9 +292,5 @@ def invest():
 
 
 if __name__ == "__main__":
-
-    print("Starting Flask API...")
-    print("Server running at http://localhost:5000")
-
     app.run(
         debug=True, host="localhost", port=5000 )
