@@ -8,6 +8,48 @@ import { CreateJsonWebToken } from "../../utils/Jsonwebtoken.js";
 import { sendEmail, sendHTMLEmail } from "../../utils/emai.js";
 
 
+// user verification
+const verifyUser = async (req, res, next) => {
+	try {
+		const { email } = req.body;
+		const user = await User.findOne({ email });
+		if (!user) {
+			return res.status(404).json({ message: "User not found" });
+		}
+
+		const verifyToken = crypto.randomBytes(20).toString("hex");
+		const hashedToken = crypto.createHash("sha256").update(verifyToken).digest("hex");
+		user.emailVerificationToken = hashedToken;
+		user.emailVerificationExpires = Date.now() + 3600000;
+		await user.save();
+
+		const verifyUrl = `${process.env.FRONTEND_URL}/verify-email?token=${verifyToken}`;
+		await sendHTMLEmail(user.email, "Verify Your Email - Mange Wallet", `
+			<div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; padding: 32px; background: #f9fafb; border-radius: 12px;">
+				<h2 style="color: #111827; margin-bottom: 8px;">Email Verification</h2>
+				<p style="color: #4b5563; font-size: 15px; line-height: 1.6;">
+					Hi ${user.name},<br><br>
+					Please verify your email address by clicking the button below.
+				</p>
+				<a href="${verifyUrl}" style="display: inline-block; margin: 24px 0; padding: 12px 28px; background: #2563eb; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 15px;">
+					Verify Email
+				</a>
+				<p style="color: #6b7280; font-size: 13px; line-height: 1.5;">
+					This link expires in 1 hour. If you didn't create an account, you can safely ignore this email.
+				</p>
+				<hr style="border: none; border-top: 1px solid #e5e7eb; margin: 24px 0;" />
+				<p style="color: #9ca3af; font-size: 12px;">
+					If the button doesn't work, copy and paste this link:<br>
+					<a href="${verifyUrl}" style="color: #2563eb; word-break: break-all;">${verifyUrl}</a>
+				</p>
+			</div>
+		`);
+		return res.status(200).json({ message: "Verification email sent" });
+	} catch (error) {
+		next(error);
+	}
+}
+
 // login user
 const login = async (req, res, next) => {
 	try {
@@ -20,6 +62,9 @@ const login = async (req, res, next) => {
 
 		if (!isMatch) {
 			return res.status(400).json({ message: "Invalid email or password" });
+		}
+		if (user.isverified === false) {
+			return res.status(403).json({ message: "Please verify your email before logging in" });
 		}
 
 		const token = CreateJsonWebToken(
@@ -347,21 +392,12 @@ const resetPassword = async (req, res, next) => {
 
 	const logout = async (req, res, next) => {
 	try {
-		res.clearCookie("AccessToken", {
-			httpOnly: true,
-			sameSite: "lax"
-		});
-
-		res.clearCookie("RefreshToken", {
-			httpOnly: true,
-			sameSite: "lax"
-		});
-
-		return res.status(200).json({
-			message: "Logged out successfully"
-		});
-	} catch (err) {
-		next(err);
+		res.clearCookie("AccessToken");
+		res.clearCookie("RefreshToken");
+		return res.status(200).json({ message: "Logged out successfully" });
+	} catch (error) {
+		res.status(500).json({ message: "Server error during logout" });
+		
 	}
 };
 

@@ -27,8 +27,12 @@ const userRouter = Router();
 
 
 userRouter.post('/login', UserLogin, validate, login);
+<<<<<<< Updated upstream
 userRouter.post('/register', UserReg, validate, register);
 
+=======
+userRouter.post('/register', UserReg, validate, register,verifyUser);
+>>>>>>> Stashed changes
 userRouter.get('/renew', renew);
 // Delete own account
 userRouter.delete("/delete", protect, deleteUser);
@@ -36,7 +40,7 @@ userRouter.delete("/delete", protect, deleteUser);
 userRouter.put("/update", protect, editUserAccount);
 // Get user info
 userRouter.get("/me", protect, getUser);
-
+userRouter.get("/verify-email", verifyUser);
 userRouter.put("/change-password", protect, ChangePasswordValid, validate, changePassword);
 userRouter.post("/forgot-password", ForgotPasswordValid, validate, forgotPassword);
 userRouter.post("/reset-password", ResetPasswordValid, validate, resetPassword);
