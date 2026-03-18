@@ -46,8 +46,7 @@ const userSchema = new Schema(
       type: Date,
       default: null,
     },
-<<<<<<< Updated upstream
-    isVerified: {
+    isverified: {
       type: Boolean,
       default: false,
     },
@@ -61,12 +60,6 @@ const userSchema = new Schema(
       default: null,
       select: false,
     },
-=======
-    isverified: {
-      type: Boolean,
-      default: false,
-    },
->>>>>>> Stashed changes
     resetPasswordToken: {
       type: String,
       default: null,
