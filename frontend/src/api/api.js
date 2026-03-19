@@ -53,6 +53,12 @@ export async function resetPassword(payload) {
   return res.data;
 }
 
+export async function verifyEmail(token) {
+  const res = await api.get("/users/verify-email", { params: { token } });
+  return res.data;
+}
+
+
 /* ======================================
    USER
 ====================================== */

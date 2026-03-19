@@ -1,12 +1,56 @@
 // this is the controller for user related operations like registration, login, etc.
 import User from "../../modules/Auth/userModel.js";
 import jwt from "jsonwebtoken";
-import crypto from "crypto";
+import { randomBytes, createHash } from "node:crypto";
 import bcrypt from "bcryptjs";
 import { AccessToken, RefreshToken } from "../../utils/cookies.js";
 import { CreateJsonWebToken } from "../../utils/Jsonwebtoken.js";
 import { sendEmail, sendHTMLEmail } from "../../utils/emai.js";
 
+
+// user verification
+const verifyUser = async (req, res, next) => {
+	try {
+		const email = req.body?.email?.toLowerCase().trim();
+		if (!email) {
+			return res.status(400).json({ message: "Email is required" });
+		}
+		const user = await User.findOne({ email });
+		if (!user) {
+			return res.status(404).json({ message: "User not found" });
+		}
+		const verifyToken = randomBytes(20).toString("hex");
+		const hashedToken = createHash("sha256").update(verifyToken).digest("hex");
+		user.emailVerificationToken = hashedToken;
+		user.emailVerificationExpires = Date.now() + 3600000;
+		await user.save();
+
+		const verifyUrl = `${process.env.FRONTEND_URL}/verify-email?token=${verifyToken}`;
+		await sendHTMLEmail(user.email, "Verify Your Email - Mange Wallet", `
+			<div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; padding: 32px; background: #f9fafb; border-radius: 12px;">
+				<h2 style="color: #111827; margin-bottom: 8px;">Email Verification</h2>
+				<p style="color: #4b5563; font-size: 15px; line-height: 1.6;">
+					Hi ${user.name},<br><br>
+					Please verify your email address by clicking the button below.
+				</p>
+				<a href="${verifyUrl}" style="display: inline-block; margin: 24px 0; padding: 12px 28px; background: #2563eb; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 15px;">
+					Verify Email
+				</a>
+				<p style="color: #6b7280; font-size: 13px; line-height: 1.5;">
+					This link expires in 1 hour. If you didn't create an account, you can safely ignore this email.
+				</p>
+				<hr style="border: none; border-top: 1px solid #e5e7eb; margin: 24px 0;" />
+				<p style="color: #9ca3af; font-size: 12px;">
+					If the button doesn't work, copy and paste this link:<br>
+					<a href="${verifyUrl}" style="color: #2563eb; word-break: break-all;">${verifyUrl}</a>
+				</p>
+			</div>
+		`);
+		return res.status(200).json({ message: "Verification email sent" });
+	} catch (error) {
+		next(error);
+	}
+}
 
 // login user
 const login = async (req, res, next) => {
@@ -20,6 +64,9 @@ const login = async (req, res, next) => {
 
 		if (!isMatch) {
 			return res.status(400).json({ message: "Invalid email or password" });
+		}
+		if (user.isverified === false) {
+			return res.status(403).json({ message: "Please verify your email before logging in" });
 		}
 
 		const token = CreateJsonWebToken(
@@ -47,19 +94,75 @@ const login = async (req, res, next) => {
 
 // register user
 
+const actualverifyUser = async (req, res, next) => {
+	try {
+		const { token } = req.query;
+		if (!token) {
+			return res.status(400).json({ message: "Verification token is required" });
+		}
+		const hashedToken = createHash("sha256").update(token).digest("hex");
+		const user = await User.findOne({
+			emailVerificationToken: hashedToken,
+			emailVerificationExpires: { $gt: new Date() },
+
+		});
+		if (!user){
+			return res.status(400).json({ message: "Invalid or expired verification token" });
+		}
+		user.isverified = true;
+		user.emailVerificationToken = null;
+		user.emailVerificationExpires = null;
+		await user.save();
+		return res.status(200).json({ message: "Email verified successfully" });
+	} catch (error) {
+		next(error);
+	}	
+}
+
 const register = async (req, res, next) => {
 	try {
-		const { name, email, password } = req.body;
+		const { name, password } = req.body;
+		const email = req.body?.email?.toLowerCase().trim();
+		if (!email) {
+			return res.status(400).json({ message: "Email is required" });
+		}
 		const userchecker = await User.findOne({ email });
 		if (userchecker) {
 			return res.status(400).json({ message: "User already exists" });
 		}
 		const user = await User.create({ name, email, password });
+		const verifyToken = randomBytes(20).toString("hex");
+		const hashedToken = createHash("sha256").update(verifyToken).digest("hex");
+		user.emailVerificationToken = hashedToken;
+		user.emailVerificationExpires = Date.now() + 3600000;
+		await user.save();
+
+		const verifyUrl = `${process.env.FRONTEND_URL}/verify-email?token=${verifyToken}`;
+		await sendHTMLEmail(user.email, "Verify Your Email - Mange Wallet", `
+			<div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; padding: 32px; background: #f9fafb; border-radius: 12px;">
+				<h2 style="color: #111827; margin-bottom: 8px;">Email Verification</h2>
+				<p style="color: #4b5563; font-size: 15px; line-height: 1.6;">
+					Hi ${user.name},<br><br>
+					Please verify your email address by clicking the button below.
+				</p>
+				<a href="${verifyUrl}" style="display: inline-block; margin: 24px 0; padding: 12px 28px; background: #2563eb; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 15px;">
+					Verify Email
+				</a>
+				<p style="color: #6b7280; font-size: 13px; line-height: 1.5;">
+					This link expires in 1 hour. If you didn't create an account, you can safely ignore this email.
+				</p>
+				<hr style="border: none; border-top: 1px solid #e5e7eb; margin: 24px 0;" />
+				<p style="color: #9ca3af; font-size: 12px;">
+					If the button doesn't work, copy and paste this link:<br>
+					<a href="${verifyUrl}" style="color: #2563eb; word-break: break-all;">${verifyUrl}</a>
+				</p>
+			</div>
+		`);
 
 		const userObj = user.toObject();
 		delete userObj.password;
 
-		res.status(201).json({ message: "User registered successfully", user: userObj });
+		res.status(201).json({ message: "User registered successfully. Verification email sent.", user: userObj });
 	} catch (error) {
 		console.log("REGISTER ERROR:", error);
 
@@ -86,8 +189,8 @@ const renew = async (req, res, next) => {
 		const decoded = jwt.verify(oldrefreshToken, process.env.jwt);
 		// Check if the user still exists
 		const user = await User.findById(decoded.sub);
-		if (!decoded) {
-			return res.status(401).json({ message: "Invalid refresh token" });
+		if (!user) {
+			return res.status(401).json({ message: "User no longer exists" });
 		}
 		const token = CreateJsonWebToken(
 			{ sub: decoded.sub, authType: decoded.authType },
@@ -148,7 +251,7 @@ const editUserAccount = async (req, res) => {
 		if (email !== undefined) {
 			const normalizedEmail = email.toLowerCase().trim();
 
-			const userExists = await User.findOne({ email, normalizedEmail });
+			const userExists = await User.findOne({ email: normalizedEmail });
 			if (userExists && userExists._id.toString() !== user_id.toString()) {
 				return res.status(400).json({ message: "Email already in use" });
 			}
@@ -211,11 +314,12 @@ const changePassword = async (req, res, next) => {
 
 const forgotPassword = async (req, res, next) => {
 	try{
-		const { email } = req.body;
+		const email = req.body?.email?.toLowerCase().trim();
+		if (!email) return res.status(400).json({ message: "Email is required" });
 		const user = await User.findOne({ email });
 		if (!user) return res.status(404).json({ message: "User not found" });
-		const resetToken = crypto.randomBytes(20).toString("hex");
-		const hashedToken = crypto.createHash("sha256").update(resetToken).digest("hex");
+		const resetToken = randomBytes(20).toString("hex");
+		const hashedToken = createHash("sha256").update(resetToken).digest("hex");
 		user.resetPasswordToken = hashedToken;
 		user.resetPasswordExpires = Date.now() + 3600000;
 		await user.save();
@@ -256,7 +360,7 @@ const resetPassword = async (req, res, next) => {
 	try {
 		const { token, newPassword } = req.body;
 
-		const hashedToken = crypto.createHash("sha256").update(token).digest("hex");
+		const hashedToken = createHash("sha256").update(token).digest("hex");
 
 		const user = await User.findOne({
 			resetPasswordToken: hashedToken,
@@ -278,23 +382,14 @@ const resetPassword = async (req, res, next) => {
 };
 
 
-const logout = async (req, res, next) => {
+	const logout = async (req, res, next) => {
 	try {
-		res.clearCookie("AccessToken", {
-			httpOnly: true,
-			sameSite: "lax"
-		});
-
-		res.clearCookie("RefreshToken", {
-			httpOnly: true,
-			sameSite: "lax"
-		});
-
-		return res.status(200).json({
-			message: "Logged out successfully"
-		});
-	} catch (err) {
-		next(err);
+		res.clearCookie("AccessToken");
+		res.clearCookie("RefreshToken");
+		return res.status(200).json({ message: "Logged out successfully" });
+	} catch (error) {
+		res.status(500).json({ message: "Server error during logout" });
+		
 	}
 };
 
@@ -308,5 +403,7 @@ export {
 	resetPassword,
 	changePassword,
 	forgotPassword,
-	logout
+	logout,
+	verifyUser,
+	actualverifyUser
 }

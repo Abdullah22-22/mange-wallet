@@ -12,6 +12,7 @@ import AddMockCard from "./pages/AddCard/AddMockCard"
 import GoalPlan from "./pages/User/GoalPlan/GoalPlan";
 import ChatAi from "./pages/AI/ChatAi";
 import Forgotpassword from "./pages/Forgotpassword/Forgotpassword";
+import Verify from "./pages/verify/verify";
 
 
 function PublicRoute({ children }) {
@@ -51,6 +52,14 @@ function App() {
         element={
           <PublicRoute>
             <Forgotpassword />
+          </PublicRoute>
+        }
+      />
+      <Route
+        path="/verify-email"
+        element={
+          <PublicRoute>
+            <Verify />
           </PublicRoute>
         }
       />
